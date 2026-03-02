@@ -1,0 +1,34 @@
+# Local exclusions for AVA 10.0
+# Large media files
+*.wav
+*.mp3
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.flac
+*.ogg
+
+# Large data logs
+*.csv
+*.dat
+*.json
+!current_network.json
+!network.json
+# Keep config json files if they are small/needed, but large data dumps should go.
+# The user has many json files like 'midi_analysis.json', 'state_analysis.json' etc.
+# Some might include large arrays. I'll exclude only csv/dat for now as they seem largest.
+# Actually let's just stick to csv and dat for logs.
+
+# Backups
+Backup/
+*.zip
+*.7z
+*.rar
+*.tar.gz
+
+# Local build/test artifacts
+test_results/
+outputlog.txt
+log.txt
+build_log.txt
