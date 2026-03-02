@@ -1,0 +1,151 @@
+{
+  "buttons": [
+    {
+      "name": "ch0_loop1",
+      "type": "button",
+      "pars": {
+        "dragscript": "/sys/drag",
+        "droptypescript": "None",
+        "dropdestscript": "None",
+        "dropscript": "/sys/drop",
+        "dragdropcallbacks": "None"
+      },
+      "buttontype": "toggledown"
+    },
+    {
+      "name": "ch1_loop1",
+      "type": "button",
+      "pars": {
+        "dragscript": "/sys/drag",
+        "droptypescript": "None",
+        "dropdestscript": "None",
+        "dropscript": "/sys/drop",
+        "dragdropcallbacks": "None"
+      },
+      "buttontype": "toggledown"
+    },
+    {
+      "name": "ch2_loop1",
+      "type": "button",
+      "pars": {
+        "dragscript": "/sys/drag",
+        "droptypescript": "None",
+        "dropdestscript": "None",
+        "dropscript": "/sys/drop",
+        "dragdropcallbacks": "None"
+      },
+      "buttontype": "toggledown"
+    },
+    {
+      "name": "ch3_loop1",
+      "type": "button",
+      "pars": {
+        "dragscript": "/sys/drag",
+        "droptypescript": "None",
+        "dropdestscript": "None",
+        "dropscript": "/sys/drop",
+        "dragdropcallbacks": "None"
+      },
+      "buttontype": "toggledown"
+    },
+    {
+      "name": "ch4_loop1",
+      "type": "button",
+      "pars": {
+        "dragscript": "/sys/drag",
+        "droptypescript": "None",
+        "dropdestscript": "None",
+        "dropscript": "/sys/drop",
+        "dragdropcallbacks": "None"
+      },
+      "buttontype": "toggledown"
+    },
+    {
+      "name": "ch5_loop1",
+      "type": "button",
+      "pars": {
+        "dragscript": "/sys/drag",
+        "droptypescript": "None",
+        "dropdestscript": "None",
+        "dropscript": "/sys/drop",
+        "dragdropcallbacks": "None"
+      },
+      "buttontype": "toggledown"
+    },
+    {
+      "name": "ch6_loop1",
+      "type": "button",
+      "pars": {
+        "dragscript": "/sys/drag",
+        "droptypescript": "None",
+        "dropdestscript": "None",
+        "dropscript": "/sys/drop",
+        "dragdropcallbacks": "None"
+      },
+      "buttontype": "toggledown"
+    },
+    {
+      "name": "ch7_loop1",
+      "type": "button",
+      "pars": {
+        "dragscript": "/sys/drag",
+        "droptypescript": "None",
+        "dropdestscript": "None",
+        "dropscript": "/sys/drop",
+        "dragdropcallbacks": "None"
+      },
+      "buttontype": "toggledown"
+    }
+  ],
+  "mixer_children_list": [
+    "ch0_loop1",
+    "ch0_mute1",
+    "ch1_loop1",
+    "ch1_mute1",
+    "ch2_loop1",
+    "ch2_mute1",
+    "ch3_loop1",
+    "ch3_mute1",
+    "ch4_loop1",
+    "ch4_mute1",
+    "ch5_loop1",
+    "ch5_mute1",
+    "ch6_loop1",
+    "ch6_mute1",
+    "ch7_loop1",
+    "ch7_mute1",
+    "bg_texture",
+    "ch0_fader1",
+    "ch1_fader1",
+    "ch2_fader1",
+    "ch3_fader1",
+    "ch4_fader1",
+    "ch5_fader1",
+    "ch6_fader1",
+    "ch7_fader1",
+    "ch0_trigger1",
+    "ch1_trigger1",
+    "ch2_trigger1",
+    "ch3_trigger1",
+    "ch4_trigger1",
+    "ch5_trigger1",
+    "ch6_trigger1",
+    "ch7_trigger1",
+    "ch0_label_comp",
+    "ch1_label_comp",
+    "ch2_label_comp",
+    "ch3_label_comp",
+    "ch4_label_comp",
+    "ch5_label_comp",
+    "ch6_label_comp",
+    "ch7_label_comp",
+    "ch0_label_comp_callbacks",
+    "ch1_label_comp_callbacks",
+    "ch2_label_comp_callbacks",
+    "ch3_label_comp_callbacks",
+    "ch4_label_comp_callbacks",
+    "ch5_label_comp_callbacks",
+    "ch6_label_comp_callbacks",
+    "ch7_label_comp_callbacks"
+  ]
+}

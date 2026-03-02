@@ -1,0 +1,3 @@
+Traceback (most recent call last):
+  File "/project1/datexec1", line 64, in onTableChange
+AttributeError: Neither 'edit()' nor 'build()' was found in the script.

@@ -1,0 +1,353 @@
+============================================================
+build.py â€” Starting network build
+============================================================
+
+--- Step 1: Fix trigger button labels ---
+  Fixed ch0_trigger1 label to 'â–¶ 0'
+  Fixed ch1_trigger1 label to 'â–¶ 1'
+  Fixed ch2_trigger1 label to 'â–¶ 2'
+  Fixed ch3_trigger1 label to 'â–¶ 3'
+  Fixed ch4_trigger1 label to 'â–¶ 4'
+  Fixed ch5_trigger1 label to 'â–¶ 5'
+  Fixed ch6_trigger1 label to 'â–¶ 6'
+  Fixed ch7_trigger1 label to 'â–¶ 7'
+
+--- Step 2: Change label font colors to black ---
+  Set ch0_env_label font to black
+  Set ch0_cache_label font to black
+  Set ch0_out_label font to black
+  Set ch1_env_label font to black
+  Set ch1_cache_label font to black
+  Set ch1_out_label font to black
+  Set ch2_env_label font to black
+  Set ch2_cache_label font to black
+  Set ch2_out_label font to black
+  Set ch3_env_label font to black
+  Set ch3_cache_label font to black
+  Set ch3_out_label font to black
+  Set ch4_env_label font to black
+  Set ch4_cache_label font to black
+  Set ch4_out_label font to black
+  Set ch5_env_label font to black
+  Set ch5_cache_label font to black
+  Set ch5_out_label font to black
+  Set ch6_env_label font to black
+  Set ch6_cache_label font to black
+  Set ch6_out_label font to black
+  Set ch7_env_label font to black
+  Set ch7_cache_label font to black
+  Set ch7_out_label font to black
+
+--- Step 3: Adjust fader handles ---
+  Adjusted ch0_fader1 zones
+  Adjusted ch1_fader1 zones
+  Adjusted ch2_fader1 zones
+  Adjusted ch3_fader1 zones
+  Adjusted ch4_fader1 zones
+  Adjusted ch5_fader1 zones
+  Adjusted ch6_fader1 zones
+  Adjusted ch7_fader1 zones
+
+--- Step 4: Remove old ADSR faders and displays ---
+  Deleted ch0_env_label
+  Deleted ch0_adsr_info
+  Deleted ch0_adsr_display
+  Deleted ch1_env_label
+  Deleted ch1_adsr_info
+  Deleted ch1_adsr_display
+  Deleted ch2_env_label
+  Deleted ch2_adsr_info
+  Deleted ch2_adsr_display
+  Deleted ch3_env_label
+  Deleted ch3_adsr_info
+  Deleted ch3_adsr_display
+  Deleted ch4_env_label
+  Deleted ch4_adsr_info
+  Deleted ch4_adsr_display
+  Deleted ch5_env_label
+  Deleted ch5_adsr_info
+  Deleted ch5_adsr_display
+  Deleted ch6_env_label
+  Deleted ch6_adsr_info
+  Deleted ch6_adsr_display
+  Deleted ch7_env_label
+  Deleted ch7_adsr_info
+  Deleted ch7_adsr_display
+
+--- Step 5: Create interactive ADSR displays ---
+  Created ch0_adsr_display
+  Created ch0_adsr_info
+  Created ch0_env_label
+  Created ch1_adsr_display
+  Created ch1_adsr_info
+  Created ch1_env_label
+  Created ch2_adsr_display
+  Created ch2_adsr_info
+  Created ch2_env_label
+  Created ch3_adsr_display
+  Created ch3_adsr_info
+  Created ch3_env_label
+  Created ch4_adsr_display
+  Created ch4_adsr_info
+  Created ch4_env_label
+  Created ch5_adsr_display
+  Created ch5_adsr_info
+  Created ch5_env_label
+  Created ch6_adsr_display
+  Created ch6_adsr_info
+  Created ch6_env_label
+  Created ch7_adsr_display
+  Created ch7_adsr_info
+  Created ch7_env_label
+
+--- Step 6: Create mixer_panel_outputs ---
+  Deleted btn_mixdown1
+  Deleted btn_out_ava1
+  Deleted btn_out_hires1
+  Deleted outputs_label
+  Deleted output_viewer
+  Created mixer_panel_outputs container
+  Created outputs_label
+  Created output_switch
+  Created output_viewer
+  Created btn_mixdown1
+  Created btn_out_ava1
+  Created btn_out_hires1
+  Linked output_switch to buttons: btn_mixdown1, btn_out_ava1, btn_out_hires1
+
+--- Step 7: Create mixer_panel_inputs ---
+  Deleted btn_audio1
+  Deleted btn_visual_file1
+  Deleted btn_visual_const1
+  Deleted inputs_label
+  Deleted switch_viewer
+  Deleted preview_in_signal
+  Deleted preview_moviefilein2
+  Deleted preview_constant1
+  Deleted label_in_signal
+  Deleted label_moviefilein2
+  Deleted label_constant1
+  Created mixer_panel_inputs container
+  Created inputs_label
+  Created switch_viewer (shows switch1 output)
+  Created btn_audio1
+  Created preview_in_signal
+  Created btn_visual_file1
+  Created preview_moviefilein2
+  Created btn_visual_const1
+  Created preview_constant1
+  Linked switch1 to buttons: btn_audio1, btn_visual_file1, btn_visual_const1
+
+--- Step 8: Create UNIT container ---
+  Deleted mixer_panel_inputs_ref
+  Deleted mixer_panel_ref
+  Deleted mixer_panel_outputs_ref
+  Created UNIT container
+  Added mixer_panel_inputs_ref to UNIT (x=0)
+  Added mixer_panel_ref to UNIT (x=200)
+  Added mixer_panel_outputs_ref to UNIT (x=1000)
+
+--- Step 9: Verify panels ---
+  mixer_panel verified
+  mixer_panel_inputs verified
+  mixer_panel_outputs verified
+  UNIT verified
+
+--- Step 10: Fix broken operator expressions ---
+  Cleared broken expression on trigger1.attack, set to 0.1
+  Cleared broken expression on trigger2.attack, set to 0.1
+  Cleared broken expression on trigger3.attack, set to 0.1
+  Cleared broken expression on trigger4.attack, set to 0.1
+  Cleared broken expression on trigger5.attack, set to 0.1
+  Cleared broken expression on trigger6.attack, set to 0.1
+  Cleared broken expression on trigger7.attack, set to 0.1
+  Cleared broken expression on trigger8.attack, set to 0.1
+  Cleared broken expression on level_sample_8.opacity, set to 1.0
+  Cleared broken expression on level_sample_9.opacity, set to 1.0
+  Cleared broken expression on level_sample_10.opacity, set to 1.0
+  Cleared broken expression on level_sample_11.opacity, set to 1.0
+  Cleared broken expression on level_sample_12.opacity, set to 1.0
+  Cleared broken expression on level_sample_13.opacity, set to 1.0
+  Cleared broken expression on level_sample_14.opacity, set to 1.0
+  Cleared broken expression on level_sample_15.opacity, set to 1.0
+
+============================================================
+build.py â€” Build complete!
+============================================================
+Log written to C:/Users/HAL/Documents/Projects/- tools/- audio analyser/AVA 10.0/build_log.txt
+============================================================
+build.py â€” Starting network build
+============================================================
+
+--- Step 1: Fix trigger button labels ---
+  Fixed ch0_trigger1 label to 'â–¶ 0'
+  Fixed ch1_trigger1 label to 'â–¶ 1'
+  Fixed ch2_trigger1 label to 'â–¶ 2'
+  Fixed ch3_trigger1 label to 'â–¶ 3'
+  Fixed ch4_trigger1 label to 'â–¶ 4'
+  Fixed ch5_trigger1 label to 'â–¶ 5'
+  Fixed ch6_trigger1 label to 'â–¶ 6'
+  Fixed ch7_trigger1 label to 'â–¶ 7'
+
+--- Step 2: Change label font colors to black ---
+  Set ch0_env_label font to black
+  Set ch0_cache_label font to black
+  Set ch0_out_label font to black
+  Set ch1_env_label font to black
+  Set ch1_cache_label font to black
+  Set ch1_out_label font to black
+  Set ch2_env_label font to black
+  Set ch2_cache_label font to black
+  Set ch2_out_label font to black
+  Set ch3_env_label font to black
+  Set ch3_cache_label font to black
+  Set ch3_out_label font to black
+  Set ch4_env_label font to black
+  Set ch4_cache_label font to black
+  Set ch4_out_label font to black
+  Set ch5_env_label font to black
+  Set ch5_cache_label font to black
+  Set ch5_out_label font to black
+  Set ch6_env_label font to black
+  Set ch6_cache_label font to black
+  Set ch6_out_label font to black
+  Set ch7_env_label font to black
+  Set ch7_cache_label font to black
+  Set ch7_out_label font to black
+
+--- Step 3: Adjust fader handles ---
+  Adjusted ch0_fader1 zones
+  Adjusted ch1_fader1 zones
+  Adjusted ch2_fader1 zones
+  Adjusted ch3_fader1 zones
+  Adjusted ch4_fader1 zones
+  Adjusted ch5_fader1 zones
+  Adjusted ch6_fader1 zones
+  Adjusted ch7_fader1 zones
+
+--- Step 4: Remove old ADSR faders and displays ---
+  Deleted ch0_env_label
+  Deleted ch0_adsr_info
+  Deleted ch0_adsr_display
+  Deleted ch1_env_label
+  Deleted ch1_adsr_info
+  Deleted ch1_adsr_display
+  Deleted ch2_env_label
+  Deleted ch2_adsr_info
+  Deleted ch2_adsr_display
+  Deleted ch3_env_label
+  Deleted ch3_adsr_info
+  Deleted ch3_adsr_display
+  Deleted ch4_env_label
+  Deleted ch4_adsr_info
+  Deleted ch4_adsr_display
+  Deleted ch5_env_label
+  Deleted ch5_adsr_info
+  Deleted ch5_adsr_display
+  Deleted ch6_env_label
+  Deleted ch6_adsr_info
+  Deleted ch6_adsr_display
+  Deleted ch7_env_label
+  Deleted ch7_adsr_info
+  Deleted ch7_adsr_display
+
+--- Step 5: Create interactive ADSR displays ---
+  Created ch0_adsr_display
+  Created ch0_adsr_info
+  Created ch0_env_label
+  Created ch1_adsr_display
+  Created ch1_adsr_info
+  Created ch1_env_label
+  Created ch2_adsr_display
+  Created ch2_adsr_info
+  Created ch2_env_label
+  Created ch3_adsr_display
+  Created ch3_adsr_info
+  Created ch3_env_label
+  Created ch4_adsr_display
+  Created ch4_adsr_info
+  Created ch4_env_label
+  Created ch5_adsr_display
+  Created ch5_adsr_info
+  Created ch5_env_label
+  Created ch6_adsr_display
+  Created ch6_adsr_info
+  Created ch6_env_label
+  Created ch7_adsr_display
+  Created ch7_adsr_info
+  Created ch7_env_label
+
+--- Step 6: Create mixer_panel_outputs ---
+  Deleted btn_mixdown1
+  Deleted btn_out_ava1
+  Deleted btn_out_hires1
+  Deleted outputs_label
+  Deleted output_viewer
+  Created mixer_panel_outputs container
+  Created outputs_label
+  Created output_switch
+  Created output_viewer
+  Created btn_mixdown1
+  Created btn_out_ava1
+  Created btn_out_hires1
+  Linked output_switch to buttons: btn_mixdown1, btn_out_ava1, btn_out_hires1
+
+--- Step 7: Create mixer_panel_inputs ---
+  Deleted btn_audio1
+  Deleted btn_visual_file1
+  Deleted btn_visual_const1
+  Deleted inputs_label
+  Deleted switch_viewer
+  Deleted preview_in_signal
+  Deleted preview_moviefilein2
+  Deleted preview_constant1
+  Deleted label_in_signal
+  Deleted label_moviefilein2
+  Deleted label_constant1
+  Created mixer_panel_inputs container
+  Created inputs_label
+  Created switch_viewer (shows switch1 output)
+  Created btn_audio1
+  Created preview_in_signal
+  Created btn_visual_file1
+  Created preview_moviefilein2
+  Created btn_visual_const1
+  Created preview_constant1
+  Linked switch1 to buttons: btn_audio1, btn_visual_file1, btn_visual_const1
+
+--- Step 8: Create UNIT container ---
+  Deleted mixer_panel_inputs_ref
+  Deleted mixer_panel_ref
+  Deleted mixer_panel_outputs_ref
+  Created UNIT container
+  Added mixer_panel_inputs_ref to UNIT (x=0)
+  Added mixer_panel_ref to UNIT (x=200)
+  Added mixer_panel_outputs_ref to UNIT (x=1000)
+
+--- Step 9: Verify panels ---
+  mixer_panel verified
+  mixer_panel_inputs verified
+  mixer_panel_outputs verified
+  UNIT verified
+
+--- Step 10: Fix broken operator expressions ---
+  trigger1.attack OK (mode=ParMode.CONSTANT)
+  trigger2.attack OK (mode=ParMode.CONSTANT)
+  trigger3.attack OK (mode=ParMode.CONSTANT)
+  trigger4.attack OK (mode=ParMode.CONSTANT)
+  trigger5.attack OK (mode=ParMode.CONSTANT)
+  trigger6.attack OK (mode=ParMode.CONSTANT)
+  trigger7.attack OK (mode=ParMode.CONSTANT)
+  trigger8.attack OK (mode=ParMode.CONSTANT)
+  level_sample_8.opacity OK
+  level_sample_9.opacity OK
+  level_sample_10.opacity OK
+  level_sample_11.opacity OK
+  level_sample_12.opacity OK
+  level_sample_13.opacity OK
+  level_sample_14.opacity OK
+  level_sample_15.opacity OK
+
+============================================================
+build.py â€” Build complete!
+============================================================

@@ -1,0 +1,16 @@
+{
+  "background": null,
+  "text_fixed": [
+    "ch0_label_comp",
+    "ch1_label_comp",
+    "ch2_label_comp",
+    "ch3_label_comp",
+    "ch4_label_comp",
+    "ch5_label_comp",
+    "ch6_label_comp",
+    "ch7_label_comp"
+  ],
+  "errors": [
+    "Background: 'td.ParCollection' object has no attribute 'monochrome' Context:/project1/sandbox/mixer_panel/bg_texture"
+  ]
+}

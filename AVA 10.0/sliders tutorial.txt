@@ -1,0 +1,508 @@
+hello and welcome back to another uh
+lesson on basic UI
+customization uh today we're going to
+talk about sliders the default component
+slider that a lot of you might be
+familiar with uh is great but it is not
+very uh friendly looking um for
+graphical interfaces for a kids project
+or some other customized look and feel
+that your art Department might have
+given you uh usually this slider will
+not uh be good enough uh for that it
+just isn't the right look so we want to
+create one that we can customize that is
+good for you know whatever design that
+you want might need to do uh so we're
+going to create a version uh that we're
+going to start with a basic version and
+then we'll show you how to um add some
+graphics to it to make it look a lot
+better uh to match whatever your
+designer has brought to you so we're
+going to start with uh this container
+right here um and we're going to pop out
+a view for us to look at while we're
+coding it just to make it uh easy to pay
+attention and and see the results I'm
+going to go into here and we're going to
+recreate this so the first thing I'm
+going to do is delete it all start
+fresh so we need to make uh there's two
+main parts when you make a slider there
+is the handle that you actually drag
+back and forth and then there's the
+background so we're going to start with
+just a container in that container we
+are going to rename
+handle we are going to set its width and
+this is just personal choice I've made
+for this tutorial I'm going to set it
+for a width of 50 and we are going to
+set its height uh to
+80 uh also we need to set the
+origin which is where the center uh XY
+is on this thing because when we're
+dragging around we want to measure from
+the center so we're going to change this
+horizontal origin to 0.5 and we're going
+to change this ver vertical origin to
+05 all right now of course right now it
+doesn't look like anything fancy so we
+are going to drop in a
+rectangle to be our standing graphic for
+right
+now and there it is and we doesn't
+really care what we name it we're going
+to drop that into the background and
+we're going to change a couple of things
+here so I'm just going to set it to
+pixels and just same uh size that I had
+for the other other the handle I'll set
+it for 50 height of 80 uh and we need it
+to set us
+pixels and we need to then go into um
+I'm sorry that should have been the
+resolution the
+resolution custom Le there it is okay so
+we set that to width of 50 height of 80
+uh then we go back to our uh size here
+we can just go to fraction and set it 1:
+one that gives us a box that fills up
+the entire space great we also just for
+uh make it a little prettier let's round
+the corners let's set the border to
+pixels into uh
+three and that now gives us our handle
+and you can see it down here in the
+corner and we'll end up moving that into
+the proper place the next thing we need
+to do is have our background box uh that
+it slides the little track that it
+slides in uh so again we'll do another
+rectangle and this background we're
+going to change the uh resolution uh to
+the full height and width of the parent
+and uh I can you can do it
+programmatically which is the way I'm
+used to doing it but there is an option
+called parent panel size that
+automatically makes it f whatever its
+parent is which is this right here uh
+that's a tip from alpha Moonbase uh I
+just am not used to doing it that way
+but definitely a good tip uh saves you a
+little bit of of writing some code uh
+the next thing we need to do is set the
+uh width of the uh and height of the Box
+inside here so we're going to set that
+to
+pixels and we are going to set the width
+I like to do it 80% so I'm going to get
+the parent um with
+uh and then we're going to uh divide or
+we're going to multiply it times 08 so
+make it
+80% then I would like to take the handle
+height which is currently 80 but
+dynamically we'll just put it in with uh
+this way in case we ever to go back and
+decide to change that uh so we'll go to
+op we'll Target the
+handle and we will get its uh width
+uh and that's
+50 uh but actually we want the I'm sorry
+we want to do the height of the handle
+and then we want to multiply that uh
+times 05 so we'll get half height so now
+we need to plug that into the background
+of this so I'm going to just make a
+null and I'm going to rename that BG for
+background and I've already got this
+panel set because I previously had
+worked on it uh but if you go into look
+you set /bg SL makes it look inside of
+itself BG is the name of that
+rectangle or that null okay so we have
+Drag
+the handle and we have the
+track um but uh you know they're not in
+the right place yet so we need to make
+this handle uh float in the center and
+be draggable so in order to do that we
+go to uh
+panel and we go to the drag to
+reposition and we turn it to
+component so now by default it's set to
+an X range of 0 to 100 and Y is set to 0
+to 100 well so you basically have a 100
+by 100 box that you can now drag this
+around inside of uh of course we need it
+to get onto the line and then slide back
+and forth on the line so we need to
+properly set this range uh I'm going to
+do that with a little bit of code here
+so for we're dealing with the X so from
+left to right we made this uh background
+80% so we want the uh beginning of the
+range to start at 10% of whatever the
+parent width is and go to 90% of
+whatever the parent width is so writing
+just a little bit of code here we say uh
+me.
+parent
+uh do
+width times .1 that's 10% so that gets
+us our starting point now in addition to
+doing it um this way we also want to
+take into account the width of the
+handle itself uh we want to make sure
+that this goes all the way to the end
+because right now it stops right at the
+Edge versus being centered on that edge
+so in order to get that centered on the
+edge we need to take in half the width
+we need to basically subtract half the
+width of the handle so we can do that by
+uh saying me because we're in the handle
+right now and saying
+par. width divided by two and that will
+subtract half the width and allow us to
+Center our handle on that line there so
+that our slider feels like you know most
+sliders feel like they go to the edge
+there uh and Center on the the uh end
+and the the beginning and the end so
+that is how we set the starting range we
+are going to do the exact same from just
+copy and paste to the uh the upper end
+of the X range except we wanted to be on
+0.9
+90% so now we can drag from left to
+right fantastic okay but you notice that
+we have a lot we have vertical drift
+here we're able to drag up and down we
+actually want that to just lock in the
+center we're going to use a little more
+code here and we're going to say me do
+parent uh dot
+height divided by
+two and we are also going to
+subtract uh the half height of the
+handle so we'll do me. par. H divided
+two
+again it's height instead of width this
+time and now that sets it and we're it's
+we're we're going to use the same exact
+number uh for the minimum and maximum
+state of the uh H um H range because we
+don't want it to go up and down we want
+to just stay right at that Center Line
+so now that we've locked that in we now
+have a slider that can go from left to
+right and it's doing its thing that's
+great okay so uh now we need to add uh
+some output to this thing and put a
+label uh on top of it as kind of a
+minimum um look here uh so to get the
+Math
+position of where this thing is we need
+to figure out
+where um the handle is in in a relative
+space to the uh the background so to do
+that we're just going to add a little
+constant chop here and that will be
+where we uh put in our math for uh the
+handle and uh what we're going to do is
+we're going to uh actually we're it's
+not even going to be math we're just
+going to take the
+exposition uh of the handle and just
+drop it into this first constant here
+and so you just click on this expansion
+and we'll type in op dot I'm sorry op
+parentheses quote
+handle and your
+parentheses. par. I'm sorry bar
+dox and now that gives us uh a number to
+work with of course that number is not
+you know zero to 100 so we need to now
+rearrange it put it in a using a math
+shop we will change the
+range and we're going to adjust that
+range so that it is uh in alignment with
+that background map that we did so we're
+going to be uh changing the
+range uh the from to range is going to
+be starting
+at uh me.
+parent uhar dowith or you can type in
+with there's two ways of getting to that
+variable uh times uh 0.1 that gives us
+that start again we can copy and paste
+that down to the second one do 0.9 so
+that gives us that point 10% to 90% to
+keep that 80% WID if that hopefully at
+math Clicks in your head that that's
+right and then we need to change our
+output range from zero to 100
+there we go uh so now we have a 0 to 100
+if you look in that math Channel there
+um it's currently uh has a decimal point
+I I prefer that to be an integer so we
+can go back to our math here go to
+op and uh we can uh make the integer by
+just rounding so now we have rounded to
+the nearest integer and that gives us
+our range of 0 to 100
+Label
+fantastic so now let's get uh another
+um uh container in here that will become
+our label that floats above the
+container so um I'm sorry above the
+handle so we'll call this
+label and where I'm just going to parent
+it to the uh handle that just makes it
+easier and uh then we're going to create
+a text uh top to put our uh uh actual
+label into from the the math here uh so
+we're going to and then I'll just for
+now I'll drag that onto the background
+so that fits and we will change the
+resolution to match the label
+resolution so I'll go in here and just
+say
+op
+um label
+uh do
+width
+and also
+height all right and we'll properly size
+that so that it is um let's do 100 by 50
+so 100 a width of
+100 by a height of
+50 and now we need to
+uh figure out uh what
+the um what the label needs to to
+display here so we go to our text one we
+go to text we expand this down and now
+we need to type in um this needs to be
+so the the integer the the 100% coming
+out is is if we if we target that uh
+op math one
+uh then we do a a square bracket so we
+can talk to the channel Chan
+one
+uh that is probably I think going to
+give us an error when we do that and you
+have to tell it to uh uh I guess it it
+doesn't actually uh for whatever reason
+I thought but the reason anyway the
+reason I say is we got to do a little
+extra here because I don't want that
+decimal point so what I want to do is uh
+the easiest way to round that off is to
+make it an INT so right now it's
+displaying as a float we're going to
+make it an INT but if I do that uh a lot
+of times I'll get an error so I usually
+have to do that as a
+string um again it's not doing it to me
+now but I'm just going to do it anyway
+I'm GNA add a string wrapper to this so
+now it's 100 and it's a
+string uh then we're going to add to it
+uh a percentage
+sign so plus percentage
+and now we're going to tweak the font
+size a little bit we'll go to font we'll
+take the size to
+15 great and we need to offset it uh so
+I'm going to click on the label
+container and I'm going to change the X
+to be uh let's see here we'll make the
+X um to cerate over top of it uh so
+we'll go and type
+op handle
+and we will grab the uh do
+width and we will divide by two and that
+centers it up on top of it and that's
+kind of hard to see right now because
+it's floating here so we need to change
+the vertical to get it up above uh so
+now let's change that height uh so we
+click again on label we go to Y and
+let's do op handle again
+and now we're going to uh do the
+height uh and we're going to do uh plus
+let's do plus
+30 uh and that puts it up above the
+handle uh that looks a little
+off and I think that's because let's see
+why is that why is that in a weird place
+probably because I need a Center my uh U
+my origin on my label so let's go ahead
+and go to origin let's set that to 0.5
+there we go and I don't know if I I
+don't think I have to do that
+on there we go so I set my origin to
+center it on the center of the label box
+it's a little confusing but that origin
+stuff makes just a real big difference
+on your alignment when you're trying to
+Center things up so by sending it to the
+center it just helps all the math make
+it a little easier so now have a I mean
+Slider
+we have a label we I mean we have a
+label on top we have a handle we are
+able to drag it this is a slider uh but
+you know a lot of the sliders a lot of
+the way people are used to working with
+sliders is not 0o to 100 but zero to one
+so let's do one more math uh math shop
+here
+math and let's just change that range
+from what we now know be to be 0 to 100
+and now it's just going to be 0 to one
+and then we're going to stick that to an
+out and now it reacts like the built-in
+slider we're going to be outputting a
+zero to one value that we can use in the
+interface all right great uh I want to
+add one more piece of uh of look and
+feel here I'm going to duplicate our
+rectangle
+and I'm going to uh change the color
+just for I'm just going to change it to
+Orange
+and what I'm going to do is I want
+to
+um set
+its size based on the
+percentage so what we're going to do
+here is go
+to um let's see here the size
+uh we're going to take it's already
+currently set to 80% okay so that's kind
+of the starting Place uh that we that's
+the biggest can be so now we're going to
+multiply it uh times that percentage of
+math one chop so
+op uh math actually we're going to do
+math two to zero to one makes it real
+simple uh so basically we're we're
+giving it another um percentage to
+multiply against based on what the real
+output percentage is so if I hit that I
+get a little little error here and
+that's because I forgot the
+channel uh Chan one there we go so now
+uh it's giving me if you can see there
+you see that bar is filling up based on
+the percentage fantastic but we actually
+need to justify it
+left okay but we need to offset it so
+that it is starting at 10% so it lines
+up with the other one so we'll go to the
+center uh X and we're going to type
+in uh me.
+parent uh
+width and we're going to multiply that
+uh times
+0.1
+uh let's see did I do that oh and I've
+also got to set it to pixels sorry so
+let me type in that one more time me
+dot
+parent uh
+width
+times 0.1 sorry
+0.1 all right so now I get a
+fill that is uh the proper um width of
+whatever the percentage is uh so now we
+need to combine those two using either a
+composite or an over we'll just do an
+over so we take that over bottom one is
+the background fully filled top one is
+that percentage fill and now we can plug
+that into our BG and now we have that
+fill different color on the other side
+of the bar and that's it we have now
+made a uh custom slider based on uh just
+a couple containers and very little code
+just a little bit of Snippets here and
+there and that gives us our 0 to 100
+uh if I back out here I can now connect
+that back into our null and you can see
+that performs just like the normal
+built-in comp
+slider if I activate it
+here so yeah we're able to uh this is a
+fully working custom slider fantastic so
+let's go and look how this differs it's
+really just Graphics we're just changing
+out the graphics so if I look in here
+I have done a little bit of I've
+imported a PNG file I've transformed it
+to give me some border space around it
+then I've uh just uh copied it inverted
+it made it black blurred it and offset
+it so that I could add a drop shadow
+behind it uh and that just gives me a
+nicer looking handle I've changed the
+font two different color and a in a
+different font face I'm using aerial
+black I've changed the uh
+fill uh to a
+gradient I have imported a actually I
+haven't imported anything I'm using
+built-in rectangle with rounded corner
+but I'm using a couple of them uh I'm
+combining and comping over the uh
+gradient here I made another one uh
+underneath and offset it so I get a
+little highlight underneath the bar uh
+then I fed it into yet another
+one um this is the actual uh bar that
+like our previous example uh this is the
+actual background bar the rest of it is
+just comped in behind it because you can
+whenever you have a rectangle you can go
+to output and basically tell it to show
+all the previous stuff that's in the
+chain so it's just a a shortcut to
+comping but if you just turn that off
+this is still the standard uh fill bar
+we're just adding some decoration behind
+it and then that just as a previous
+examp previous example that we just
+completed there we've got that fill are
+reading off of the percentages so that's
+all I did is I just added a handle did a
+little bit of uh of uh little effects
+here layering uh shadows and just
+dressing it up a little bit but
+functionality wise it's exactly the same
+so just wanted to show you guys what is
+possible very simply in making one of
+these bars you can do the exact same
+thing uh to flip it vertical you got to
+change out your height for your your uh
+width for your height you know when it
+comes to all the measurements and stuff
+and but you get the idea I think you
+could extrapolate how to do this as a
+vertical versus a horizontal pretty
+simply uh but very little math is
+involved pretty straightforward I hope
+this was uh educational that you've
+learned something to make you know like
+it isn't that hard to to create some of
+these uh these looks and feels uh and
+not have to use the default uh interface
+so leave any comments uh I'll have the
+files downloadable below for you to uh
+see this finished piece here and you can
+modify it from there for your needs if
+you'd like to thanks for watching

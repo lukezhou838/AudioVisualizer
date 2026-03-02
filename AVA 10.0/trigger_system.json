@@ -1,0 +1,88 @@
+{
+  "trigger_bindings": [
+    {
+      "cache": 0,
+      "note": 60,
+      "expression_set": true
+    },
+    {
+      "cache": 1,
+      "note": 61,
+      "expression_set": true
+    },
+    {
+      "cache": 2,
+      "note": 62,
+      "expression_set": true
+    },
+    {
+      "cache": 3,
+      "note": 63,
+      "expression_set": true
+    },
+    {
+      "cache": 4,
+      "note": 64,
+      "expression_set": true
+    },
+    {
+      "cache": 5,
+      "note": 65,
+      "expression_set": true
+    },
+    {
+      "cache": 6,
+      "note": 66,
+      "expression_set": true
+    },
+    {
+      "cache": 7,
+      "note": 67,
+      "expression_set": true
+    }
+  ],
+  "loop_bindings": [],
+  "cache_info": [
+    {
+      "name": "cache_sample_0",
+      "relevant_pars": [],
+      "all_pars_count": 32
+    },
+    {
+      "name": "cache_sample_1",
+      "relevant_pars": [],
+      "all_pars_count": 32
+    },
+    {
+      "name": "cache_sample_2",
+      "relevant_pars": [],
+      "all_pars_count": 32
+    },
+    {
+      "name": "cache_sample_3",
+      "relevant_pars": [],
+      "all_pars_count": 32
+    },
+    {
+      "name": "cache_sample_4",
+      "relevant_pars": [],
+      "all_pars_count": 32
+    },
+    {
+      "name": "cache_sample_5",
+      "relevant_pars": [],
+      "all_pars_count": 32
+    },
+    {
+      "name": "cache_sample_6",
+      "relevant_pars": [],
+      "all_pars_count": 32
+    },
+    {
+      "name": "cache_sample_7",
+      "relevant_pars": [],
+      "all_pars_count": 32
+    }
+  ],
+  "errors": []
+}

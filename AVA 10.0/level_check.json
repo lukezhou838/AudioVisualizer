@@ -1,0 +1,88 @@
+{
+  "level_tops": [
+    {
+      "name": "level_sample_0",
+      "error": "Error in /project1/sandbox/level_sample_0 parameter opacity"
+    },
+    {
+      "name": "level_sample_1",
+      "error": "Error in /project1/sandbox/level_sample_1 parameter opacity"
+    },
+    {
+      "name": "level_sample_2",
+      "error": "Error in /project1/sandbox/level_sample_2 parameter opacity"
+    },
+    {
+      "name": "level_sample_3",
+      "error": "Error in /project1/sandbox/level_sample_3 parameter opacity"
+    },
+    {
+      "name": "level_sample_4",
+      "error": "Error in /project1/sandbox/level_sample_4 parameter opacity"
+    },
+    {
+      "name": "level_sample_5",
+      "error": "Error in /project1/sandbox/level_sample_5 parameter opacity"
+    },
+    {
+      "name": "level_sample_6",
+      "error": "Error in /project1/sandbox/level_sample_6 parameter opacity"
+    },
+    {
+      "name": "level_sample_7",
+      "error": "Error in /project1/sandbox/level_sample_7 parameter opacity"
+    }
+  ],
+  "errors": [
+    "level_sample_0: Error in /project1/sandbox/level_sample_0 parameter opacity",
+    "level_sample_1: Error in /project1/sandbox/level_sample_1 parameter opacity",
+    "level_sample_2: Error in /project1/sandbox/level_sample_2 parameter opacity",
+    "level_sample_3: Error in /project1/sandbox/level_sample_3 parameter opacity",
+    "level_sample_4: Error in /project1/sandbox/level_sample_4 parameter opacity",
+    "level_sample_5: Error in /project1/sandbox/level_sample_5 parameter opacity",
+    "level_sample_6: Error in /project1/sandbox/level_sample_6 parameter opacity",
+    "level_sample_7: Error in /project1/sandbox/level_sample_7 parameter opacity"
+  ],
+  "faders": [
+    {
+      "name": "ch0_fader1",
+      "path": "/project1/sandbox/mixer_panel/ch0_fader1",
+      "value0": 0.5
+    },
+    {
+      "name": "ch1_fader1",
+      "path": "/project1/sandbox/mixer_panel/ch1_fader1",
+      "value0": 0.5
+    },
+    {
+      "name": "ch2_fader1",
+      "path": "/project1/sandbox/mixer_panel/ch2_fader1",
+      "value0": 0.5
+    },
+    {
+      "name": "ch3_fader1",
+      "path": "/project1/sandbox/mixer_panel/ch3_fader1",
+      "value0": 0.5
+    },
+    {
+      "name": "ch4_fader1",
+      "path": "/project1/sandbox/mixer_panel/ch4_fader1",
+      "value0": 0.5
+    },
+    {
+      "name": "ch5_fader1",
+      "path": "/project1/sandbox/mixer_panel/ch5_fader1",
+      "value0": 0.5
+    },
+    {
+      "name": "ch6_fader1",
+      "path": "/project1/sandbox/mixer_panel/ch6_fader1",
+      "value0": 0.5
+    },
+    {
+      "name": "ch7_fader1",
+      "path": "/project1/sandbox/mixer_panel/ch7_fader1",
+      "value0": 0.9795918367346939
+    }
+  ]
+}

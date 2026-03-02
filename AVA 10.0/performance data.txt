@@ -1,0 +1,2868 @@
+AudioVisualizerRT v1.0
+Real-time Audio to Visual Converter with CUDA FFT
+
+
+=== AudioVisualizerRT ===
+FFT Size: 4096
+Hop Size: 1024
+Image Size: 512x512
+Frame Rate: 46.875 fps
+Transport: Both
+
+GPU Memory: 1.1 GB / 7.1 GB
+System RAM: 16.0 GB / 31.4 GB
+Process RAM: 119 MB
+
+
+=== Audio Engine Initialization ===
+Requested input device ID: -1
+Requested output device ID: -1
+Using default capture device
+Selected INPUT device: Microphone Array (Senary Audio)
+Using default render device
+Selected OUTPUT device: Headphones (Senary Audio)
+
+--- Audio Device Format Analysis ---
+INPUT device native format:  48000 Hz, 2 ch, 32 bits
+OUTPUT device native format: 48000 Hz, 2 ch, 32 bits
+Γ£ô Sample rates match
+Requested format: 48000 Hz, 2 ch, 32 bits
+--------------------------------------
+
+Audio engine initialized: 48000 Hz, 512 samples requested
+  WASAPI input buffer: 1056 samples (22.0 ms)
+  WASAPI output buffer: 1056 samples (22.0 ms)
+  Channels: 2 in / 2 out
+
+ΓòöΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòù
+Γòæ             PARAMETER ANALYSIS FOR LOSSLESS ENCODING         Γòæ
+ΓòáΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòú
+Γòæ FFT Size:        4096 ΓåÆ  2049 frequency bins                 Γòæ
+Γòæ Hop Size:        1024 ΓåÆ  46.9 fps visual frame rate          Γòæ
+Γòæ Sample Rate:    48000 Hz                                     Γòæ
+Γòæ Bins/Row:           8 ΓåÆ requires  257 rows                     Γòæ
+Γòæ Image Size:     512x 512 (section width:  64 px)            Γòæ
+Γòæ Freq Res:       11.72 Hz/bin                                 Γòæ
+Γòæ Time Res:       21.33 ms/frame                               Γòæ
+ΓòáΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòú
+Γòæ STATUS: Γ£ô VALID - Parameters are compatible                  Γòæ
+ΓòÜΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓò¥
+
+SpectralProcessor initialized: FFT=4096 Hop=1024 SR=48000 FPS=46.88
+SharedMemory sender created: AudioVisualizerRT (512x512)
+Spout sender initialized: AudioVisualizerRT (512x512, RGBA32F)
+Spout sender active: AudioVisualizerRT
+Spout receiver configured to listen for: AudioVisualizerRT_Return
+Spout receiver listening for: AudioVisualizerRT_Return
+OpenGL 3.3 loaded
+Fonts rebuilt at scale: 2.00 (font size: 32.00px)
+Display initialized: 1260x740 (DPI Scale: 2.00)
+Running... Press Ctrl+C to stop
+
+Available Input Devices:
+  [0] Voicemeeter Out A5 (VB-Audio Voicemeeter VAIO)
+  [1] Voicemeeter Out A1 (VB-Audio Voicemeeter VAIO)
+  [2] Voicemeeter Out B3 (VB-Audio Voicemeeter VAIO)
+  [3] Voicemeeter Out B2 (VB-Audio Voicemeeter VAIO)
+  [4] Microphone Array (Senary Audio)
+  [5] Voicemeeter Out B1 (VB-Audio Voicemeeter VAIO)
+  [6] Voicemeeter Out A4 (VB-Audio Voicemeeter VAIO)
+  [7] Webcam 3 (NDI Webcam Audio)
+  [8] Webcam 1 (NDI Webcam Audio)
+  [9] CABLE Output (VB-Audio Virtual Cable)
+      ^ Auto-selected as default input
+  [10] Voicemeeter Out A3 (VB-Audio Voicemeeter VAIO)
+  [11] Webcam 2 (NDI Webcam Audio)
+  [12] Voicemeeter Out A2 (VB-Audio Voicemeeter VAIO)
+  [13] Webcam 4 (NDI Webcam Audio)
+  [14] Microphone (Senary Audio)
+Available Output Devices:
+  [0] Voicemeeter In 5 (VB-Audio Voicemeeter VAIO)
+  [1] Voicemeeter In 3 (VB-Audio Voicemeeter VAIO)
+  [2] Voicemeeter Input (VB-Audio Voicemeeter VAIO)
+  [3] CABLE In 16ch (VB-Audio Virtual Cable)
+  [4] CABLE Input (VB-Audio Virtual Cable)
+  [5] Voicemeeter In 1 (VB-Audio Voicemeeter VAIO)
+  [6] Voicemeeter In 2 (VB-Audio Voicemeeter VAIO)
+  [7] Voicemeeter In 4 (VB-Audio Voicemeeter VAIO)
+  [8] Voicemeeter AUX Input (VB-Audio Voicemeeter VAIO)
+  [9] Voicemeeter VAIO3 Input (VB-Audio Voicemeeter VAIO)
+  [10] Speakers (Senary Audio)
+  [11] Headphones (Senary Audio)
+
+
+=== Changing Audio Devices ===
+Input: CABLE Output (VB-Audio Virtual Cable)
+Output: Default
+
+=== Audio Engine Initialization ===
+Requested input device ID: 9
+Requested output device ID: -1
+Found 15 capture devices
+Selected INPUT device: CABLE Output (VB-Audio Virtual Cable)
+Using default render device
+Selected OUTPUT device: Headphones (Senary Audio)
+
+--- Audio Device Format Analysis ---
+INPUT device native format:  48000 Hz, 2 ch, 32 bits
+OUTPUT device native format: 48000 Hz, 2 ch, 32 bits
+Γ£ô Sample rates match
+Requested format: 48000 Hz, 2 ch, 32 bits
+--------------------------------------
+
+Audio engine initialized: 48000 Hz, 512 samples requested
+  WASAPI input buffer: 1056 samples (22.0 ms)
+  WASAPI output buffer: 1056 samples (22.0 ms)
+  Channels: 2 in / 2 out
+Audio engine restarted successfully
+
+Spectral Debug: 2049 bins, 2049 non-zero, maxMag=0.0
+Encode Debug [Linear Y]: binsPerRow=8, numBins=2049, Y range=[256-511], binRange=[0-2047], pixels=2046
+Visual Debug: 512x512, 2043 non-zero pixels, maxVal=1.0
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8960, min=0, max=9920 samples
+Underruns: 17 (+17 since last), rate=8.81%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 193
+Last underrun: 972ms since start
+Status: Γ£ù SEVERE DROPOUTS - buffer too small or CPU overloaded
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.066
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 120/120 | Peak: 0.105 | FFT: 0.81ms | SNR: 1.0dB | Corr: 0.491 | Lat: 200.7ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9920, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=4.43%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 384
+Last underrun: 972ms since start
+Status: ΓÜá MODERATE DROPOUTS - consider increasing buffer
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.224
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 218/218 | Peak: 0.116 | FFT: 0.62ms | SNR: 0.0dB | Corr: 0.168 | Lat: 202.7ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9344, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=2.92%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 583
+Last underrun: 972ms since start
+Status: ΓÜá MODERATE DROPOUTS - consider increasing buffer
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.337
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 317/317 | Peak: 0.146 | FFT: 0.37ms | SNR: 0.1dB | Corr: 0.188 | Lat: 248.0ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=6464, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=2.19%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 778
+Last underrun: 972ms since start
+Status: ΓÜá MODERATE DROPOUTS - consider increasing buffer
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.065
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 415/415 | Peak: 0.111 | FFT: 0.33ms | SNR: -0.0dB | Corr: 0.172 | Lat: 195.9ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8512, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=1.75%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 970
+Last underrun: 972ms since start
+Status: ΓÜá MODERATE DROPOUTS - consider increasing buffer
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.068
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+Spectral Debug: 2049 bins, 2049 non-zero, maxMag=0.015
+Encode Debug [Linear Y]: binsPerRow=8, numBins=2049, Y range=[255-511], binRange=[0-2048], pixels=2044
+Visual Debug: 512x512, 2038 non-zero pixels, maxVal=1.000
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8384, min=7040, max=9920 samples
+Underruns: 17 (+0 since last), rate=1.47%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 1160
+Last underrun: 972ms since start
+Status: ΓÜá MODERATE DROPOUTS - consider increasing buffer
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.156
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 574/573 | Peak: 0.187 | FFT: 1.15ms | SNR: 2.4dB | Corr: 0.688 | Lat: 185.7ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9216, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=1.26%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 1349
+Last underrun: 972ms since start
+Status: ΓÜá MODERATE DROPOUTS - consider increasing buffer
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.408
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8256, min=6144, max=9920 samples
+Underruns: 17 (+0 since last), rate=1.10%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 1542
+Last underrun: 972ms since start
+Status: ΓÜá MODERATE DROPOUTS - consider increasing buffer
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.324
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 749/749 | Peak: 0.124 | FFT: 0.48ms | SNR: 0.1dB | Corr: 0.186 | Lat: 172.1ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9344, min=6592, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.98%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 1735
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.210
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 856/855 | Peak: 0.103 | FFT: 0.87ms | SNR: 0.2dB | Corr: 0.274 | Lat: 224.0ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8384, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.88%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 1928
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.062
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 963/963 | Peak: 0.152 | FFT: 0.27ms | SNR: 0.4dB | Corr: 0.284 | Lat: 222.7ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8512, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.80%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 2122
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+Spectral Debug: 2049 bins, 2049 non-zero, maxMag=0.02
+Encode Debug [Linear Y]: binsPerRow=8, numBins=2049, Y range=[255-511], binRange=[0-2048], pixels=2044
+Visual Debug: 512x512, 2042 non-zero pixels, maxVal=1.00
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.237
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 1069/1069 | Peak: 0.139 | FFT: 0.30ms | SNR: 0.3dB | Corr: 0.270 | Lat: 204.7ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8512, min=7040, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.73%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 2314
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=202, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.201
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8640, min=7040, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.68%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 2508
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 1175/1175 | Peak: 0.155 | FFT: 0.35ms | SNR: -0.0dB | Corr: 0.157 | Lat: 142.8ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.234
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8384, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.63%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 2696
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 1283/1283 | Peak: 0.127 | FFT: 0.30ms | SNR: 0.1dB | Corr: 0.201 | Lat: 224.0ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.073
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9088, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.59%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 2883
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 1390/1390 | Peak: 0.098 | FFT: 0.17ms | SNR: 0.4dB | Corr: 0.312 | Lat: 128.4ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.085
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8128, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.55%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 3076
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 1497/1496 | Peak: 0.115 | FFT: 0.33ms | SNR: -0.0dB | Corr: 0.161 | Lat: 201.4ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.066
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+Spectral Debug: 2049 bins, 2049 non-zero, maxMag=0.018
+Encode Debug [Linear Y]: binsPerRow=8, numBins=2049, Y range=[255-511], binRange=[0-2048], pixels=2042
+Visual Debug: 512x512, 2041 non-zero pixels, maxVal=1.000
+
+=== Changing Audio Devices ===
+Input: CABLE Output (VB-Audio Virtual Cable)
+Output: Default
+
+=== Audio Engine Initialization ===
+Requested input device ID: 9
+Requested output device ID: -1
+Found 15 capture devices
+Selected INPUT device: CABLE Output (VB-Audio Virtual Cable)
+Using default render device
+Selected OUTPUT device: Headphones (Senary Audio)
+
+--- Audio Device Format Analysis ---
+INPUT device native format:  48000 Hz, 2 ch, 32 bits
+OUTPUT device native format: 48000 Hz, 2 ch, 32 bits
+Γ£ô Sample rates match
+Requested format: 48000 Hz, 2 ch, 32 bits
+--------------------------------------
+
+Audio engine initialized: 48000 Hz, 512 samples requested
+  WASAPI input buffer: 1056 samples (22.0 ms)
+  WASAPI output buffer: 1056 samples (22.0 ms)
+  Channels: 2 in / 2 out
+Audio engine restarted successfully
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8000, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.52%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 3266
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 1604/1604 | Peak: 0.127 | FFT: 0.29ms | SNR: 0.1dB | Corr: 0.192 | Lat: 245.3ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.329
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8256, min=7040, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.49%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 3462
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8384, min=7168, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.46%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 3656
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 1711/1711 | Peak: 0.126 | FFT: 0.47ms | SNR: -0.3dB | Corr: 0.108 | Lat: 148.0ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.073
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8512, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.44%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 3850
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.070
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 1818/1817 | Peak: 0.144 | FFT: 0.26ms | SNR: 0.1dB | Corr: 0.192 | Lat: 248.3ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9856, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.42%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 4047
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.086
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 1925/1925 | Peak: 0.129 | FFT: 0.39ms | SNR: 0.2dB | Corr: 0.222 | Lat: 194.7ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8192, min=7040, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.40%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 4245
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.084
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+Spectral Debug: 2049 bins, 2049 non-zero, maxMag=0.022
+Encode Debug [Linear Y]: binsPerRow=8, numBins=2049, Y range=[255-511], binRange=[0-2048], pixels=2042
+Visual Debug: 512x512, 2042 non-zero pixels, maxVal=1.000
+Frames: 2025/2025 | Peak: 0.126 | FFT: 0.39ms | SNR: 0.1dB | Corr: 0.194 | Lat: 187.4ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=7616, min=7040, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.38%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 4444
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.074
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 2124/2124 | Peak: 0.169 | FFT: 0.42ms | SNR: 0.2dB | Corr: 0.240 | Lat: 233.6ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8960, min=6912, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.37%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 4641
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.076
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 2223/2223 | Peak: 0.142 | FFT: 0.61ms | SNR: 0.1dB | Corr: 0.168 | Lat: 129.4ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8128, min=7104, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.35%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 4836
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.076
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 2324/2324 | Peak: 0.124 | FFT: 0.32ms | SNR: -0.0dB | Corr: 0.166 | Lat: 209.3ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8512, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.34%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 5034
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.307
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 2422/2422 | Peak: 0.148 | FFT: 0.68ms | SNR: 1.4dB | Corr: 0.560 | Lat: 180.0ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=7680, min=6592, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.33%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 5229
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.340
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+Spectral Debug: 2049 bins, 2049 non-zero, maxMag=0.015
+Encode Debug [Linear Y]: binsPerRow=8, numBins=2049, Y range=[255-511], binRange=[0-2048], pixels=2047
+Visual Debug: 512x512, 2046 non-zero pixels, maxVal=1.000
+Frames: 2520/2520 | Peak: 0.144 | FFT: 0.31ms | SNR: 0.0dB | Corr: 0.139 | Lat: 192.9ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8192, min=6848, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.31%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 5429
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.068
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 2619/2619 | Peak: 0.102 | FFT: 0.35ms | SNR: 0.2dB | Corr: 0.222 | Lat: 188.0ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=7616, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.30%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 5628
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.179
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 2717/2717 | Peak: 0.170 | FFT: 0.28ms | SNR: -0.1dB | Corr: 0.154 | Lat: 224.0ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8960, min=6912, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.29%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 5825
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.096
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 2816/2815 | Peak: 0.127 | FFT: 0.31ms | SNR: 0.8dB | Corr: 0.461 | Lat: 186.7ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9088, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.28%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 6019
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.226
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=7424, min=6208, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.27%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 6217
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 2914/2914 | Peak: 0.108 | FFT: 0.27ms | SNR: -0.0dB | Corr: 0.124 | Lat: 144.1ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.251
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+Spectral Debug: 2049 bins, 2049 non-zero, maxMag=0.017
+Encode Debug [Linear Y]: binsPerRow=8, numBins=2049, Y range=[255-511], binRange=[0-2048], pixels=2024
+Visual Debug: 512x512, 2022 non-zero pixels, maxVal=1.000
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8512, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.27%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 6410
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 3013/3013 | Peak: 0.153 | FFT: 0.37ms | SNR: -0.0dB | Corr: 0.146 | Lat: 229.4ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.297
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9472, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.26%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 6601
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 3111/3111 | Peak: 0.090 | FFT: 0.31ms | SNR: 0.1dB | Corr: 0.204 | Lat: 205.3ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.066
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8640, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.25%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 6796
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 3211/3211 | Peak: 0.123 | FFT: 0.45ms | SNR: 0.6dB | Corr: 0.358 | Lat: 180.4ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.267
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8768, min=7040, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.24%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 6990
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.265
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 3309/3309 | Peak: 0.108 | FFT: 0.40ms | SNR: 1.6dB | Corr: 0.595 | Lat: 186.4ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8064, min=6656, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.24%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 7187
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.387
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 3407/3407 | Peak: 0.165 | FFT: 0.38ms | SNR: 0.8dB | Corr: 0.404 | Lat: 164.1ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8320, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.23%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 7383
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.405
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+Spectral Debug: 2049 bins, 2045 non-zero, maxMag=0.017
+Encode Debug [Linear Y]: binsPerRow=8, numBins=2049, Y range=[357-511], binRange=[0-1232], pixels=1093
+Visual Debug: 512x512, 1093 non-zero pixels, maxVal=0.991
+Frames: 3507/3507 | Peak: 0.929 | FFT: 0.35ms | SNR: 0.8dB | Corr: 0.434 | Lat: 212.2ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8704, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.22%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 7581
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.397
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 3605/3605 | Peak: 0.674 | FFT: 0.34ms | SNR: 0.4dB | Corr: 0.297 | Lat: 226.9ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9792, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.22%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 7774
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.378
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 3705/3705 | Peak: 0.115 | FFT: 0.30ms | SNR: 1.4dB | Corr: 0.554 | Lat: 205.3ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8384, min=7040, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.21%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 7976
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.414
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 3803/3803 | Peak: 0.892 | FFT: 0.36ms | SNR: 1.0dB | Corr: 0.484 | Lat: 186.7ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=7680, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.21%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 8173
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.382
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 3901/3901 | Peak: 0.515 | FFT: 0.30ms | SNR: 2.1dB | Corr: 0.749 | Lat: 240.3ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8768, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.20%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 8366
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.369
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 3999/3999 | Peak: 0.653 | FFT: 0.38ms | SNR: 1.2dB | Corr: 0.509 | Lat: 205.3ms
+Spectral Debug: 2049 bins, 2049 non-zero, maxMag=0.2
+Encode Debug [Linear Y]: binsPerRow=8, numBins=2049, Y range=[268-511], binRange=[0-1948], pixels=1621
+Visual Debug: 512x512, 1621 non-zero pixels, maxVal=1.0
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9856, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.20%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 8559
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.383
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 4097/4097 | Peak: 0.097 | FFT: 0.32ms | SNR: 0.9dB | Corr: 0.442 | Lat:
+=== AUDIO DIAGNOSTICS ===
+169.3msRing Buffer: current=   8640, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.19%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 8748
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.372
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9728, min=6016, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.19%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 8941
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 4196/4195 | Peak: 0.752 | FFT: 0.36ms | SNR: 0.4dB | Corr: 0.312 | Lat: 250.0ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.395
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9152, min=7040, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.19%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 9140
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 4294/4294 | Peak: 0.230 | FFT: 0.35ms | SNR: 1.1dB | Corr: 0.492 | Lat: 207.3ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.380
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9280, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.18%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 9334
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 4394/4394 | Peak: 0.216 | FFT: 0.56ms | SNR: 0.4dB | Corr: 0.300 | Lat: 232.6ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.385
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8192, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.18%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 9525
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 4493/4493 | Peak: 0.450 | FFT: 0.90ms | SNR: 2.9dB | Corr: 0.752 | Lat: 149.3ms
+Spectral Debug: 2049 bins, 2049 non-zero, maxMag=0.0
+Encode Debug [Linear Y]: binsPerRow=8, numBins=2049, Y range=[265-511], binRange=[0-1970], pixels=1644
+Visual Debug: 512x512, 1644 non-zero pixels, maxVal=1.0
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.418
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8576, min=6272, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.17%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 9723
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 4591/4591 | Peak: 0.264 | FFT: 0.34ms | SNR: 0.8dB | Corr: 0.400 | Lat: 226.8ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.379
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8576, min=6336, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.17%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 9915
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 4690/4690 | Peak: 0.827 | FFT: 0.26ms | SNR: 0.4dB | Corr: 0.310 | Lat: 223.4ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.442
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9664, min=7040, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.17%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 10108
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 4788/4788 | Peak: 0.925 | FFT: 0.57ms | SNR: 0.4dB | Corr: 0.302 | Lat: 241.5ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.374
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8704, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.17%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 10301
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 4886/4886 | Peak: 0.455 | FFT: 0.34ms | SNR: 0.3dB | Corr: 0.288 | Lat: 202.3ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.389
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8832, min=6592, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.16%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 10495
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 4984/4984 | Peak: 0.080 | FFT: 0.38ms | SNR: 1.1dB | Corr: 0.497 | Lat: 168.9ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.379
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+Spectral Debug: 2049 bins, 2040 non-zero, maxMag=0.073
+Encode Debug [Linear Y]: binsPerRow=8, numBins=2049, Y range=[410-511], binRange=[0-812], pixels=695
+Visual Debug: 512x512, 695 non-zero pixels, maxVal=1.000
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9920, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.16%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 10688
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 5082/5082 | Peak: 0.526 | FFT: 0.35ms | SNR: 0.5dB | Corr: 0.330 | Lat: 182.8ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.417
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8000, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.16%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 10882
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 5180/5180 | Peak: 0.310 | FFT: 0.33ms | SNR: 1.4dB | Corr: 0.614 | Lat: 204.0ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.405
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9088, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.15%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 11075
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.386
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8000, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.15%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 11266
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 5278/5278 | Peak: 0.659 | FFT: 0.46ms | SNR: 0.4dB | Corr: 0.292 | Lat: 183.1ms   Fonts rebuilt at scale: 1.5 (font size: 23.7px)
+Fonts rebuilt at scale: 1.5 (font size: 24.6px)
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8000, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.15%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 11458
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.388
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 5378/5378 | Peak: 0.047 | FFT: 0.70ms | SNR: 1.7dB | Corr: 0.618 | Lat: 202.4ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8000, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.15%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 11650
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.429
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 5476/5476 | Peak: 0.817 | FFT: 0.90ms | SNR: 1.3dB | Corr: 0.524 | Lat: 185.7ms
+Spectral Debug: 2049 bins, 2040 non-zero, maxMag=0.1
+Encode Debug [Linear Y]: binsPerRow=8, numBins=2049, Y range=[357-511], binRange=[0-1234], pixels=982
+Visual Debug: 512x512, 982 non-zero pixels, maxVal=1.0
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9216, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.14%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 11845
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.409
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 5575/5574 | Peak: 0.226 | FFT: 0.32ms | SNR: 0.7dB | Corr: 0.555 | Lat: 185.3ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8256, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.14%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 12038
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.448
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 5673/5672 | Peak: 0.215 | FFT: 0.39ms | SNR: 1.3dB | Corr: 0.532 | Lat: 222.8ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8256, min=7040, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.14%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 12230
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.468
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 5770/5770 | Peak: 0.879 | FFT: 0.58ms | SNR: 0.9dB | Corr: 0.361 | Lat: 164.5ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8512, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.14%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 12426
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.401
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 5869/5869 | Peak: 0.381 | FFT: 0.37ms | SNR: 1.5dB | Corr: 0.553 | Lat: 205.3ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8768, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.13%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 12622
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.385
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 5967/5967 | Peak: 0.226 | FFT: 0.32ms | SNR: 1.8dB | Corr: 0.661 | Lat: 204.1ms
+Spectral Debug: 2049 bins, 2046 non-zero, maxMag=0.2
+Encode Debug [Linear Y]: binsPerRow=8, numBins=2049, Y range=[306-511], binRange=[0-1640], pixels=1311
+Visual Debug: 512x512, 1311 non-zero pixels, maxVal=1.0
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8064, min=6784, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.13%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 12819
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.399
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 6065/6065 | Peak: 0.064 | FFT: 0.36ms | SNR: 0.9dB | Corr: 0.485 | Lat: 206.7ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8064, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.13%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 13011
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.466
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 6163/6163 | Peak: 0.536 | FFT: 0.36ms | SNR: 0.3dB | Corr: 0.281 | Lat: 242.7ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=7936, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.13%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 13201
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.368
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 6261/6261 | Peak: 0.920 | FFT: 0.24ms | SNR: 0.2dB | Corr: 0.225 | Lat: 208.0ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9024, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.13%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 13394
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.370
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 6359/6359 | Peak: 0.797 | FFT: 0.38ms | SNR: 1.4dB | Corr: 0.579 | Lat: 201.3ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9152, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.13%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 13588
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.395
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8064, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.12%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 13779
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 6458/6458 | Peak: 0.676 | FFT: 0.54ms | SNR: 0.9dB | Corr: 0.426 | Lat: 185.0ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.379
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+Spectral Debug: 2049 bins, 2041 non-zero, maxMag=0.080
+Encode Debug [Linear Y]: binsPerRow=8, numBins=2049, Y range=[356-511], binRange=[0-1245], pixels=1090
+Visual Debug: 512x512, 1090 non-zero pixels, maxVal=0.988
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8192, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.12%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 13973
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 6557/6557 | Peak: 0.736 | FFT: 0.54ms | SNR: 0.5dB | Corr: 0.325 | Lat: 206.9ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.385
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8448, min=7040, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.12%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 14169
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 6659/6658 | Peak: 0.253 | FFT: 0.32ms | SNR: 1.5dB | Corr: 0.578 | Lat: 201.4ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.415
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9280, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.12%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 14358
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 6757/6757 | Peak: 0.526 | FFT: 0.40ms | SNR: 0.7dB | Corr: 0.355 | Lat: 226.0ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.438
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8320, min=6464, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.12%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 14551
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 6856/6855 | Peak: 0.211 | FFT: 1.07ms | SNR: 0.8dB | Corr: 0.421 | Lat: 183.3ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.389
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8448, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.12%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 14745
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 6954/6954 | Peak: 0.307 | FFT: 0.32ms | SNR: 0.9dB | Corr: 0.466 | Lat: 220.8ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.398
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=7616, min=7104, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.11%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 14940
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+Spectral Debug: 2049 bins, 2043 non-zero, maxMag=0.02
+Encode Debug [Linear Y]: binsPerRow=8, numBins=2049, Y range=[317-511], binRange=[0-1553], pixels=1150
+Visual Debug: 512x512, 1150 non-zero pixels, maxVal=0.98
+Frames: 7052/7052 | Peak: 0.886 | FFT: 0.33ms | SNR: 0.8dB | Corr: 0.418 | Lat: 241.1ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.395
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8704, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.11%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 15133
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 7151/7151 | Peak: 0.248 | FFT: 0.55ms | SNR: 1.9dB | Corr: 0.613 | Lat: 169.2ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.386
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9792, min=7040, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.11%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 15326
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.399
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 7248/7248 | Peak: 0.305 | FFT: 0.37ms | SNR: 2.0dB | Corr: 0.688 | Lat: 204.6ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8512, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.11%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 15530
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.381
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 7347/7347 | Peak: 0.175 | FFT: 0.44ms | SNR: 1.7dB | Corr: 0.625 | Lat: 206.4ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9856, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.11%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 15727
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.409
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 7446/7446 | Peak: 0.361 | FFT: 0.45ms | SNR: 0.8dB | Corr: 0.424 | Lat: 203.3ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8192, min=6272, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.11%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 15925
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+Spectral Debug: 2049 bins, 2049 non-zero, maxMag=0.14
+Encode Debug [Linear Y]: binsPerRow=8, numBins=2049, Y range=[258-511], binRange=[0-2025], pixels=1757
+Visual Debug: 512x512, 1757 non-zero pixels, maxVal=1.00
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.390
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 7547/7547 | Peak: 0.070 | FFT: 1.33ms | SNR: 0.3dB | Corr: 0.254 | Lat: 230.7ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9280, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.11%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 16118
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.381
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9792, min=7040, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.10%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 16318
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 7647/7647 | Peak: 0.405 | FFT: 0.37ms | SNR: 0.3dB | Corr: 0.273 | Lat: 124.9ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.395
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Spout sender texture resized to: 512x1025
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9472, min=1728, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.10%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 16521
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 7744/7744 | Peak: 0.473 | FFT: 0.68ms | SNR: 1.0dB | Corr: 0.451 | Lat: 185.1ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.408
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 7844/7844 | Peak: 0.382 | FFT: 0.27ms | SNR: 0.3dB | Corr: 0.286 | Lat: 25.8ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8192, min=6144, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.10%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 16757
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.427
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 7946/7946 | Peak: 0.963 | FFT: 0.36ms | SNR: 1.8dB | Corr: 0.706 | Lat: 242.9ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8320, min=6272, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.10%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 16983
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.386
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+Spectral Debug: 2049 bins, 2049 non-zero, maxMag=0.062
+Encode Debug [Linear Y]: binsPerRow=2, numBins=2049, Y range=[42-1024], binRange=[0-1964], pixels=1588
+Visual Debug: 512x1025, 1588 non-zero pixels, maxVal=0.997
+Frames: 8045/8045 | Peak: 0.542 | FFT: 0.75ms | SNR: 0.9dB | Corr: 0.469 | Lat: 121.3ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8448, min=6208, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.10%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 17209
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.372
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 8143/8143 | Peak: 0.131 | FFT: 0.32ms | SNR: 1.3dB | Corr: 0.528 | Lat: 204.8ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=7488, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.10%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 17434
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.380
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 8242/8242 | Peak: 0.669 | FFT: 0.35ms | SNR: 1.5dB | Corr: 0.582 | Lat: 206.7ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.389
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9216, min=6208, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.10%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 17669
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 8341/8341 | Peak: 0.278 | FFT: 0.36ms | SNR: 1.9dB | Corr: 0.658 | Lat: 186.0ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.399
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9600, min=6592, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.09%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 17899
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.381
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=6080, min=6144, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.09%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 18116
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+Spectral Debug: 2049 bins, 2039 non-zero, maxMag=0.08
+Encode Debug [Linear Y]: binsPerRow=2, numBins=2049, Y range=[546-1024], binRange=[0-956], pixels=725
+Visual Debug: 512x1025, 725 non-zero pixels, maxVal=0.99
+Frames: 8504/8504 | Peak: 0.250 | FFT: 0.33ms | SNR: 1.1dB | Corr: 0.479 | Lat: 200.7ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.392
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=7808, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.09%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 18351
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 8606/8606 | Peak: 0.063 | FFT: 0.38ms | SNR: 1.7dB | Corr: 0.592 | Lat: 168.6ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.400
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 8707/8707 | Peak: 0.282 | FFT: 0.81ms | SNR: -1.8dB | Corr: 0.365 | Lat: 28.0ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8960, min=6144, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.09%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 18593
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.356
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 8805/8805 | Peak: 0.352 | FFT: 0.24ms | SNR: 1.7dB | Corr: 0.634 | Lat: 244.0ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=7680, min=6016, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.09%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 18829
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.376
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 8905/8905 | Peak: 0.591 | FFT: 0.26ms | SNR: 1.4dB | Corr: 0.592 | Lat: 187.7ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8896, min=6400, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.09%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 19056
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.364
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+Spectral Debug: 2049 bins, 2049 non-zero, maxMag=0.030
+Encode Debug [Linear Y]: binsPerRow=2, numBins=2049, Y range=[176-1024], binRange=[0-1696], pixels=1433
+Visual Debug: 512x1025, 1433 non-zero pixels, maxVal=1.000
+Frames: 9007/9007 | Peak: 0.288 | FFT: 0.28ms | SNR: 0.3dB | Corr: 0.312 | Lat: 126.3ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.414
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8704, min=6400, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.09%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 19293
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 9105/9105 | Peak: 0.627 | FFT: 0.38ms | SNR: 0.4dB | Corr: 0.272 | Lat: 188.0ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.384
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8640, min=6528, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.09%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 19532
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 9206/9206 | Peak: 0.831 | FFT: 0.33ms | SNR: 0.3dB | Corr: 0.284 | Lat: 72.0ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=202, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.381
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=7936, min=6272, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.09%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 19761
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 9304/9304 | Peak: 0.465 | FFT: 0.31ms | SNR: 0.3dB | Corr: 0.255 | Lat: 188.5ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.368
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9216, min=6720, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.08%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 20005
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.366
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 9405/9405 | Peak: 0.199 | FFT: 0.29ms | SNR: 0.3dB | Corr: 0.251 | Lat: 224.4ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8384, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.08%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 20232
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.332
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+Spectral Debug: 2049 bins, 2049 non-zero, maxMag=0.125
+Encode Debug [Linear Y]: binsPerRow=2, numBins=2049, Y range=[1-1024], binRange=[0-2047], pixels=1989
+Visual Debug: 512x1025, 1989 non-zero pixels, maxVal=0.991
+Frames: 9504/9503 | Peak: 0.877 | FFT: 0.30ms | SNR: -0.0dB | Corr: 0.094 | Lat: 13.6ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9024, min=6272, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.08%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 20466
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.331
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 9603/9603 | Peak: 0.622 | FFT: 0.41ms | SNR: -0.1dB | Corr: 0.065 | Lat: 211.9ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.383
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8576, min=6464, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.08%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 20699
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 9702/9702 | Peak: 0.230 | FFT: 0.67ms | SNR: -0.2dB | Corr: 0.051 | Lat: 241.3ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.320
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 9801/9801 | Peak: 0.770 | FFT: 0.39ms | SNR: -0.2dB | Corr: 0.077 | Lat: 13.3ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8512, min=5312, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.08%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 20938
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.357
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 9901/9901 | Peak: 0.237 | FFT: 1.81ms | SNR: -0.3dB | Corr: 0.058 | Lat: 222.9ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8320, min=6592, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.08%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 21175
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.373
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 10000/10000 | Peak: 0.477 | FFT: 0.43ms | SNR: -0.1dB | Corr: 0.057 | Lat: 5.5ms
+Spectral Debug: 2049 bins, 2047 non-zero, maxMag=0.1
+Encode Debug [Linear Y]: binsPerRow=2, numBins=2049, Y range=[243-1024], binRange=[0-1562], pixels=1254
+Visual Debug: 512x1025, 1254 non-zero pixels, maxVal=1.0
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=9088, min=6144, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.08%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 21411
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.339
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 10100/10100 | Peak: 0.364 | FFT: 0.36ms | SNR: 0.0dB | Corr: 0.101 | Lat: 3.6ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=7808, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.08%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 21647
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.362
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 10201/10200 | Peak: 0.879 | FFT: 0.40ms | SNR: -0.1dB | Corr: 0.057 | Lat: 40.1ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.376
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8384, min=5440, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.08%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 21896
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 10300/10299 | Peak: 0.285 | FFT: 1.20ms | SNR: -0.1dB | Corr: 0.051 | Lat: 243.6ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.353
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=7936, min=6720, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.08%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 22129
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 10399/10399 | Peak: 0.867 | FFT: 0.84ms | SNR: -0.2dB | Corr: 0.051 | Lat: 242.4ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.378
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8320, min=6016, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.08%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 22359
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 10499/10499 | Peak: 0.078 | FFT: 0.42ms | SNR: -0.4dB | Corr: 0.022 | Lat: 199.9ms
+Spectral Debug: 2049 bins, 2049 non-zero, maxMag=0.0
+Encode Debug [Linear Y]: binsPerRow=2, numBins=2049, Y range=[60-1024], binRange=[0-1929], pixels=1520
+Visual Debug: 512x1025, 1520 non-zero pixels, maxVal=1.0
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.355
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8640, min=6720, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.08%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 22604
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 10602/10601 | Peak: 0.906 | FFT: 0.33ms | SNR: -0.2dB | Corr: 0.034 | Lat: 248.0ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.333
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=7936, min=6400, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.07%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 22833
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 10700/10700 | Peak: 0.205 | FFT: 1.02ms | SNR: -0.5dB | Corr: 0.058 | Lat: 208.0ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.364
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 10802/10802 | Peak: 0.388 | FFT: 0.28ms | SNR: -0.2dB | Corr: 0.046 | Lat: 75.6ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.395
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8000, min=6016, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.07%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 23074
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 10902/10902 | Peak: 0.363 | FFT: 0.33ms | SNR: -0.3dB | Corr: 0.016 | Lat: 162.7ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.358
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8640, min=6016, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.07%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 23308
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.356
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+Spectral Debug: 2049 bins, 2049 non-zero, maxMag=0.071
+Encode Debug [Linear Y]: binsPerRow=2, numBins=2049, Y range=[40-1024], binRange=[0-1968], pixels=1712
+Visual Debug: 512x1025, 1712 non-zero pixels, maxVal=0.989
+Frames: 11001/11001 | Peak: 0.504 | FFT: 0.63ms | SNR: -0.0dB | Corr: 0.101 | Lat: 231.1ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8896, min=6336, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.07%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 23536
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.343
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 11102/11102 | Peak: 0.116 | FFT: 0.50ms | SNR: -0.1dB | Corr: 0.012 | Lat: 8.7ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8576, min=6016, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.07%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 23771
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.310
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 11202/11202 | Peak: 0.222 | FFT: 0.24ms | SNR: -0.0dB | Corr: 0.103 | Lat: 33.3ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8704, min=6464, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.07%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 23997
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.163
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 11301/11301 | Peak: 0.493 | FFT: 0.41ms | SNR: 0.1dB | Corr: 0.164 | Lat: 97.3ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8512, min=6016, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.07%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 24234
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.233
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 11402/11402 | Peak: 0.822 | FFT: 0.71ms | SNR: 1.0dB | Corr: 0.448 | Lat: 162.3ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8512, min=6272, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.07%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 24458
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.399
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+Spectral Debug: 2049 bins, 2042 non-zero, maxMag=0.192
+Encode Debug [Linear Y]: binsPerRow=2, numBins=2049, Y range=[516-1024], binRange=[0-1016], pixels=868
+Visual Debug: 512x1025, 868 non-zero pixels, maxVal=0.996
+Frames: 11503/11503 | Peak: 0.895 | FFT: 1.49ms | SNR: 0.1dB | Corr: 0.202 | Lat: 41.3ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.322
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8000, min=6272, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.07%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 24706
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 11602/11602 | Peak: 0.051 | FFT: 0.58ms | SNR: 0.2dB | Corr: 0.197 | Lat: 191.9ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=199, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.261
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=6080, min=6656, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.07%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 24932
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 11703/11702 | Peak: 0.758 | FFT: 0.36ms | SNR: 0.4dB | Corr: 0.334 | Lat: 25.3ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.250
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8512, min=6272, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.07%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 25162
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 11802/11802 | Peak: 0.353 | FFT: 0.31ms | SNR: 0.4dB | Corr: 0.317 | Lat: 175.5ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.355
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 11901/11901 | Peak: 0.052 | FFT: 0.85ms | SNR: 1.0dB | Corr: 0.469 | Lat: 152.0ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8320, min=6144, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.07%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 25399
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.302
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+Spectral Debug: 2049 bins, 2043 non-zero, maxMag=0.108
+Encode Debug [Linear Y]: binsPerRow=2, numBins=2049, Y range=[363-1024], binRange=[0-1322], pixels=1216
+Visual Debug: 512x1025, 1216 non-zero pixels, maxVal=0.983
+Frames: 12002/12001 | Peak: 0.407 | FFT: 0.22ms | SNR: 1.6dB | Corr: 0.642 | Lat: 230.8ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8768, min=6080, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.07%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 25646
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.307
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 12101/12101 | Peak: 0.274 | FFT: 0.21ms | SNR: 0.2dB | Corr: 0.222 | Lat: 200.4ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=201, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.296
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=7104, min=6272, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.07%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 25876
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 12205/12205 | Peak: 0.334 | FFT: 0.44ms | SNR: 0.3dB | Corr: 0.250 | Lat: 234.5ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.271
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8704, min=6272, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.07%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 26109
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+Frames: 12309/12309 | Peak: 0.072 | FFT: 0.36ms | SNR: 0.1dB | Corr: 0.138 | Lat: 241.0ms
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.335
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8256, min=6976, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.06%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 26342
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.337
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+Frames: 12410/12409 | Peak: 0.726 | FFT: 0.34ms | SNR: 0.8dB | Corr: 0.415 | Lat: 197.4ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=8704, min=5632, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.06%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 26589
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================
+
+
+=== WASAPI OUTPUT DIAGNOSTICS (closest to hardware) ===
+WASAPI buffer: 1056 frames, available: min=576, padding: max=480
+Output: writes=200, DROPPED=0
+GetBuffer fails: 0
+Audio issues: clipped=0, NaN/Inf=0
+Output peak: 0.330
+WASAPI Status: Γ£ô HEALTHY
+======================================================
+
+
+Spectral Debug: 2049 bins, 2043 non-zero, maxMag=0.238
+Encode Debug [Linear Y]: binsPerRow=2, numBins=2049, Y range=[287-1024], binRange=[0-1474], pixels=1104
+Visual Debug: 512x1025, 1104 non-zero pixels, maxVal=1.000
+Frames: 12509/12509 | Peak: 0.706 | FFT: 0.32ms | SNR: 0.3dB | Corr: 0.267 | Lat: 161.7ms
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=7936, min=6400, max=9920 samples
+Underruns: 17 (+0 since last), rate=0.06%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 26833
+Last underrun: 972ms since start
+Status: ΓÜá MINOR DROPOUTS
+========================

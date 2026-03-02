@@ -1,0 +1,580 @@
+# AVA 10.0 Build Script  
+# CHANGE MARKER: Pre-ADSR state - faders, button colors, previews (no ADSR)
+import os
+import json
+
+OUTPUT_FOLDER = r'C:\Users\HAL\Documents\Projects\- tools\- audio analyser\AVA 10.0'
+
+def edit():
+    print("[edit] Running...")
+    
+    try:
+        sandbox = op('/project1/sandbox')
+        mixer = sandbox.op('mixer_panel')
+        
+        results = {'buttons': [], 'background': [], 'midi': [], 'errors': []}
+        
+        # Get fader position to place mode buttons ABOVE it
+        fader0 = mixer.op('ch0_fader1')
+        mute0 = mixer.op('ch0_mute1')
+        
+        if fader0 and mute0:
+            fader_top = fader0.par.y.eval() + fader0.par.h.eval()  # Top of fader
+            mute_bottom = mute0.par.y.eval()  # Bottom of mute
+            # Place mode buttons between fader top and mute bottom with margin
+            mode_y = fader_top + 4  # 4 pixels above fader top
+        else:
+            mode_y = 345
+        
+        results['buttons'].append('mode_y=' + str(mode_y))
+        
+        mode_colors = {'REL': (0.2, 0.6, 0.2), 'END': (0.6, 0.6, 0.2), 'LOOP': (0.2, 0.2, 0.6)}
+        modes = ['REL', 'END', 'LOOP']
+        
+        # Delete existing mode buttons first (to apply fresh settings)
+        for ch_idx in range(8):
+            for mn in ['rel', 'end', 'loop']:
+                old_btn = mixer.op('ch' + str(ch_idx) + '_' + mn + '1')
+                if old_btn:
+                    old_btn.destroy()
+        
+        results['buttons'].append('deleted existing mode buttons')
+        
+        # Check mute position for centering
+        mute0 = mixer.op('ch0_mute1')
+        if mute0:
+            m_x = mute0.par.x.eval()
+            m_w = mute0.par.w.eval()
+            btn_w = 24
+            total_w = 3 * btn_w + 2 * 2  # 78
+            calc_start = m_x + (m_w - total_w) / 2
+            results['buttons'].append('mute0: x=' + str(m_x) + ' w=' + str(m_w) + ' calc_start=' + str(calc_start))
+        
+        for i in range(8):
+            ctrl = sandbox.op('ctrl_sample_' + str(i))
+            trigger = mixer.op('ch' + str(i) + '_trigger1')
+            mute = mixer.op('ch' + str(i) + '_mute1')
+            
+            if not trigger:
+                results['errors'].append('ch' + str(i) + ' no trigger')
+                continue
+            
+            # Compute button positions using MUTE position (centered under mute)
+            if mute:
+                mute_x = mute.par.x.eval()
+                mute_w = mute.par.w.eval()
+            else:
+                mute_x = trigger.par.x.eval()
+                mute_w = 60
+            
+            btn_w = 24  # Smaller width
+            btn_h = 16  # Smaller height
+            spacing = 2  # Spacing between buttons
+            total_w = 3 * btn_w + 2 * spacing  # 78
+            start_x = mute_x + (mute_w - total_w) / 2  # Center under mute
+            
+            for mi in range(3):
+                mn = modes[mi]
+                btn_name = 'ch' + str(i) + '_' + mn.lower() + '1'
+                btn = mixer.op(btn_name)
+                
+                try:
+                    if not btn:
+                        btn = mixer.create(buttonCOMP, btn_name)
+                        results['buttons'].append(btn_name + ' CREATED at ' + (btn.path if btn else 'FAIL'))
+                    else:
+                        results['buttons'].append(btn_name + '@' + btn.path)
+                    
+                    if btn:
+                        new_x = start_x + mi * (btn_w + spacing)
+                        btn.par.x = new_x
+                        btn.par.y = mode_y
+                        btn.par.w = btn_w
+                        btn.par.h = btn_h
+                        
+                        # Check buttontype menu options
+                        if i == 0 and mi == 0:
+                            try:
+                                bt_menu = btn.par.buttontype.menuNames if hasattr(btn.par.buttontype, 'menuNames') else []
+                                results['buttons'].append('buttontype_menu=' + str(bt_menu))
+                            except:
+                                pass
+                        
+                        # Use radiodown for radio button behavior + buttongroup for grouping
+                        btn.par.buttontype = 'radiodown'
+                        btn.par.buttongroup = 'mode_ch' + str(i)  # Same group for channel's 3 buttons
+                        btn.par.label = mn
+                        
+                        # Set higher depth layer so buttons draw on top of fader
+                        if hasattr(btn.par, 'layer'):
+                            btn.par.layer = 10
+                        
+                        # First button (REL) starts selected
+                        if mi == 0:
+                            btn.par.value0 = 1
+                        else:
+                            btn.par.value0 = 0
+                        
+                        # Ensure button is displayed
+                        if hasattr(btn.par, 'display'):
+                            btn.par.display = True
+                        
+                        r, g, b = mode_colors[mn]
+                        # Use 'color' parameter for button element tint (active state)
+                        # And use bgcolor with expression for visual state feedback
+                        btn.par.colorr = r
+                        btn.par.colorg = g
+                        btn.par.colorb = b
+                        
+                        # Alternative approach: use panel state for bgcolor
+                        # Instead of expressions, use me.panel.state
+                        btn_path = btn.path
+                        # panelvalue_on check - use simpler expression referencing self
+                        btn.par.bgcolorr.mode = ParMode.EXPRESSION
+                        btn.par.bgcolorr.expr = str(r) + " if me.par.value0 else 0.15"
+                        btn.par.bgcolorg.mode = ParMode.EXPRESSION  
+                        btn.par.bgcolorg.expr = str(g) + " if me.par.value0 else 0.15"
+                        btn.par.bgcolorb.mode = ParMode.EXPRESSION
+                        btn.par.bgcolorb.expr = str(b) + " if me.par.value0 else 0.15"
+                        
+                        if ctrl:
+                            # Set playmode expression on ctrl to read from radio buttons
+                            # Only do this once per channel (when mi == 2, last button)
+                            if mi == 2:
+                                mp = mixer.path
+                                rel_path = mp + '/ch' + str(i) + '_rel1'
+                                end_path = mp + '/ch' + str(i) + '_end1'
+                                loop_path = mp + '/ch' + str(i) + '_loop1'
+                                
+                                playmode_expr = "(2 if op('" + loop_path + "').par.value0.eval() else (1 if op('" + end_path + "').par.value0.eval() else 0))"
+                                ctrl.par.value2.mode = ParMode.EXPRESSION
+                                ctrl.par.value2.expr = playmode_expr
+                except Exception as e:
+                    results['errors'].append(btn_name + ':' + str(e))
+                    
+        # Check mixer panel visibility - list ALL children
+        all_children = mixer.ops()
+        mixer_children = [o.name for o in all_children]
+        results['buttons'].append('total_children=' + str(len(all_children)))
+        results['buttons'].append('children=' + str(mixer_children[:50]))
+        
+        # Check first button's actual state
+        test_btn = mixer.op('ch0_rel1')
+        if test_btn:
+            btn_params = {}
+            for pn in ['x', 'y', 'w', 'h', 'display', 'buttontype', 'buttongroup', 'value0', 'layer']:
+                if hasattr(test_btn.par, pn):
+                    try:
+                        btn_params[pn] = getattr(test_btn.par, pn).eval()
+                    except:
+                        btn_params[pn] = str(getattr(test_btn.par, pn))
+            results['buttons'].append('ch0_rel1_pars=' + str(btn_params))
+            results['buttons'].append('parent=' + (test_btn.parent().path if test_btn.parent() else 'None'))
+        
+        # Also check fader layer
+        fader0 = mixer.op('ch0_fader1')
+        if fader0 and hasattr(fader0.par, 'layer'):
+            results['buttons'].append('fader_layer=' + str(fader0.par.layer.eval()))
+        
+        # Check playmode value for ch0
+        ctrl0 = sandbox.op('ctrl_sample_0')
+        if ctrl0:
+            pm_val = ctrl0['playmode'] if 'playmode' in [c.name for c in ctrl0.chans()] else 'N/A'
+            pm_expr = ctrl0.par.value2.expr if ctrl0.par.value2.mode == ParMode.EXPRESSION else 'CONSTANT'
+            results['buttons'].append('ch0_playmode=' + str(pm_val) + ' expr=' + str(pm_expr)[:80])
+        
+        # Check all 3 mode button positions for ch0
+        for mn in ['rel', 'end', 'loop']:
+            b = mixer.op('ch0_' + mn + '1')
+            if b:
+                bx = int(b.par.x.eval())
+                by = int(b.par.y.eval())
+                bv = b.par.value0.eval()
+                bt = b.par.buttontype.eval() if hasattr(b.par, 'buttontype') else '?'
+                results['buttons'].append('ch0_' + mn + ': x=' + str(bx) + ' y=' + str(by) + ' v=' + str(bv) + ' t=' + str(bt))
+        
+        # Get ALL UI element positions for ch0 to understand layout
+        ui_elements = ['ch0_fader1', 'ch0_mute1', 'ch0_trigger1', 'ch0_cache1', 'ch0_select1']
+        for elem_name in ui_elements:
+            elem = mixer.op(elem_name)
+            if elem:
+                ex = int(elem.par.x.eval()) if hasattr(elem.par, 'x') else '?'
+                ey = int(elem.par.y.eval()) if hasattr(elem.par, 'y') else '?'
+                ew = int(elem.par.w.eval()) if hasattr(elem.par, 'w') else '?'
+                eh = int(elem.par.h.eval()) if hasattr(elem.par, 'h') else '?'
+                results['buttons'].append(elem_name + ': x=' + str(ex) + ' y=' + str(ey) + ' w=' + str(ew) + ' h=' + str(eh))
+        
+        # Check findChildren instead of ops()
+        found_btns = mixer.findChildren(type=buttonCOMP, depth=1)
+        results['buttons'].append('findChildren=' + str(len(found_btns)))
+        
+        # Try ops with wildcard pattern
+        rel_btns = mixer.ops('*rel*')
+        results['buttons'].append('ops_rel=' + str(len(rel_btns)))
+        
+        # Background texture - configure with correct params
+        bg = mixer.op('bg_texture')
+        if not bg:
+            bg = mixer.create(noiseTOP, 'bg_texture')
+        if bg:
+            bg.par.outputresolution = 9  # Custom
+            bg.par.resolutionw = 700
+            bg.par.resolutionh = 500
+            bg.par.mono = True
+            bg.par.amp = 0.03
+            bg.par.offset = 0.08  # Dark background
+            bg.par.alpha = 1.0
+            results['background'].append('bg_texture configured')
+        
+        # Delete old separate noise
+        old_noise = mixer.op('bg_noise')
+        if old_noise:
+            old_noise.destroy()
+        
+        results['background'].append('bg OK')
+        
+        # Create sample preview displays (cache input and null output)
+        # Layout (Y from bottom): 
+        #   fader(60-340), mode_btns(344-360), mute(360-400), trigger(420-470)
+        # We need space above trigger for 2 previews (60px each + spacing + labels)
+        # Required: trigger_top(470) + 2*60 + 2*16(labels) + spacing = ~630
+        # Expand mixer panel height to fit
+        new_height = 640
+        mixer.par.h = new_height
+        results['background'].append('mixer_h_new=' + str(new_height))
+        
+        # Each display is square, same width as fader/mute (60px)
+        preview_size = 60
+        label_height = 14
+        spacing_v = 4
+        
+        # Calculate from top of trigger (y=470)
+        trigger_top = 470
+        # Null output preview just above trigger (with label below preview)
+        preview_y_out = trigger_top + spacing_v  # 474
+        label_y_out = preview_y_out + preview_size + 2  # label above preview
+        # Cache preview above null output (with label)
+        preview_y_in = label_y_out + label_height + spacing_v  # 
+        label_y_in = preview_y_in + preview_size + 2
+        
+        # ===== FIX FADER HANDLES =====
+        # Slider COMP needs a child element for visual handle - add containerCOMP as handle
+        for i in range(8):
+            fader = mixer.op('ch' + str(i) + '_fader1')
+            if fader:
+                handle_name = 'handle' + str(i)
+                handle = fader.op(handle_name)
+                if not handle:
+                    handle = fader.create(containerCOMP, handle_name)
+                if handle:
+                    # Handle is full width, thin height (like a crossbar)
+                    handle.par.w = 56  # Slightly less than fader width
+                    handle.par.h = 8
+                    handle.par.x = 2  # Centered (fader is 60 wide)
+                    # CRITICAL: Position handle Y based on fader value0
+                    # value0 is 0-1, fader height is 280, so Y ranges from 0 to ~270
+                    fader_path = fader.path
+                    fader_h = 280  # fader height
+                    handle_travel = fader_h - handle.par.h.eval()  # travel range
+                    handle.par.y.mode = ParMode.EXPRESSION
+                    handle.par.y.expr = "parent().par.value0.eval() * " + str(handle_travel)
+                    # Style the handle
+                    handle.par.bgcolorr = 0.9
+                    handle.par.bgcolorg = 0.9
+                    handle.par.bgcolorb = 0.95
+                    handle.par.bgalpha = 1.0
+                    handle.par.layer = 10
+                results['buttons'].append('fader' + str(i) + '_handle created')
+        
+        # Log positions
+        results['background'].append('preview_y_out=' + str(preview_y_out) + ' preview_y_in=' + str(preview_y_in))
+        
+        for i in range(8):
+            mute = mixer.op('ch' + str(i) + '_mute1')
+            if not mute:
+                continue
+            
+            preview_x = mute.par.x.eval()  # Same X as mute
+            
+            # Cache input preview (opviewerCOMP) - shows what's in cache
+            cache_view_name = 'ch' + str(i) + '_cache_view'
+            cache_view = mixer.op(cache_view_name)
+            if not cache_view:
+                cache_view = mixer.create(opviewerCOMP, cache_view_name)
+            if cache_view:
+                cache_view.par.x = preview_x
+                cache_view.par.y = preview_y_in
+                cache_view.par.w = preview_size
+                cache_view.par.h = preview_size
+                # Point to cache TOP
+                cache_path = '/project1/sandbox/cache_sample_' + str(i)
+                cache_view.par.opviewer = cache_path
+                cache_view.par.layer = 5
+                # Black background
+                cache_view.par.bgcolorr = 0
+                cache_view.par.bgcolorg = 0
+                cache_view.par.bgcolorb = 0
+                cache_view.par.bgalpha = 1.0
+                # White border - use border A (white) and set all edges to it
+                cache_view.par.borderar = 1.0
+                cache_view.par.borderag = 1.0
+                cache_view.par.borderab = 1.0
+                cache_view.par.borderaalpha = 1.0
+                cache_view.par.leftborder = 'a'
+                cache_view.par.rightborder = 'a'
+                cache_view.par.topborder = 'a'
+                cache_view.par.bottomborder = 'a'
+            
+            # Label for cache preview - "Sample in"
+            cache_label_name = 'ch' + str(i) + '_cache_label'
+            cache_label = mixer.op(cache_label_name)
+            if not cache_label:
+                cache_label = mixer.create(textCOMP, cache_label_name)
+            if cache_label:
+                cache_label.par.x = preview_x
+                cache_label.par.y = label_y_in
+                cache_label.par.w = preview_size
+                cache_label.par.h = label_height
+                cache_label.par.text = 'Sample in'
+                cache_label.par.fontsize = 9
+                cache_label.par.alignx = 'center'
+                cache_label.par.aligny = 'center'
+                cache_label.par.bgalpha = 0  # Transparent background
+                cache_label.par.fontcolorr = 0.8
+                cache_label.par.fontcolorg = 0.8
+                cache_label.par.fontcolorb = 0.8
+                cache_label.par.layer = 5
+        
+            # Null output preview (opviewerCOMP) - shows final output
+            null_view_name = 'ch' + str(i) + '_out_view'
+            null_view = mixer.op(null_view_name)
+            if not null_view:
+                null_view = mixer.create(opviewerCOMP, null_view_name)
+            if null_view:
+                null_view.par.x = preview_x
+                null_view.par.y = preview_y_out
+                null_view.par.w = preview_size
+                null_view.par.h = preview_size
+                # Point to null_sample TOP (direct output)
+                null_path = '/project1/sandbox/null_sample_' + str(i)
+                null_view.par.opviewer = null_path
+                null_view.par.layer = 5
+                # Black background
+                null_view.par.bgcolorr = 0
+                null_view.par.bgcolorg = 0
+                null_view.par.bgcolorb = 0
+                null_view.par.bgalpha = 1.0
+                # White border
+                null_view.par.borderar = 1.0
+                null_view.par.borderag = 1.0
+                null_view.par.borderab = 1.0
+                null_view.par.borderaalpha = 1.0
+                null_view.par.leftborder = 'a'
+                null_view.par.rightborder = 'a'
+                null_view.par.topborder = 'a'
+                null_view.par.bottomborder = 'a'
+            
+            # Label for null preview - "Sample out"
+            null_label_name = 'ch' + str(i) + '_out_label'
+            null_label = mixer.op(null_label_name)
+            if not null_label:
+                null_label = mixer.create(textCOMP, null_label_name)
+            if null_label:
+                null_label.par.x = preview_x
+                null_label.par.y = label_y_out
+                null_label.par.w = preview_size
+                null_label.par.h = label_height
+                null_label.par.text = 'Sample out'
+                null_label.par.fontsize = 9
+                null_label.par.alignx = 'center'
+                null_label.par.aligny = 'center'
+                null_label.par.bgalpha = 0  # Transparent background
+                null_label.par.fontcolorr = 0.8
+                null_label.par.fontcolorg = 0.8
+                null_label.par.fontcolorb = 0.8
+                null_label.par.layer = 5
+        
+        results['background'].append('preview displays with labels and styling created')
+        
+        # Check MIDI channels and fix bindings
+        midi2 = sandbox.op('abletonMIDI2')
+        if midi2:
+            midi_out = midi2.op('out1')
+            if midi_out:
+                chans = [c.name for c in midi_out.chans()]
+                results['midi'].append('total=' + str(len(chans)))
+                
+                midi_path = '/project1/sandbox/abletonMIDI2/out1'
+                
+                # Fix MIDI bindings for all 8 samples
+                for i in range(8):
+                    note_num = 60 + i
+                    chan_name = 'midi/t1/keys/ch1/note_' + str(note_num)
+                    
+                    ctrl = sandbox.op('ctrl_sample_' + str(i))
+                    trigger = mixer.op('ch' + str(i) + '_trigger1')
+                    
+                    if ctrl and chan_name in chans:
+                        trig_path = trigger.path if trigger else ''
+                        
+                        # Play expression: trigger button OR MIDI note
+                        try:
+                            if trigger:
+                                play_expr = "max(op('" + trig_path + "').par.value0.eval(), 1 if op('" + midi_path + "')['" + chan_name + "'] > 0 else 0)"
+                            else:
+                                play_expr = "1 if op('" + midi_path + "')['" + chan_name + "'] > 0 else 0"
+                            
+                            ctrl.par.value1.expr = play_expr
+                            results['midi'].append('ch' + str(i) + '=note' + str(note_num) + ' OK')
+                        except Exception as e:
+                            results['errors'].append('midi_expr_' + str(i) + ': ' + str(e))
+                    else:
+                        results['midi'].append('ch' + str(i) + ' SKIP')
+        
+        # Create CHOP Execute - search entire project for one to copy
+        sfm = sandbox.op('startFrameMonitor')
+        if not sfm:
+            # Find any existing CHOP Execute DAT in the project
+            root = op('/')
+            all_ops = root.findChildren(depth=10)
+            chopexec_found = None
+            for o in all_ops:
+                otype = str(type(o)).lower()
+                if 'chopexec' in otype or 'chop execute' in otype:
+                    chopexec_found = o
+                    results['midi'].append('Found: ' + o.path)
+                    break
+            
+            if chopexec_found:
+                sfm = sandbox.copy(chopexec_found, name='startFrameMonitor')
+                results['midi'].append('Copied CHOP Execute')
+            else:
+                results['midi'].append('No CHOP Execute found in project')
+        
+        if sfm:
+            sfm.par.chop = 'playSignals'
+            sfm.par.offtoon = True
+            sfm.text = """def onOffToOn(channel, sampleIndex, val, prev):
+    if not channel.name.startswith('play_'):
+        return
+    try:
+        idx = int(channel.name.split('_')[1])
+        ctrl = op('/project1/sandbox/ctrl_sample_' + str(idx))
+        if ctrl:
+            ctrl.par.value4.mode = ParMode.CONSTANT
+            ctrl.par.value4.val = absTime.frame
+    except:
+        pass
+
+def onOnToOff(channel, sampleIndex, val, prev):
+    pass
+
+def whileOn(channel, sampleIndex, val, prev):
+    pass
+
+def onValueChange(channel, sampleIndex, val, prev):
+    pass
+"""
+            results['midi'].append('startFrameMonitor OK')
+        
+        # Check playSignals merge CHOP
+        play_sig = sandbox.op('playSignals')
+        if play_sig:
+            results['midi'].append('playSignals OK')
+        
+        # Set mixer background color (dark textured look)
+        mixer.par.bgcolorr = 0.08
+        mixer.par.bgcolorg = 0.08
+        mixer.par.bgcolorb = 0.1
+        mixer.par.bgalpha = 1.0
+        results['background'].append('bgcolor set')
+        
+        # Set bg_texture as the Panel's look
+        bg = mixer.op('bg_texture')
+        if bg and hasattr(mixer.par, 'lookname'):
+            results['background'].append('lookname param exists')
+        
+        # Check if Panel can reference TOP for background
+        panel_params = [p.name for p in mixer.pars() if 'panel' in p.name.lower() or 'look' in p.name.lower() or 'texture' in p.name.lower()]
+        results['background'].append('panel=' + str(panel_params))
+        
+        # ===== SCAN ALL OPERATORS FOR ERRORS AND WARNINGS =====
+        results['op_errors'] = []
+        results['op_warnings'] = []
+        
+        def get_op_errors(o):
+            """Safely get operator errors as string"""
+            try:
+                e = o.errors
+                if callable(e):
+                    e = e()
+                return str(e) if e else ''
+            except:
+                return ''
+        
+        def get_op_warnings(o):
+            """Safely get operator warnings as string"""
+            try:
+                w = o.warnings
+                if callable(w):
+                    w = w()
+                return str(w) if w else ''
+            except:
+                return ''
+        
+        # Scan sandbox operators
+        for child in sandbox.findChildren(depth=2):
+            err = get_op_errors(child)
+            warn = get_op_warnings(child)
+            if err:
+                results['op_errors'].append(child.path + ': ' + err)
+            if warn:
+                results['op_warnings'].append(child.path + ': ' + warn)
+        
+        # Scan mixer_panel operators
+        for child in mixer.findChildren(depth=2):
+            err = get_op_errors(child)
+            warn = get_op_warnings(child)
+            if err:
+                results['op_errors'].append(child.path + ': ' + err)
+            if warn:
+                results['op_warnings'].append(child.path + ': ' + warn)
+        
+        # ===== RUN NETWORK REPORT SCRIPT =====
+        report_dat = op('/project1/USE_THIS_FOR_NETWORK_REPORT')
+        if report_dat:
+            try:
+                report_dat.run()
+                results['background'].append('ran network report DAT')
+            except Exception as e:
+                results['errors'].append('report_dat.run error: ' + str(e))
+        else:
+            results['errors'].append('report DAT not found')
+
+        # attempt to read resulting JSON to verify
+        try:
+            import json
+            import time
+            # slight delay to allow file write
+            time.sleep(1)
+            json_path = os.path.join(OUTPUT_FOLDER, 'network_state.json')
+            with open(json_path, 'r') as jf:
+                summary = json.load(jf)
+            results['background'].append('exported ops='+str(len(summary.get('operators',[]))) +
+                                         ' conns='+str(len(summary.get('connections',[]))))
+        except Exception as e:
+            results['errors'].append('read json failed: ' + str(e))
+        
+        with open(os.path.join(OUTPUT_FOLDER, 'mode_setup_results.json'), 'w') as f:
+            json.dump(results, f, indent=2)
+        
+        print("[edit] Done")
+    
+    except Exception as e:
+        with open(os.path.join(OUTPUT_FOLDER, 'mode_setup_results.json'), 'w') as f:
+            json.dump({'error': str(e)}, f)
+        print("[edit] Error: " + str(e))
+
+
+def build():
+    print("[build] Use edit().")

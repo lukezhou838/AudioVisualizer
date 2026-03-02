@@ -1,0 +1,303 @@
+{
+  "ctrl_samples": [
+    {
+      "name": "ctrl_sample_0",
+      "errors": [],
+      "channels": [
+        {
+          "index": 3,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 1.0
+        },
+        {
+          "index": 5,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        },
+        {
+          "index": 6,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        }
+      ]
+    },
+    {
+      "name": "ctrl_sample_1",
+      "errors": [],
+      "channels": [
+        {
+          "index": 3,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 1.0
+        },
+        {
+          "index": 5,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        },
+        {
+          "index": 6,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        },
+        {
+          "index": 7,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 1.0
+        }
+      ]
+    },
+    {
+      "name": "ctrl_sample_2",
+      "errors": [],
+      "channels": [
+        {
+          "index": 1,
+          "mode": "ParMode.EXPRESSION",
+          "expr": "max(op('/project1/sandbox/mixer_panel/ch2_trigger1').par.value0.eval(), 1 if op('/project1/sandbox/abletonMIDI2/out1')['midi/t1/keys/ch1/note_62'] > 0 else 0)",
+          "val": 1.0
+        },
+        {
+          "index": 3,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 1.0
+        },
+        {
+          "index": 5,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        },
+        {
+          "index": 6,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        }
+      ]
+    },
+    {
+      "name": "ctrl_sample_3",
+      "errors": [
+        "par1: Error in /project1/sandbox/ctrl_sample_3 parameter const1value"
+      ],
+      "channels": [
+        {
+          "index": 3,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 1.0
+        },
+        {
+          "index": 5,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        },
+        {
+          "index": 6,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        }
+      ]
+    },
+    {
+      "name": "ctrl_sample_4",
+      "errors": [
+        "par1: Error in /project1/sandbox/ctrl_sample_4 parameter const1value"
+      ],
+      "channels": [
+        {
+          "index": 3,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 1.0
+        },
+        {
+          "index": 5,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        },
+        {
+          "index": 6,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        }
+      ]
+    },
+    {
+      "name": "ctrl_sample_5",
+      "errors": [
+        "par1: Error in /project1/sandbox/ctrl_sample_5 parameter const1value"
+      ],
+      "channels": [
+        {
+          "index": 3,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 1.0
+        },
+        {
+          "index": 5,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        },
+        {
+          "index": 6,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        }
+      ]
+    },
+    {
+      "name": "ctrl_sample_6",
+      "errors": [
+        "par1: Error in /project1/sandbox/ctrl_sample_6 parameter const1value"
+      ],
+      "channels": [
+        {
+          "index": 3,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 1.0
+        },
+        {
+          "index": 5,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        },
+        {
+          "index": 6,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        }
+      ]
+    },
+    {
+      "name": "ctrl_sample_7",
+      "errors": [
+        "par1: Error in /project1/sandbox/ctrl_sample_7 parameter const1value"
+      ],
+      "channels": [
+        {
+          "index": 3,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 1.0
+        },
+        {
+          "index": 5,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        },
+        {
+          "index": 6,
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        }
+      ]
+    }
+  ],
+  "cache_expressions": [
+    {
+      "name": "cache_sample_0",
+      "expr": "-(int(op('ctrl_sample_0')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_0')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_0')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_0')['play'] == 1 else 0",
+      "val": 0.0
+    },
+    {
+      "name": "cache_sample_1",
+      "expr": "-(int(op('ctrl_sample_1')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_1')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_1')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_1')['play'] == 1 else 0",
+      "val": 0.0
+    },
+    {
+      "name": "cache_sample_2",
+      "expr": "-(int(op('ctrl_sample_2')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_2')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_2')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_2')['play'] == 1 else 0",
+      "val": -81.0
+    },
+    {
+      "name": "cache_sample_3",
+      "expr": "-(int(op('ctrl_sample_3')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_3')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_3')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_3')['play'] == 1 else 0",
+      "val": 0.0
+    },
+    {
+      "name": "cache_sample_4",
+      "expr": "-(int(op('ctrl_sample_4')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_4')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_4')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_4')['play'] == 1 else 0",
+      "val": 0.0
+    },
+    {
+      "name": "cache_sample_5",
+      "expr": "-(int(op('ctrl_sample_5')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_5')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_5')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_5')['play'] == 1 else 0",
+      "val": 0.0
+    },
+    {
+      "name": "cache_sample_6",
+      "expr": "-(int(op('ctrl_sample_6')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_6')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_6')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_6')['play'] == 1 else 0",
+      "val": 0.0
+    },
+    {
+      "name": "cache_sample_7",
+      "expr": "-(int(op('ctrl_sample_7')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_7')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_7')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_7')['play'] == 1 else 0",
+      "val": 0.0
+    }
+  ],
+  "mixer_mode_buttons": [
+    {
+      "name": "ch0_loop1",
+      "label": "REL",
+      "val": false
+    },
+    {
+      "name": "ch1_loop1",
+      "label": "REL",
+      "val": false
+    },
+    {
+      "name": "ch2_loop1",
+      "label": "LOOP",
+      "val": false
+    },
+    {
+      "name": "ch3_loop1",
+      "label": "LOOP",
+      "val": false
+    },
+    {
+      "name": "ch4_loop1",
+      "label": "LOOP",
+      "val": false
+    },
+    {
+      "name": "ch5_loop1",
+      "label": "LOOP",
+      "val": false
+    },
+    {
+      "name": "ch6_loop1",
+      "label": "LOOP",
+      "val": false
+    },
+    {
+      "name": "ch7_loop1",
+      "label": "REL",
+      "val": false
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,221 @@
+{
+  "container": {
+    "path": "/project1/sandbox/mixer_panel",
+    "width": 800,
+    "height": 500,
+    "total_children": 32
+  },
+  "channels": [
+    {
+      "index": 0,
+      "label": {
+        "name": "ch0_label_comp",
+        "panelx": 40,
+        "panely": 10,
+        "panelw": 60,
+        "panelh": 40
+      },
+      "fader": {
+        "name": "ch0_fader1",
+        "panelx": 40,
+        "panely": 60,
+        "panelw": 60,
+        "panelh": 280,
+        "value": 0.5
+      },
+      "mute": {
+        "name": "ch0_mute1",
+        "panelx": 40,
+        "panely": 360,
+        "panelw": 60,
+        "panelh": 40
+      },
+      "issues": []
+    },
+    {
+      "index": 1,
+      "label": {
+        "name": "ch1_label_comp",
+        "panelx": 130,
+        "panely": 10,
+        "panelw": 60,
+        "panelh": 40
+      },
+      "fader": {
+        "name": "ch1_fader1",
+        "panelx": 130,
+        "panely": 60,
+        "panelw": 60,
+        "panelh": 280,
+        "value": 0.5
+      },
+      "mute": {
+        "name": "ch1_mute1",
+        "panelx": 130,
+        "panely": 360,
+        "panelw": 60,
+        "panelh": 40
+      },
+      "issues": []
+    },
+    {
+      "index": 2,
+      "label": {
+        "name": "ch2_label_comp",
+        "panelx": 220,
+        "panely": 10,
+        "panelw": 60,
+        "panelh": 40
+      },
+      "fader": {
+        "name": "ch2_fader1",
+        "panelx": 220,
+        "panely": 60,
+        "panelw": 60,
+        "panelh": 280,
+        "value": 0.5
+      },
+      "mute": {
+        "name": "ch2_mute1",
+        "panelx": 220,
+        "panely": 360,
+        "panelw": 60,
+        "panelh": 40
+      },
+      "issues": []
+    },
+    {
+      "index": 3,
+      "label": {
+        "name": "ch3_label_comp",
+        "panelx": 310,
+        "panely": 10,
+        "panelw": 60,
+        "panelh": 40
+      },
+      "fader": {
+        "name": "ch3_fader1",
+        "panelx": 310,
+        "panely": 60,
+        "panelw": 60,
+        "panelh": 280,
+        "value": 0.5
+      },
+      "mute": {
+        "name": "ch3_mute1",
+        "panelx": 310,
+        "panely": 360,
+        "panelw": 60,
+        "panelh": 40
+      },
+      "issues": []
+    },
+    {
+      "index": 4,
+      "label": {
+        "name": "ch4_label_comp",
+        "panelx": 400,
+        "panely": 10,
+        "panelw": 60,
+        "panelh": 40
+      },
+      "fader": {
+        "name": "ch4_fader1",
+        "panelx": 400,
+        "panely": 60,
+        "panelw": 60,
+        "panelh": 280,
+        "value": 0.5
+      },
+      "mute": {
+        "name": "ch4_mute1",
+        "panelx": 400,
+        "panely": 360,
+        "panelw": 60,
+        "panelh": 40
+      },
+      "issues": []
+    },
+    {
+      "index": 5,
+      "label": {
+        "name": "ch5_label_comp",
+        "panelx": 490,
+        "panely": 10,
+        "panelw": 60,
+        "panelh": 40
+      },
+      "fader": {
+        "name": "ch5_fader1",
+        "panelx": 490,
+        "panely": 60,
+        "panelw": 60,
+        "panelh": 280,
+        "value": 0.5
+      },
+      "mute": {
+        "name": "ch5_mute1",
+        "panelx": 490,
+        "panely": 360,
+        "panelw": 60,
+        "panelh": 40
+      },
+      "issues": []
+    },
+    {
+      "index": 6,
+      "label": {
+        "name": "ch6_label_comp",
+        "panelx": 580,
+        "panely": 10,
+        "panelw": 60,
+        "panelh": 40
+      },
+      "fader": {
+        "name": "ch6_fader1",
+        "panelx": 580,
+        "panely": 60,
+        "panelw": 60,
+        "panelh": 280,
+        "value": 0.5
+      },
+      "mute": {
+        "name": "ch6_mute1",
+        "panelx": 580,
+        "panely": 360,
+        "panelw": 60,
+        "panelh": 40
+      },
+      "issues": []
+    },
+    {
+      "index": 7,
+      "label": {
+        "name": "ch7_label_comp",
+        "panelx": 670,
+        "panely": 10,
+        "panelw": 60,
+        "panelh": 40
+      },
+      "fader": {
+        "name": "ch7_fader1",
+        "panelx": 670,
+        "panely": 60,
+        "panelw": 60,
+        "panelh": 280,
+        "value": 0.9795918367346939
+      },
+      "mute": {
+        "name": "ch7_mute1",
+        "panelx": 670,
+        "panely": 360,
+        "panelw": 60,
+        "panelh": 40
+      },
+      "issues": []
+    }
+  ],
+  "layout_issues": [],
+  "all_valid": true,
+  "summary": "PASS"
+}

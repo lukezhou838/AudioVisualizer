@@ -1,0 +1,60 @@
+{
+  "menu_options": [
+    [
+      "momentary",
+      "Momentary"
+    ],
+    [
+      "momentaryup",
+      "Momentary Up"
+    ],
+    [
+      "toggledown",
+      "Toggle Down"
+    ],
+    [
+      "toggleup",
+      "Toggle Up"
+    ],
+    [
+      "toggleupany",
+      "Toggle Up Anywhere"
+    ],
+    [
+      "radiodown",
+      "Radio Down"
+    ],
+    [
+      "radioup",
+      "Radio Up"
+    ],
+    [
+      "radionupany",
+      "Radio Up Anywhere"
+    ],
+    [
+      "exclusivedown",
+      "Exclusive Down"
+    ],
+    [
+      "exclusiveup",
+      "Exclusive Up"
+    ],
+    [
+      "exclusivenupany",
+      "Exclusive Up Anywhere"
+    ]
+  ],
+  "fixed": [
+    "ch0_mute1",
+    "ch1_mute1",
+    "ch2_mute1",
+    "ch3_mute1",
+    "ch4_mute1",
+    "ch5_mute1",
+    "ch6_mute1",
+    "ch7_mute1"
+  ],
+  "toggle_index": 2,
+  "toggle_name": "toggledown"
+}

@@ -1,0 +1,26 @@
+{
+  "fixed": [
+    {
+      "sample": 0,
+      "note": 60,
+      "channel": "midi/t1/keys/ch1/note_60",
+      "expr": "max(op('/project1/sandbox/mixer_panel/ch0_trigger1').par.value0.eval(), 1 if op('/project1/sandbox/abletonMIDI2/out1')['midi/t1/keys/ch1/note_60'] > 0 else 0)",
+      "current_val": 0.0
+    },
+    {
+      "sample": 1,
+      "note": 62,
+      "channel": "midi/t1/keys/ch1/note_62",
+      "expr": "max(op('/project1/sandbox/mixer_panel/ch1_trigger1').par.value0.eval(), 1 if op('/project1/sandbox/abletonMIDI2/out1')['midi/t1/keys/ch1/note_62'] > 0 else 0)",
+      "current_val": 0.0
+    },
+    {
+      "sample": 2,
+      "note": 64,
+      "channel": "midi/t1/keys/ch1/note_64",
+      "expr": "max(op('/project1/sandbox/mixer_panel/ch2_trigger1').par.value0.eval(), 1 if op('/project1/sandbox/abletonMIDI2/out1')['midi/t1/keys/ch1/note_64'] > 0 else 0)",
+      "current_val": 1.0
+    }
+  ],
+  "errors": []
+}

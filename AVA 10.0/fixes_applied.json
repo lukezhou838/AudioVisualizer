@@ -1,0 +1,48 @@
+{
+  "faders_fixed": [
+    "ch0_fader1: slideru -> sliderv",
+    "ch1_fader1: slideru -> sliderv",
+    "ch2_fader1: slideru -> sliderv",
+    "ch3_fader1: slideru -> sliderv",
+    "ch5_fader1: slideru -> sliderv",
+    "ch6_fader1: slideru -> sliderv",
+    "ch7_fader1: slideru -> sliderv"
+  ],
+  "cache_reconnected": true,
+  "mutes_wired": [
+    {
+      "channel": 0,
+      "expr": "op('/project1/sandbox/mixer_panel/ch0_fader1').par.value0 * (1 - op('/project1/sandbox/mixer_panel/ch0_mute1').par.value0)"
+    },
+    {
+      "channel": 1,
+      "expr": "op('/project1/sandbox/mixer_panel/ch1_fader1').par.value0 * (1 - op('/project1/sandbox/mixer_panel/ch1_mute1').par.value0)"
+    },
+    {
+      "channel": 2,
+      "expr": "op('/project1/sandbox/mixer_panel/ch2_fader1').par.value0 * (1 - op('/project1/sandbox/mixer_panel/ch2_mute1').par.value0)"
+    },
+    {
+      "channel": 3,
+      "expr": "op('/project1/sandbox/mixer_panel/ch3_fader1').par.value0 * (1 - op('/project1/sandbox/mixer_panel/ch3_mute1').par.value0)"
+    },
+    {
+      "channel": 4,
+      "expr": "op('/project1/sandbox/mixer_panel/ch4_fader1').par.value0 * (1 - op('/project1/sandbox/mixer_panel/ch4_mute1').par.value0)"
+    },
+    {
+      "channel": 5,
+      "expr": "op('/project1/sandbox/mixer_panel/ch5_fader1').par.value0 * (1 - op('/project1/sandbox/mixer_panel/ch5_mute1').par.value0)"
+    },
+    {
+      "channel": 6,
+      "expr": "op('/project1/sandbox/mixer_panel/ch6_fader1').par.value0 * (1 - op('/project1/sandbox/mixer_panel/ch6_mute1').par.value0)"
+    },
+    {
+      "channel": 7,
+      "expr": "op('/project1/sandbox/mixer_panel/ch7_fader1').par.value0 * (1 - op('/project1/sandbox/mixer_panel/ch7_mute1').par.value0)"
+    }
+  ],
+  "errors": [],
+  "cache_reconnect_detail": "null_sample_1 -> pre_reverb_comp input 1"
+}

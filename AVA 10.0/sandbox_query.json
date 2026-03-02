@@ -1,0 +1,534 @@
+{
+  "sandbox_children": [
+    {
+      "name": "out1",
+      "type": "out",
+      "family": "TOP"
+    },
+    {
+      "name": "math1",
+      "type": "math",
+      "family": "CHOP"
+    },
+    {
+      "name": "math2",
+      "type": "math",
+      "family": "CHOP"
+    },
+    {
+      "name": "math3",
+      "type": "math",
+      "family": "CHOP"
+    },
+    {
+      "name": "level1",
+      "type": "level",
+      "family": "TOP"
+    },
+    {
+      "name": "hsvadj1",
+      "type": "hsvadj",
+      "family": "TOP"
+    },
+    {
+      "name": "switch1",
+      "type": "switch",
+      "family": "TOP"
+    },
+    {
+      "name": "lfo_sync",
+      "type": "lfo",
+      "family": "CHOP"
+    },
+    {
+      "name": "constant1",
+      "type": "constant",
+      "family": "TOP"
+    },
+    {
+      "name": "in_signal",
+      "type": "select",
+      "family": "TOP"
+    },
+    {
+      "name": "null_input",
+      "type": "null",
+      "family": "TOP"
+    },
+    {
+      "name": "ui_sampler",
+      "type": "container",
+      "family": "COMP"
+    },
+    {
+      "name": "beat_master",
+      "type": "beat",
+      "family": "CHOP"
+    },
+    {
+      "name": "comp_status",
+      "type": "comp",
+      "family": "TOP"
+    },
+    {
+      "name": "final_level",
+      "type": "level",
+      "family": "TOP"
+    },
+    {
+      "name": "global_ctrl",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "help_readme",
+      "type": "text",
+      "family": "DAT"
+    },
+    {
+      "name": "mixer_panel",
+      "type": "container",
+      "family": "COMP"
+    },
+    {
+      "name": "output_mode",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "status_text",
+      "type": "text",
+      "family": "TOP"
+    },
+    {
+      "name": "abletonMIDI2",
+      "type": "base",
+      "family": "COMP"
+    },
+    {
+      "name": "audiodevout1",
+      "type": "audiodevout",
+      "family": "CHOP"
+    },
+    {
+      "name": "audiofilein1",
+      "type": "audiofilein",
+      "family": "CHOP"
+    },
+    {
+      "name": "hsv_sample_0",
+      "type": "hsvadj",
+      "family": "TOP"
+    },
+    {
+      "name": "hsv_sample_1",
+      "type": "hsvadj",
+      "family": "TOP"
+    },
+    {
+      "name": "hsv_sample_2",
+      "type": "hsvadj",
+      "family": "TOP"
+    },
+    {
+      "name": "hsv_sample_3",
+      "type": "hsvadj",
+      "family": "TOP"
+    },
+    {
+      "name": "hsv_sample_4",
+      "type": "hsvadj",
+      "family": "TOP"
+    },
+    {
+      "name": "hsv_sample_5",
+      "type": "hsvadj",
+      "family": "TOP"
+    },
+    {
+      "name": "hsv_sample_6",
+      "type": "hsvadj",
+      "family": "TOP"
+    },
+    {
+      "name": "hsv_sample_7",
+      "type": "hsvadj",
+      "family": "TOP"
+    },
+    {
+      "name": "math1_export",
+      "type": "table",
+      "family": "DAT"
+    },
+    {
+      "name": "math2_export",
+      "type": "table",
+      "family": "DAT"
+    },
+    {
+      "name": "math3_export",
+      "type": "table",
+      "family": "DAT"
+    },
+    {
+      "name": "moviefilein1",
+      "type": "moviefilein",
+      "family": "TOP"
+    },
+    {
+      "name": "moviefilein2",
+      "type": "moviefilein",
+      "family": "TOP"
+    },
+    {
+      "name": "moviefilein3",
+      "type": "moviefilein",
+      "family": "TOP"
+    },
+    {
+      "name": "moviefilein4",
+      "type": "moviefilein",
+      "family": "TOP"
+    },
+    {
+      "name": "pos_sample_0",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "pos_sample_1",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "pos_sample_2",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "pos_sample_3",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "pos_sample_4",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "pos_sample_5",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "pos_sample_6",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "pos_sample_7",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "active_sample",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "ctrl_sample_0",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "ctrl_sample_1",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "ctrl_sample_2",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "ctrl_sample_3",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "ctrl_sample_4",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "ctrl_sample_5",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "ctrl_sample_6",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "ctrl_sample_7",
+      "type": "constant",
+      "family": "CHOP"
+    },
+    {
+      "name": "null_sample_0",
+      "type": "null",
+      "family": "TOP"
+    },
+    {
+      "name": "null_sample_1",
+      "type": "null",
+      "family": "TOP"
+    },
+    {
+      "name": "null_sample_2",
+      "type": "null",
+      "family": "TOP"
+    },
+    {
+      "name": "null_sample_3",
+      "type": "null",
+      "family": "TOP"
+    },
+    {
+      "name": "null_sample_4",
+      "type": "null",
+      "family": "TOP"
+    },
+    {
+      "name": "null_sample_5",
+      "type": "null",
+      "family": "TOP"
+    },
+    {
+      "name": "null_sample_6",
+      "type": "null",
+      "family": "TOP"
+    },
+    {
+      "name": "null_sample_7",
+      "type": "null",
+      "family": "TOP"
+    },
+    {
+      "name": "sampler_state",
+      "type": "table",
+      "family": "DAT"
+    },
+    {
+      "name": "switch_output",
+      "type": "switch",
+      "family": "TOP"
+    },
+    {
+      "name": "cache_sample_0",
+      "type": "cache",
+      "family": "TOP"
+    },
+    {
+      "name": "cache_sample_1",
+      "type": "cache",
+      "family": "TOP"
+    },
+    {
+      "name": "cache_sample_2",
+      "type": "cache",
+      "family": "TOP"
+    },
+    {
+      "name": "cache_sample_3",
+      "type": "cache",
+      "family": "TOP"
+    },
+    {
+      "name": "cache_sample_4",
+      "type": "cache",
+      "family": "TOP"
+    },
+    {
+      "name": "cache_sample_5",
+      "type": "cache",
+      "family": "TOP"
+    },
+    {
+      "name": "cache_sample_6",
+      "type": "cache",
+      "family": "TOP"
+    },
+    {
+      "name": "cache_sample_7",
+      "type": "cache",
+      "family": "TOP"
+    },
+    {
+      "name": "control_script",
+      "type": "text",
+      "family": "DAT"
+    },
+    {
+      "name": "level_sample_0",
+      "type": "level",
+      "family": "TOP"
+    },
+    {
+      "name": "level_sample_1",
+      "type": "level",
+      "family": "TOP"
+    },
+    {
+      "name": "level_sample_2",
+      "type": "level",
+      "family": "TOP"
+    },
+    {
+      "name": "level_sample_3",
+      "type": "level",
+      "family": "TOP"
+    },
+    {
+      "name": "level_sample_4",
+      "type": "level",
+      "family": "TOP"
+    },
+    {
+      "name": "level_sample_5",
+      "type": "level",
+      "family": "TOP"
+    },
+    {
+      "name": "level_sample_6",
+      "type": "level",
+      "family": "TOP"
+    },
+    {
+      "name": "level_sample_7",
+      "type": "level",
+      "family": "TOP"
+    },
+    {
+      "name": "pre_reverb_comp",
+      "type": "comp",
+      "family": "TOP"
+    },
+    {
+      "name": "syphonspoutout1",
+      "type": "syphonspoutout",
+      "family": "TOP"
+    },
+    {
+      "name": "tdAbletonPackage",
+      "type": "base",
+      "family": "COMP"
+    },
+    {
+      "name": "transform_sample_0",
+      "type": "transform",
+      "family": "TOP"
+    },
+    {
+      "name": "transform_sample_1",
+      "type": "transform",
+      "family": "TOP"
+    },
+    {
+      "name": "transform_sample_2",
+      "type": "transform",
+      "family": "TOP"
+    },
+    {
+      "name": "transform_sample_3",
+      "type": "transform",
+      "family": "TOP"
+    },
+    {
+      "name": "transform_sample_4",
+      "type": "transform",
+      "family": "TOP"
+    },
+    {
+      "name": "transform_sample_5",
+      "type": "transform",
+      "family": "TOP"
+    },
+    {
+      "name": "transform_sample_6",
+      "type": "transform",
+      "family": "TOP"
+    },
+    {
+      "name": "transform_sample_7",
+      "type": "transform",
+      "family": "TOP"
+    },
+    {
+      "name": "abletonMIDI1_callbacks2",
+      "type": "text",
+      "family": "DAT"
+    }
+  ],
+  "midi2_info": {
+    "path": "/project1/sandbox/abletonMIDI2",
+    "type": "base",
+    "family": "COMP",
+    "out1_path": "/project1/sandbox/abletonMIDI2/out1",
+    "out1_channels": [
+      "song/1-808_Core_Kit/808_Core_Kit/Bass_Drum/1/Device_On/value",
+      "midi/t0/1/last_note",
+      "midi/t0/1/last_velocity",
+      "midi/t0/1/ch1/control_1",
+      "midi/t0/1/ch1/note_60"
+    ]
+  },
+  "existing_dats": [
+    "help_readme",
+    "math1_export",
+    "math2_export",
+    "math3_export",
+    "sampler_state",
+    "control_script",
+    "abletonMIDI1_callbacks2"
+  ],
+  "existing_chops": [
+    "math1",
+    "math2",
+    "math3",
+    "lfo_sync",
+    "beat_master",
+    "global_ctrl",
+    "output_mode",
+    "audiodevout1",
+    "audiofilein1",
+    "pos_sample_0",
+    "pos_sample_1",
+    "pos_sample_2",
+    "pos_sample_3",
+    "pos_sample_4",
+    "pos_sample_5",
+    "pos_sample_6",
+    "pos_sample_7",
+    "active_sample",
+    "ctrl_sample_0",
+    "ctrl_sample_1",
+    "ctrl_sample_2",
+    "ctrl_sample_3",
+    "ctrl_sample_4",
+    "ctrl_sample_5",
+    "ctrl_sample_6",
+    "ctrl_sample_7"
+  ],
+  "ctrl_samples": [
+    "ctrl_sample_0",
+    "ctrl_sample_1",
+    "ctrl_sample_2",
+    "ctrl_sample_3",
+    "ctrl_sample_4",
+    "ctrl_sample_5",
+    "ctrl_sample_6",
+    "ctrl_sample_7"
+  ]
+}

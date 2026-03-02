@@ -1,0 +1,139 @@
+{
+  "abletonMIDI2_outputs": [
+    {
+      "name": "math3",
+      "type": "mathCHOP",
+      "path": "/project1/sandbox/math3"
+    },
+    {
+      "name": "math2",
+      "type": "mathCHOP",
+      "path": "/project1/sandbox/math2"
+    }
+  ],
+  "ctrl_samples": [
+    {
+      "name": "ctrl_sample_0",
+      "type": "constantCHOP",
+      "path": "/project1/sandbox/ctrl_sample_0",
+      "const_values": {
+        "name0": "record",
+        "value0": "0.0",
+        "name1": "play",
+        "value1": "0.0"
+      }
+    },
+    {
+      "name": "ctrl_sample_1",
+      "type": "constantCHOP",
+      "path": "/project1/sandbox/ctrl_sample_1",
+      "const_values": {
+        "name0": "record",
+        "value0": "0.0",
+        "name1": "play",
+        "value1": "1.0"
+      }
+    },
+    {
+      "name": "ctrl_sample_2",
+      "type": "constantCHOP",
+      "path": "/project1/sandbox/ctrl_sample_2",
+      "const_values": {
+        "name0": "record",
+        "value0": "0.0",
+        "name1": "play",
+        "value1": "0.0"
+      }
+    },
+    {
+      "name": "ctrl_sample_3",
+      "type": "constantCHOP",
+      "path": "/project1/sandbox/ctrl_sample_3",
+      "const_values": {
+        "name0": "record",
+        "value0": "0.0",
+        "name1": "play",
+        "value1": "0.0"
+      }
+    },
+    {
+      "name": "ctrl_sample_4",
+      "type": "constantCHOP",
+      "path": "/project1/sandbox/ctrl_sample_4",
+      "const_values": {
+        "name0": "record",
+        "value0": "0.0",
+        "name1": "play",
+        "value1": "0.0"
+      }
+    },
+    {
+      "name": "ctrl_sample_5",
+      "type": "constantCHOP",
+      "path": "/project1/sandbox/ctrl_sample_5",
+      "const_values": {
+        "name0": "record",
+        "value0": "0.0",
+        "name1": "play",
+        "value1": "0.0"
+      }
+    },
+    {
+      "name": "ctrl_sample_6",
+      "type": "constantCHOP",
+      "path": "/project1/sandbox/ctrl_sample_6",
+      "const_values": {
+        "name0": "record",
+        "value0": "0.0",
+        "name1": "play",
+        "value1": "0.0"
+      }
+    },
+    {
+      "name": "ctrl_sample_7",
+      "type": "constantCHOP",
+      "path": "/project1/sandbox/ctrl_sample_7",
+      "const_values": {
+        "name0": "record",
+        "value0": "0.0",
+        "name1": "play",
+        "value1": "0.0"
+      }
+    }
+  ],
+  "midi_related_ops": [
+    {
+      "name": "math1",
+      "type": "mathCHOP",
+      "inputs": [
+        "active_sample"
+      ]
+    },
+    {
+      "name": "math2",
+      "type": "mathCHOP",
+      "inputs": [
+        "out1"
+      ]
+    },
+    {
+      "name": "math3",
+      "type": "mathCHOP",
+      "inputs": [
+        "out1"
+      ]
+    },
+    {
+      "name": "math1_export",
+      "type": "tableDAT"
+    },
+    {
+      "name": "math2_export",
+      "type": "tableDAT"
+    },
+    {
+      "name": "math3_export",
+      "type": "tableDAT"
+    }
+  ]
+}

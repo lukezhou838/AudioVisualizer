@@ -1,0 +1,748 @@
+{
+  "midi2_output": {
+    "path": "/project1/sandbox/abletonMIDI2/out1",
+    "channels": [
+      {
+        "name": "song/1-808_Core_Kit/808_Core_Kit/Bass_Drum/1/Device_On/value",
+        "val": 1.0
+      },
+      {
+        "name": "midi/t0/1/last_note",
+        "val": 60.0
+      },
+      {
+        "name": "midi/t0/1/last_velocity",
+        "val": 100.0
+      },
+      {
+        "name": "midi/t0/1/ch1/control_1",
+        "val": 81.0
+      },
+      {
+        "name": "midi/t0/1/ch1/note_60",
+        "val": 100.0
+      }
+    ]
+  },
+  "ctrl_samples": [
+    {
+      "name": "ctrl_sample_0",
+      "channels": [
+        {
+          "name": "record",
+          "index": 0,
+          "val": 0.0
+        },
+        {
+          "name": "play",
+          "index": 1,
+          "val": 1.0,
+          "expr": "max(op('/project1/sandbox/mixer_panel/ch0_trigger1').par.value0.eval(), (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_note'] == 60) * (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_velocity'] > 0))",
+          "mode": "ParMode.EXPRESSION"
+        },
+        {
+          "name": "playmode",
+          "index": 2,
+          "val": 2.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "speed",
+          "index": 3,
+          "val": 1.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "start_frame",
+          "index": 4,
+          "val": 0.0
+        },
+        {
+          "name": "length",
+          "index": 5,
+          "val": 120.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "recorded_frames",
+          "index": 6,
+          "val": 120.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "reverse",
+          "index": 7,
+          "val": 0.0
+        }
+      ],
+      "connections_in": [],
+      "connections_out": []
+    },
+    {
+      "name": "ctrl_sample_1",
+      "channels": [
+        {
+          "name": "record",
+          "index": 0,
+          "val": 0.0
+        },
+        {
+          "name": "play",
+          "index": 1,
+          "val": 0.0
+        },
+        {
+          "name": "playmode",
+          "index": 2,
+          "val": 2.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "speed",
+          "index": 3,
+          "val": 1.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "start_frame",
+          "index": 4,
+          "val": 0.787401556968689,
+          "expr": null,
+          "mode": "ParMode.EXPORT"
+        },
+        {
+          "name": "length",
+          "index": 5,
+          "val": 120.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "recorded_frames",
+          "index": 6,
+          "val": 120.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "reverse",
+          "index": 7,
+          "val": 1.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        }
+      ],
+      "connections_in": [],
+      "connections_out": []
+    },
+    {
+      "name": "ctrl_sample_2",
+      "channels": [
+        {
+          "name": "record",
+          "index": 0,
+          "val": 0.0
+        },
+        {
+          "name": "play",
+          "index": 1,
+          "val": 0.0
+        },
+        {
+          "name": "playmode",
+          "index": 2,
+          "val": 2.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "speed",
+          "index": 3,
+          "val": 1.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "start_frame",
+          "index": 4,
+          "val": 0.0
+        },
+        {
+          "name": "length",
+          "index": 5,
+          "val": 120.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "recorded_frames",
+          "index": 6,
+          "val": 120.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "reverse",
+          "index": 7,
+          "val": 0.0
+        }
+      ],
+      "connections_in": [],
+      "connections_out": []
+    },
+    {
+      "name": "ctrl_sample_3",
+      "channels": [
+        {
+          "name": "record",
+          "index": 0,
+          "val": 0.0
+        },
+        {
+          "name": "play",
+          "index": 1,
+          "val": 0.0
+        },
+        {
+          "name": "playmode",
+          "index": 2,
+          "val": 2.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "speed",
+          "index": 3,
+          "val": 1.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "start_frame",
+          "index": 4,
+          "val": 0.0
+        },
+        {
+          "name": "length",
+          "index": 5,
+          "val": 120.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "recorded_frames",
+          "index": 6,
+          "val": 120.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "reverse",
+          "index": 7,
+          "val": 0.0
+        }
+      ],
+      "connections_in": [],
+      "connections_out": []
+    },
+    {
+      "name": "ctrl_sample_4",
+      "channels": [
+        {
+          "name": "record",
+          "index": 0,
+          "val": 0.0
+        },
+        {
+          "name": "play",
+          "index": 1,
+          "val": 0.0
+        },
+        {
+          "name": "playmode",
+          "index": 2,
+          "val": 2.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "speed",
+          "index": 3,
+          "val": 1.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "start_frame",
+          "index": 4,
+          "val": 0.0
+        },
+        {
+          "name": "length",
+          "index": 5,
+          "val": 120.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "recorded_frames",
+          "index": 6,
+          "val": 120.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "reverse",
+          "index": 7,
+          "val": 0.0
+        }
+      ],
+      "connections_in": [],
+      "connections_out": []
+    },
+    {
+      "name": "ctrl_sample_5",
+      "channels": [
+        {
+          "name": "record",
+          "index": 0,
+          "val": 0.0
+        },
+        {
+          "name": "play",
+          "index": 1,
+          "val": 0.0
+        },
+        {
+          "name": "playmode",
+          "index": 2,
+          "val": 2.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "speed",
+          "index": 3,
+          "val": 1.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "start_frame",
+          "index": 4,
+          "val": 0.0
+        },
+        {
+          "name": "length",
+          "index": 5,
+          "val": 120.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "recorded_frames",
+          "index": 6,
+          "val": 120.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "reverse",
+          "index": 7,
+          "val": 0.0
+        }
+      ],
+      "connections_in": [],
+      "connections_out": []
+    },
+    {
+      "name": "ctrl_sample_6",
+      "channels": [
+        {
+          "name": "record",
+          "index": 0,
+          "val": 0.0
+        },
+        {
+          "name": "play",
+          "index": 1,
+          "val": 0.0
+        },
+        {
+          "name": "playmode",
+          "index": 2,
+          "val": 2.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "speed",
+          "index": 3,
+          "val": 1.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "start_frame",
+          "index": 4,
+          "val": 0.0
+        },
+        {
+          "name": "length",
+          "index": 5,
+          "val": 120.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "recorded_frames",
+          "index": 6,
+          "val": 120.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "reverse",
+          "index": 7,
+          "val": 0.0
+        }
+      ],
+      "connections_in": [],
+      "connections_out": []
+    },
+    {
+      "name": "ctrl_sample_7",
+      "channels": [
+        {
+          "name": "record",
+          "index": 0,
+          "val": 0.0
+        },
+        {
+          "name": "play",
+          "index": 1,
+          "val": 0.0
+        },
+        {
+          "name": "playmode",
+          "index": 2,
+          "val": 2.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "speed",
+          "index": 3,
+          "val": 1.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "start_frame",
+          "index": 4,
+          "val": 0.0
+        },
+        {
+          "name": "length",
+          "index": 5,
+          "val": 120.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "recorded_frames",
+          "index": 6,
+          "val": 120.0,
+          "expr": null,
+          "mode": "ParMode.CONSTANT"
+        },
+        {
+          "name": "reverse",
+          "index": 7,
+          "val": 0.0
+        }
+      ],
+      "connections_in": [],
+      "connections_out": []
+    }
+  ],
+  "caches": [
+    {
+      "name": "cache_sample_0",
+      "outputindex_expr": "-(int(op('ctrl_sample_0')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_0')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_0')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_0')['play'] == 1 else 0",
+      "outputindex_val": -9.0,
+      "active_expr": "op('ctrl_sample_0')['record']",
+      "cachesize": 120
+    },
+    {
+      "name": "cache_sample_1",
+      "outputindex_expr": "-(int(op('ctrl_sample_1')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_1')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_1')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_1')['play'] == 1 else 0",
+      "outputindex_val": 0.0,
+      "active_expr": "op('ctrl_sample_1')['record']",
+      "cachesize": 120
+    },
+    {
+      "name": "cache_sample_2",
+      "outputindex_expr": "-(int(op('ctrl_sample_2')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_2')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_2')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_2')['play'] == 1 else 0",
+      "outputindex_val": 0.0,
+      "active_expr": "op('ctrl_sample_2')['record']",
+      "cachesize": 120
+    },
+    {
+      "name": "cache_sample_3",
+      "outputindex_expr": "-(int(op('ctrl_sample_3')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_3')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_3')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_3')['play'] == 1 else 0",
+      "outputindex_val": 0.0,
+      "active_expr": "op('ctrl_sample_3')['record']",
+      "cachesize": 120
+    },
+    {
+      "name": "cache_sample_4",
+      "outputindex_expr": "-(int(op('ctrl_sample_4')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_4')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_4')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_4')['play'] == 1 else 0",
+      "outputindex_val": 0.0,
+      "active_expr": "op('ctrl_sample_4')['record']",
+      "cachesize": 120
+    },
+    {
+      "name": "cache_sample_5",
+      "outputindex_expr": "-(int(op('ctrl_sample_5')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_5')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_5')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_5')['play'] == 1 else 0",
+      "outputindex_val": 0.0,
+      "active_expr": "op('ctrl_sample_5')['record']",
+      "cachesize": 120
+    },
+    {
+      "name": "cache_sample_6",
+      "outputindex_expr": "-(int(op('ctrl_sample_6')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_6')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_6')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_6')['play'] == 1 else 0",
+      "outputindex_val": 0.0,
+      "active_expr": "op('ctrl_sample_6')['record']",
+      "cachesize": 120
+    },
+    {
+      "name": "cache_sample_7",
+      "outputindex_expr": "-(int(op('ctrl_sample_7')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_7')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_7')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_7')['play'] == 1 else 0",
+      "outputindex_val": 0.0,
+      "active_expr": "op('ctrl_sample_7')['record']",
+      "cachesize": 120
+    }
+  ],
+  "mixer_children": [
+    {
+      "name": "ch0_loop1",
+      "type": "button",
+      "value0": false
+    },
+    {
+      "name": "ch0_mute1",
+      "type": "button"
+    },
+    {
+      "name": "ch1_loop1",
+      "type": "button",
+      "value0": false
+    },
+    {
+      "name": "ch1_mute1",
+      "type": "button"
+    },
+    {
+      "name": "ch2_loop1",
+      "type": "button",
+      "value0": true
+    },
+    {
+      "name": "ch2_mute1",
+      "type": "button"
+    },
+    {
+      "name": "ch3_loop1",
+      "type": "button",
+      "value0": true
+    },
+    {
+      "name": "ch3_mute1",
+      "type": "button"
+    },
+    {
+      "name": "ch4_loop1",
+      "type": "button",
+      "value0": true
+    },
+    {
+      "name": "ch4_mute1",
+      "type": "button"
+    },
+    {
+      "name": "ch5_loop1",
+      "type": "button",
+      "value0": true
+    },
+    {
+      "name": "ch5_mute1",
+      "type": "button"
+    },
+    {
+      "name": "ch6_loop1",
+      "type": "button",
+      "value0": true
+    },
+    {
+      "name": "ch6_mute1",
+      "type": "button"
+    },
+    {
+      "name": "ch7_loop1",
+      "type": "button",
+      "value0": false
+    },
+    {
+      "name": "ch7_mute1",
+      "type": "button"
+    },
+    {
+      "name": "bg_texture",
+      "type": "noise"
+    },
+    {
+      "name": "ch0_fader1",
+      "type": "slider"
+    },
+    {
+      "name": "ch1_fader1",
+      "type": "slider"
+    },
+    {
+      "name": "ch2_fader1",
+      "type": "slider"
+    },
+    {
+      "name": "ch3_fader1",
+      "type": "slider"
+    },
+    {
+      "name": "ch4_fader1",
+      "type": "slider"
+    },
+    {
+      "name": "ch5_fader1",
+      "type": "slider"
+    },
+    {
+      "name": "ch6_fader1",
+      "type": "slider"
+    },
+    {
+      "name": "ch7_fader1",
+      "type": "slider"
+    },
+    {
+      "name": "ch0_trigger1",
+      "type": "button",
+      "value0": false
+    },
+    {
+      "name": "ch1_trigger1",
+      "type": "button",
+      "value0": false
+    },
+    {
+      "name": "ch2_trigger1",
+      "type": "button",
+      "value0": false
+    },
+    {
+      "name": "ch3_trigger1",
+      "type": "button",
+      "value0": false
+    },
+    {
+      "name": "ch4_trigger1",
+      "type": "button",
+      "value0": false
+    },
+    {
+      "name": "ch5_trigger1",
+      "type": "button",
+      "value0": false
+    },
+    {
+      "name": "ch6_trigger1",
+      "type": "button",
+      "value0": false
+    },
+    {
+      "name": "ch7_trigger1",
+      "type": "button",
+      "value0": false
+    },
+    {
+      "name": "ch0_label_comp",
+      "type": "text"
+    },
+    {
+      "name": "ch1_label_comp",
+      "type": "text"
+    },
+    {
+      "name": "ch2_label_comp",
+      "type": "text"
+    },
+    {
+      "name": "ch3_label_comp",
+      "type": "text"
+    },
+    {
+      "name": "ch4_label_comp",
+      "type": "text"
+    },
+    {
+      "name": "ch5_label_comp",
+      "type": "text"
+    },
+    {
+      "name": "ch6_label_comp",
+      "type": "text"
+    },
+    {
+      "name": "ch7_label_comp",
+      "type": "text"
+    },
+    {
+      "name": "ch0_label_comp_callbacks",
+      "type": "text"
+    },
+    {
+      "name": "ch1_label_comp_callbacks",
+      "type": "text"
+    },
+    {
+      "name": "ch2_label_comp_callbacks",
+      "type": "text"
+    },
+    {
+      "name": "ch3_label_comp_callbacks",
+      "type": "text"
+    },
+    {
+      "name": "ch4_label_comp_callbacks",
+      "type": "text"
+    },
+    {
+      "name": "ch5_label_comp_callbacks",
+      "type": "text"
+    },
+    {
+      "name": "ch6_label_comp_callbacks",
+      "type": "text"
+    },
+    {
+      "name": "ch7_label_comp_callbacks",
+      "type": "text"
+    }
+  ],
+  "missing_operators": []
+}

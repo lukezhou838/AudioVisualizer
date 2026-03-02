@@ -1,0 +1,42 @@
+{
+  "channels": [
+    {
+      "sample": 0,
+      "note": 60,
+      "midi_note_val": 0.0,
+      "trigger_btn_val": false,
+      "ctrl_play_val": 0.0,
+      "ctrl_play_mode": "ParMode.EXPRESSION",
+      "ctrl_play_expr": "max(op('/project1/sandbox/mixer_panel/ch0_trigger1').par.value0.eval(), 1 if op('/project1/sandbox/abletonMIDI2/out1')['midi/t1/keys/ch1/note_60'] > 0 else 0)",
+      "cache_outputindex": 0.0,
+      "cache_playing": false
+    },
+    {
+      "sample": 1,
+      "note": 62,
+      "midi_note_val": 0.0,
+      "trigger_btn_val": false,
+      "ctrl_play_val": 0.0,
+      "ctrl_play_mode": "ParMode.EXPRESSION",
+      "ctrl_play_expr": "max(op('/project1/sandbox/mixer_panel/ch1_trigger1').par.value0.eval(), 1 if op('/project1/sandbox/abletonMIDI2/out1')['midi/t1/keys/ch1/note_62'] > 0 else 0)",
+      "cache_outputindex": 0.0,
+      "cache_playing": false
+    },
+    {
+      "sample": 2,
+      "note": 64,
+      "midi_note_val": 0.0,
+      "trigger_btn_val": false,
+      "ctrl_play_val": 0.0,
+      "ctrl_play_mode": "ParMode.EXPRESSION",
+      "ctrl_play_expr": "max(op('/project1/sandbox/mixer_panel/ch2_trigger1').par.value0.eval(), 1 if op('/project1/sandbox/abletonMIDI2/out1')['midi/t1/keys/ch1/note_64'] > 0 else 0)",
+      "cache_outputindex": 0.0,
+      "cache_playing": false
+    }
+  ],
+  "summary": {
+    "playing_caches": 0,
+    "midi_notes_active": 0,
+    "time": 241430
+  }
+}

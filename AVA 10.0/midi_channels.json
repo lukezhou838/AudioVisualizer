@@ -1,0 +1,39 @@
+{
+  "channels": [
+    {
+      "name": "song/1-808_Core_Kit/808_Core_Kit/Bass_Drum/1/Device_On/value",
+      "value": 1.0
+    },
+    {
+      "name": "midi/t0/1/last_note",
+      "value": 0.0
+    },
+    {
+      "name": "midi/t0/1/last_velocity",
+      "value": 0.0
+    },
+    {
+      "name": "midi/t0/1/ch1/control_1",
+      "value": 115.0
+    },
+    {
+      "name": "midi/t0/1/ch1/note_60",
+      "value": 0.0
+    }
+  ],
+  "error": null,
+  "noteData_channels": [
+    {
+      "name": "midi/t0/1/last_note",
+      "value": 0.0
+    },
+    {
+      "name": "midi/t0/1/last_velocity",
+      "value": 0.0
+    }
+  ],
+  "default_note_range": [
+    0,
+    127
+  ]
+}

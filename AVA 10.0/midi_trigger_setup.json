@@ -1,0 +1,61 @@
+{
+  "bindings": [
+    {
+      "cache": 0,
+      "note": 60,
+      "ctrl": "ctrl_sample_0",
+      "trigger_btn": "ch0_trigger1",
+      "expression": "max(op('/project1/sandbox/mixer_panel/ch0_trigger1').par.value0.eval(), (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_note'] == 60) * (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_velocity'] > 0))"
+    },
+    {
+      "cache": 1,
+      "note": 61,
+      "ctrl": "ctrl_sample_1",
+      "trigger_btn": "ch1_trigger1",
+      "expression": "max(op('/project1/sandbox/mixer_panel/ch1_trigger1').par.value0.eval(), (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_note'] == 61) * (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_velocity'] > 0))"
+    },
+    {
+      "cache": 2,
+      "note": 62,
+      "ctrl": "ctrl_sample_2",
+      "trigger_btn": "ch2_trigger1",
+      "expression": "max(op('/project1/sandbox/mixer_panel/ch2_trigger1').par.value0.eval(), (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_note'] == 62) * (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_velocity'] > 0))"
+    },
+    {
+      "cache": 3,
+      "note": 63,
+      "ctrl": "ctrl_sample_3",
+      "trigger_btn": "ch3_trigger1",
+      "expression": "max(op('/project1/sandbox/mixer_panel/ch3_trigger1').par.value0.eval(), (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_note'] == 63) * (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_velocity'] > 0))"
+    },
+    {
+      "cache": 4,
+      "note": 64,
+      "ctrl": "ctrl_sample_4",
+      "trigger_btn": "ch4_trigger1",
+      "expression": "max(op('/project1/sandbox/mixer_panel/ch4_trigger1').par.value0.eval(), (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_note'] == 64) * (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_velocity'] > 0))"
+    },
+    {
+      "cache": 5,
+      "note": 65,
+      "ctrl": "ctrl_sample_5",
+      "trigger_btn": "ch5_trigger1",
+      "expression": "max(op('/project1/sandbox/mixer_panel/ch5_trigger1').par.value0.eval(), (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_note'] == 65) * (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_velocity'] > 0))"
+    },
+    {
+      "cache": 6,
+      "note": 66,
+      "ctrl": "ctrl_sample_6",
+      "trigger_btn": "ch6_trigger1",
+      "expression": "max(op('/project1/sandbox/mixer_panel/ch6_trigger1').par.value0.eval(), (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_note'] == 66) * (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_velocity'] > 0))"
+    },
+    {
+      "cache": 7,
+      "note": 67,
+      "ctrl": "ctrl_sample_7",
+      "trigger_btn": "ch7_trigger1",
+      "expression": "max(op('/project1/sandbox/mixer_panel/ch7_trigger1').par.value0.eval(), (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_note'] == 67) * (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_velocity'] > 0))"
+    }
+  ],
+  "errors": []
+}

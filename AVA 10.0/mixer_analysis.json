@@ -1,0 +1,106 @@
+{
+  "mixer_panel_exists": true,
+  "path": "/project1/sandbox/mixer_panel",
+  "type": "containerCOMP",
+  "width": 800,
+  "height": 500,
+  "children_count": 24,
+  "children": [
+    {
+      "name": "ch0_label",
+      "type": "textTOP"
+    },
+    {
+      "name": "ch0_mute1",
+      "type": "buttonCOMP"
+    },
+    {
+      "name": "ch1_label",
+      "type": "textTOP"
+    },
+    {
+      "name": "ch1_mute1",
+      "type": "buttonCOMP"
+    },
+    {
+      "name": "ch2_label",
+      "type": "textTOP"
+    },
+    {
+      "name": "ch2_mute1",
+      "type": "buttonCOMP"
+    },
+    {
+      "name": "ch3_label",
+      "type": "textTOP"
+    },
+    {
+      "name": "ch3_mute1",
+      "type": "buttonCOMP"
+    },
+    {
+      "name": "ch4_label",
+      "type": "textTOP"
+    },
+    {
+      "name": "ch4_mute1",
+      "type": "buttonCOMP"
+    },
+    {
+      "name": "ch5_label",
+      "type": "textTOP"
+    },
+    {
+      "name": "ch5_mute1",
+      "type": "buttonCOMP"
+    },
+    {
+      "name": "ch6_label",
+      "type": "textTOP"
+    },
+    {
+      "name": "ch6_mute1",
+      "type": "buttonCOMP"
+    },
+    {
+      "name": "ch7_label",
+      "type": "textTOP"
+    },
+    {
+      "name": "ch7_mute1",
+      "type": "buttonCOMP"
+    },
+    {
+      "name": "ch0_fader1",
+      "type": "sliderCOMP"
+    },
+    {
+      "name": "ch1_fader1",
+      "type": "sliderCOMP"
+    },
+    {
+      "name": "ch2_fader1",
+      "type": "sliderCOMP"
+    },
+    {
+      "name": "ch3_fader1",
+      "type": "sliderCOMP"
+    },
+    {
+      "name": "ch4_fader1",
+      "type": "sliderCOMP"
+    },
+    {
+      "name": "ch5_fader1",
+      "type": "sliderCOMP"
+    },
+    {
+      "name": "ch6_fader1",
+      "type": "sliderCOMP"
+    },
+    {
+      "name": "ch7_fader1",
+      "type": "sliderCOMP"
+    }
+  ]
+}

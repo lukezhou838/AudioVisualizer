@@ -1,0 +1,126 @@
+{
+  "fixed": [
+    {
+      "name": "ch0_fader1",
+      "panelx": 40,
+      "panely": 60,
+      "panelw": 60,
+      "panelh": 280
+    },
+    {
+      "name": "ch0_mute1",
+      "panelx": 40,
+      "panely": 360,
+      "panelw": 60,
+      "panelh": 40
+    },
+    {
+      "name": "ch1_fader1",
+      "panelx": 130,
+      "panely": 60,
+      "panelw": 60,
+      "panelh": 280
+    },
+    {
+      "name": "ch1_mute1",
+      "panelx": 130,
+      "panely": 360,
+      "panelw": 60,
+      "panelh": 40
+    },
+    {
+      "name": "ch2_fader1",
+      "panelx": 220,
+      "panely": 60,
+      "panelw": 60,
+      "panelh": 280
+    },
+    {
+      "name": "ch2_mute1",
+      "panelx": 220,
+      "panely": 360,
+      "panelw": 60,
+      "panelh": 40
+    },
+    {
+      "name": "ch3_fader1",
+      "panelx": 310,
+      "panely": 60,
+      "panelw": 60,
+      "panelh": 280
+    },
+    {
+      "name": "ch3_mute1",
+      "panelx": 310,
+      "panely": 360,
+      "panelw": 60,
+      "panelh": 40
+    },
+    {
+      "name": "ch4_fader1",
+      "panelx": 400,
+      "panely": 60,
+      "panelw": 60,
+      "panelh": 280
+    },
+    {
+      "name": "ch4_mute1",
+      "panelx": 400,
+      "panely": 360,
+      "panelw": 60,
+      "panelh": 40
+    },
+    {
+      "name": "ch5_fader1",
+      "panelx": 490,
+      "panely": 60,
+      "panelw": 60,
+      "panelh": 280
+    },
+    {
+      "name": "ch5_mute1",
+      "panelx": 490,
+      "panely": 360,
+      "panelw": 60,
+      "panelh": 40
+    },
+    {
+      "name": "ch6_fader1",
+      "panelx": 580,
+      "panely": 60,
+      "panelw": 60,
+      "panelh": 280
+    },
+    {
+      "name": "ch6_mute1",
+      "panelx": 580,
+      "panely": 360,
+      "panelw": 60,
+      "panelh": 40
+    },
+    {
+      "name": "ch7_fader1",
+      "panelx": 670,
+      "panely": 60,
+      "panelw": 60,
+      "panelh": 280
+    },
+    {
+      "name": "ch7_mute1",
+      "panelx": 670,
+      "panely": 360,
+      "panelw": 60,
+      "panelh": 40
+    }
+  ],
+  "errors": [
+    "ch0_label: textTOP has no panel params",
+    "ch1_label: textTOP has no panel params",
+    "ch2_label: textTOP has no panel params",
+    "ch3_label: textTOP has no panel params",
+    "ch4_label: textTOP has no panel params",
+    "ch5_label: textTOP has no panel params",
+    "ch6_label: textTOP has no panel params",
+    "ch7_label: textTOP has no panel params"
+  ]
+}

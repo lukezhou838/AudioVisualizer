@@ -1,0 +1,61 @@
+{
+  "bindings": [
+    {
+      "level": "level_sample_0",
+      "fader": "ch0_fader1",
+      "expr": "op('/project1/sandbox/mixer_panel/ch0_fader1').par.value0",
+      "current_value": 0.5,
+      "success": true
+    },
+    {
+      "level": "level_sample_1",
+      "fader": "ch1_fader1",
+      "expr": "op('/project1/sandbox/mixer_panel/ch1_fader1').par.value0",
+      "current_value": 0.5,
+      "success": true
+    },
+    {
+      "level": "level_sample_2",
+      "fader": "ch2_fader1",
+      "expr": "op('/project1/sandbox/mixer_panel/ch2_fader1').par.value0",
+      "current_value": 0.5,
+      "success": true
+    },
+    {
+      "level": "level_sample_3",
+      "fader": "ch3_fader1",
+      "expr": "op('/project1/sandbox/mixer_panel/ch3_fader1').par.value0",
+      "current_value": 0.5,
+      "success": true
+    },
+    {
+      "level": "level_sample_4",
+      "fader": "ch4_fader1",
+      "expr": "op('/project1/sandbox/mixer_panel/ch4_fader1').par.value0",
+      "current_value": 0.5,
+      "success": true
+    },
+    {
+      "level": "level_sample_5",
+      "fader": "ch5_fader1",
+      "expr": "op('/project1/sandbox/mixer_panel/ch5_fader1').par.value0",
+      "current_value": 0.5,
+      "success": true
+    },
+    {
+      "level": "level_sample_6",
+      "fader": "ch6_fader1",
+      "expr": "op('/project1/sandbox/mixer_panel/ch6_fader1').par.value0",
+      "current_value": 0.5,
+      "success": true
+    },
+    {
+      "level": "level_sample_7",
+      "fader": "ch7_fader1",
+      "expr": "op('/project1/sandbox/mixer_panel/ch7_fader1').par.value0",
+      "current_value": 0.9795918367346939,
+      "success": true
+    }
+  ],
+  "errors": []
+}

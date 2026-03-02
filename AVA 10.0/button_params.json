@@ -1,0 +1,30 @@
+{
+  "buttontype": {
+    "value": "momentary",
+    "default": "momentary"
+  },
+  "buttongroup": {
+    "value": "",
+    "default": ""
+  },
+  "buttongroupdat": {
+    "value": null,
+    "default": ""
+  },
+  "uvbuttonsleft": {
+    "value": true,
+    "default": true
+  },
+  "uvbuttonsmiddle": {
+    "value": false,
+    "default": false
+  },
+  "uvbuttonsright": {
+    "value": false,
+    "default": false
+  },
+  "droptypescript": {
+    "value": null,
+    "default": ""
+  }
+}

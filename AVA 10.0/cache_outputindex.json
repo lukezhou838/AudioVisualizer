@@ -1,0 +1,76 @@
+{
+  "caches": [
+    {
+      "name": "cache_sample_0",
+      "outputindex_val": 0.0,
+      "outputindex_expr": "-(int(op('ctrl_sample_0')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_0')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_0')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_0')['play'] == 1 else 0",
+      "outputindex_mode": "ParMode.EXPRESSION",
+      "active_val": false,
+      "active_expr": "op('ctrl_sample_0')['record']",
+      "cachesize": 120
+    },
+    {
+      "name": "cache_sample_1",
+      "outputindex_val": 0.0,
+      "outputindex_expr": "-(int(op('ctrl_sample_1')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_1')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_1')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_1')['play'] == 1 else 0",
+      "outputindex_mode": "ParMode.EXPRESSION",
+      "active_val": false,
+      "active_expr": "op('ctrl_sample_1')['record']",
+      "cachesize": 120
+    },
+    {
+      "name": "cache_sample_2",
+      "outputindex_val": 0.0,
+      "outputindex_expr": "-(int(op('ctrl_sample_2')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_2')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_2')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_2')['play'] == 1 else 0",
+      "outputindex_mode": "ParMode.EXPRESSION",
+      "active_val": false,
+      "active_expr": "op('ctrl_sample_2')['record']",
+      "cachesize": 120
+    },
+    {
+      "name": "cache_sample_3",
+      "outputindex_val": 0.0,
+      "outputindex_expr": "-(int(op('ctrl_sample_3')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_3')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_3')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_3')['play'] == 1 else 0",
+      "outputindex_mode": "ParMode.EXPRESSION",
+      "active_val": false,
+      "active_expr": "op('ctrl_sample_3')['record']",
+      "cachesize": 120
+    },
+    {
+      "name": "cache_sample_4",
+      "outputindex_val": 0.0,
+      "outputindex_expr": "-(int(op('ctrl_sample_4')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_4')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_4')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_4')['play'] == 1 else 0",
+      "outputindex_mode": "ParMode.EXPRESSION",
+      "active_val": false,
+      "active_expr": "op('ctrl_sample_4')['record']",
+      "cachesize": 120
+    },
+    {
+      "name": "cache_sample_5",
+      "outputindex_val": 0.0,
+      "outputindex_expr": "-(int(op('ctrl_sample_5')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_5')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_5')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_5')['play'] == 1 else 0",
+      "outputindex_mode": "ParMode.EXPRESSION",
+      "active_val": false,
+      "active_expr": "op('ctrl_sample_5')['record']",
+      "cachesize": 120
+    },
+    {
+      "name": "cache_sample_6",
+      "outputindex_val": 0.0,
+      "outputindex_expr": "-(int(op('ctrl_sample_6')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_6')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_6')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_6')['play'] == 1 else 0",
+      "outputindex_mode": "ParMode.EXPRESSION",
+      "active_val": false,
+      "active_expr": "op('ctrl_sample_6')['record']",
+      "cachesize": 120
+    },
+    {
+      "name": "cache_sample_7",
+      "outputindex_val": 0.0,
+      "outputindex_expr": "-(int(op('ctrl_sample_7')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_7')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_7')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_7')['play'] == 1 else 0",
+      "outputindex_mode": "ParMode.EXPRESSION",
+      "active_val": false,
+      "active_expr": "op('ctrl_sample_7')['record']",
+      "cachesize": 120
+    }
+  ]
+}

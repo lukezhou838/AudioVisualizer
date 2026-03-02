@@ -1,0 +1,54 @@
+{
+  "mode_system": [
+    {
+      "ctrl": "ctrl_sample_0",
+      "toggle": "ch0_loop1",
+      "expression": "2 if op('/project1/sandbox/mixer_panel/ch0_loop1').par.value0.eval() else 0",
+      "note": "Toggle ON=LOOP, OFF=REL (play-til-release)"
+    },
+    {
+      "ctrl": "ctrl_sample_1",
+      "toggle": "ch1_loop1",
+      "expression": "2 if op('/project1/sandbox/mixer_panel/ch1_loop1').par.value0.eval() else 0",
+      "note": "Toggle ON=LOOP, OFF=REL (play-til-release)"
+    },
+    {
+      "ctrl": "ctrl_sample_2",
+      "toggle": "ch2_loop1",
+      "expression": "2 if op('/project1/sandbox/mixer_panel/ch2_loop1').par.value0.eval() else 0",
+      "note": "Toggle ON=LOOP, OFF=REL (play-til-release)"
+    },
+    {
+      "ctrl": "ctrl_sample_3",
+      "toggle": "ch3_loop1",
+      "expression": "2 if op('/project1/sandbox/mixer_panel/ch3_loop1').par.value0.eval() else 0",
+      "note": "Toggle ON=LOOP, OFF=REL (play-til-release)"
+    },
+    {
+      "ctrl": "ctrl_sample_4",
+      "toggle": "ch4_loop1",
+      "expression": "2 if op('/project1/sandbox/mixer_panel/ch4_loop1').par.value0.eval() else 0",
+      "note": "Toggle ON=LOOP, OFF=REL (play-til-release)"
+    },
+    {
+      "ctrl": "ctrl_sample_5",
+      "toggle": "ch5_loop1",
+      "expression": "2 if op('/project1/sandbox/mixer_panel/ch5_loop1').par.value0.eval() else 0",
+      "note": "Toggle ON=LOOP, OFF=REL (play-til-release)"
+    },
+    {
+      "ctrl": "ctrl_sample_6",
+      "toggle": "ch6_loop1",
+      "expression": "2 if op('/project1/sandbox/mixer_panel/ch6_loop1').par.value0.eval() else 0",
+      "note": "Toggle ON=LOOP, OFF=REL (play-til-release)"
+    },
+    {
+      "ctrl": "ctrl_sample_7",
+      "toggle": "ch7_loop1",
+      "expression": "2 if op('/project1/sandbox/mixer_panel/ch7_loop1').par.value0.eval() else 0",
+      "note": "Toggle ON=LOOP, OFF=REL (play-til-release)"
+    }
+  ],
+  "errors": [],
+  "info": "Simplified 2-mode system implemented: Toggle OFF = play-til-release (mode 0), Toggle ON = loop (mode 2). Mode 1 (play-til-end) requires additional UI element or 3-state toggle."
+}

@@ -1,0 +1,216 @@
+{
+  "midi_channels": [
+    {
+      "name": "song/1-808_Core_Kit/808_Core_Kit/Bass_Drum/1/Device_On/value",
+      "val": 1.0
+    },
+    {
+      "name": "midi/t0/1/last_note",
+      "val": 60.0
+    },
+    {
+      "name": "midi/t0/1/last_velocity",
+      "val": 100.0
+    },
+    {
+      "name": "midi/t0/1/ch1/control_1",
+      "val": 41.0
+    },
+    {
+      "name": "midi/t0/1/ch1/note_60",
+      "val": 100.0
+    }
+  ],
+  "trigger_system": [
+    {
+      "channel": 0,
+      "midi_note": 60,
+      "play": {
+        "mode": "ParMode.EXPRESSION",
+        "expr": "max(op('/project1/sandbox/mixer_panel/ch0_trigger1').par.value0.eval(), (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_note'] == 60) * (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_velocity'] > 0))",
+        "val": 1.0
+      },
+      "playmode": {
+        "mode": "ParMode.EXPRESSION",
+        "expr": "2 if op('/project1/sandbox/mixer_panel/ch0_loop1').par.value0.eval() else 0",
+        "val": 0.0
+      },
+      "trigger_btn": {
+        "name": "ch0_trigger1",
+        "val": false
+      },
+      "loop_toggle": {
+        "name": "ch0_loop1",
+        "label": "REL",
+        "val": false
+      }
+    },
+    {
+      "channel": 1,
+      "midi_note": 61,
+      "play": {
+        "mode": "ParMode.EXPRESSION",
+        "expr": "max(op('/project1/sandbox/mixer_panel/ch1_trigger1').par.value0.eval(), (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_note'] == 61) * (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_velocity'] > 0))",
+        "val": 0.0
+      },
+      "playmode": {
+        "mode": "ParMode.EXPRESSION",
+        "expr": "2 if op('/project1/sandbox/mixer_panel/ch1_loop1').par.value0.eval() else 0",
+        "val": 0.0
+      },
+      "trigger_btn": {
+        "name": "ch1_trigger1",
+        "val": false
+      },
+      "loop_toggle": {
+        "name": "ch1_loop1",
+        "label": "REL",
+        "val": false
+      }
+    },
+    {
+      "channel": 2,
+      "midi_note": 62,
+      "play": {
+        "mode": "ParMode.EXPRESSION",
+        "expr": "max(op('/project1/sandbox/mixer_panel/ch2_trigger1').par.value0.eval(), (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_note'] == 62) * (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_velocity'] > 0))",
+        "val": 0.0
+      },
+      "playmode": {
+        "mode": "ParMode.EXPRESSION",
+        "expr": "2 if op('/project1/sandbox/mixer_panel/ch2_loop1').par.value0.eval() else 0",
+        "val": 2.0
+      },
+      "trigger_btn": {
+        "name": "ch2_trigger1",
+        "val": false
+      },
+      "loop_toggle": {
+        "name": "ch2_loop1",
+        "label": "LOOP",
+        "val": true
+      }
+    },
+    {
+      "channel": 3,
+      "midi_note": 63,
+      "play": {
+        "mode": "ParMode.EXPRESSION",
+        "expr": "max(op('/project1/sandbox/mixer_panel/ch3_trigger1').par.value0.eval(), (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_note'] == 63) * (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_velocity'] > 0))",
+        "val": 0.0
+      },
+      "playmode": {
+        "mode": "ParMode.EXPRESSION",
+        "expr": "2 if op('/project1/sandbox/mixer_panel/ch3_loop1').par.value0.eval() else 0",
+        "val": 2.0
+      },
+      "trigger_btn": {
+        "name": "ch3_trigger1",
+        "val": false
+      },
+      "loop_toggle": {
+        "name": "ch3_loop1",
+        "label": "LOOP",
+        "val": true
+      }
+    },
+    {
+      "channel": 4,
+      "midi_note": 64,
+      "play": {
+        "mode": "ParMode.EXPRESSION",
+        "expr": "max(op('/project1/sandbox/mixer_panel/ch4_trigger1').par.value0.eval(), (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_note'] == 64) * (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_velocity'] > 0))",
+        "val": 0.0
+      },
+      "playmode": {
+        "mode": "ParMode.EXPRESSION",
+        "expr": "2 if op('/project1/sandbox/mixer_panel/ch4_loop1').par.value0.eval() else 0",
+        "val": 2.0
+      },
+      "trigger_btn": {
+        "name": "ch4_trigger1",
+        "val": false
+      },
+      "loop_toggle": {
+        "name": "ch4_loop1",
+        "label": "LOOP",
+        "val": true
+      }
+    },
+    {
+      "channel": 5,
+      "midi_note": 65,
+      "play": {
+        "mode": "ParMode.EXPRESSION",
+        "expr": "max(op('/project1/sandbox/mixer_panel/ch5_trigger1').par.value0.eval(), (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_note'] == 65) * (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_velocity'] > 0))",
+        "val": 0.0
+      },
+      "playmode": {
+        "mode": "ParMode.EXPRESSION",
+        "expr": "2 if op('/project1/sandbox/mixer_panel/ch5_loop1').par.value0.eval() else 0",
+        "val": 2.0
+      },
+      "trigger_btn": {
+        "name": "ch5_trigger1",
+        "val": false
+      },
+      "loop_toggle": {
+        "name": "ch5_loop1",
+        "label": "LOOP",
+        "val": true
+      }
+    },
+    {
+      "channel": 6,
+      "midi_note": 66,
+      "play": {
+        "mode": "ParMode.EXPRESSION",
+        "expr": "max(op('/project1/sandbox/mixer_panel/ch6_trigger1').par.value0.eval(), (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_note'] == 66) * (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_velocity'] > 0))",
+        "val": 0.0
+      },
+      "playmode": {
+        "mode": "ParMode.EXPRESSION",
+        "expr": "2 if op('/project1/sandbox/mixer_panel/ch6_loop1').par.value0.eval() else 0",
+        "val": 2.0
+      },
+      "trigger_btn": {
+        "name": "ch6_trigger1",
+        "val": false
+      },
+      "loop_toggle": {
+        "name": "ch6_loop1",
+        "label": "LOOP",
+        "val": true
+      }
+    },
+    {
+      "channel": 7,
+      "midi_note": 67,
+      "play": {
+        "mode": "ParMode.EXPRESSION",
+        "expr": "max(op('/project1/sandbox/mixer_panel/ch7_trigger1').par.value0.eval(), (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_note'] == 67) * (op('/project1/sandbox/abletonMIDI2/out1')['midi/t0/1/last_velocity'] > 0))",
+        "val": 0.0
+      },
+      "playmode": {
+        "mode": "ParMode.EXPRESSION",
+        "expr": "2 if op('/project1/sandbox/mixer_panel/ch7_loop1').par.value0.eval() else 0",
+        "val": 0.0
+      },
+      "trigger_btn": {
+        "name": "ch7_trigger1",
+        "val": false
+      },
+      "loop_toggle": {
+        "name": "ch7_loop1",
+        "label": "REL",
+        "val": false
+      }
+    }
+  ],
+  "summary": {
+    "midi_bound_channels": 8,
+    "playmode_bound_channels": 8,
+    "total_channels": 8,
+    "status": "COMPLETE"
+  }
+}

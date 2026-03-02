@@ -1,0 +1,347 @@
+{
+  "ableton_midi_ops": [
+    {
+      "name": "abletonMIDI2",
+      "path": "/project1/sandbox/abletonMIDI2",
+      "type": "baseCOMP",
+      "family": "COMP",
+      "children": [
+        "out1",
+        "merge1",
+        "defaults",
+        "noteData",
+        "parexec1",
+        "reorder1",
+        "abletonBase",
+        "merge_input",
+        "CallbacksExt",
+        "noteSplitter",
+        "oscin_device",
+        "replaceSplits",
+        "AbletonMIDIExt",
+        "emptyCallbacks",
+        "callbackCreator",
+        "deviceCallbacks",
+        "lastNoteReplace",
+        "oscinDAT_device",
+        "replaceDefaults",
+        "lastNoteSplitter",
+        "chopexec_noteData"
+      ],
+      "outputs": [
+        "math3",
+        "math2"
+      ]
+    },
+    {
+      "name": "tdAbletonPackage",
+      "path": "/project1/sandbox/tdAbletonPackage",
+      "type": "baseCOMP",
+      "family": "COMP",
+      "children": [
+        "comment1",
+        "annotate1",
+        "annotate2",
+        "annotate3",
+        "tdAbleton",
+        "abletonComp1",
+        "abletonRack1",
+        "abletonSong1",
+        "abletonChain1",
+        "abletonLevel1",
+        "abletonTrack1",
+        "abletonMapper1",
+        "abletonClipSlot1",
+        "abletonParameter1",
+        "abletonSong_callbacks",
+        "abletonValueListener1",
+        "abletonTrack1_callbacks",
+        "abletonDeviceParameters1",
+        "abletonClipSlot1_callbacks"
+      ]
+    },
+    {
+      "name": "abletonMIDI1_callbacks2",
+      "path": "/project1/sandbox/abletonMIDI1_callbacks2",
+      "type": "textDAT",
+      "family": "DAT"
+    }
+  ],
+  "cache_info": [
+    {
+      "name": "cache_sample_0",
+      "type": "cacheTOP",
+      "params": {
+        "active": {
+          "value": false,
+          "mode": "ParMode.EXPRESSION",
+          "expr": "op('ctrl_sample_0')['record']"
+        }
+      }
+    },
+    {
+      "name": "cache_sample_1",
+      "type": "cacheTOP",
+      "params": {
+        "active": {
+          "value": false,
+          "mode": "ParMode.EXPRESSION",
+          "expr": "op('ctrl_sample_1')['record']"
+        }
+      }
+    },
+    {
+      "name": "cache_sample_2",
+      "type": "cacheTOP",
+      "params": {
+        "active": {
+          "value": false,
+          "mode": "ParMode.EXPRESSION",
+          "expr": "op('ctrl_sample_2')['record']"
+        }
+      }
+    },
+    {
+      "name": "cache_sample_3",
+      "type": "cacheTOP",
+      "params": {
+        "active": {
+          "value": false,
+          "mode": "ParMode.EXPRESSION",
+          "expr": "op('ctrl_sample_3')['record']"
+        }
+      }
+    },
+    {
+      "name": "cache_sample_4",
+      "type": "cacheTOP",
+      "params": {
+        "active": {
+          "value": false,
+          "mode": "ParMode.EXPRESSION",
+          "expr": "op('ctrl_sample_4')['record']"
+        }
+      }
+    },
+    {
+      "name": "cache_sample_5",
+      "type": "cacheTOP",
+      "params": {
+        "active": {
+          "value": false,
+          "mode": "ParMode.EXPRESSION",
+          "expr": "op('ctrl_sample_5')['record']"
+        }
+      }
+    },
+    {
+      "name": "cache_sample_6",
+      "type": "cacheTOP",
+      "params": {
+        "active": {
+          "value": false,
+          "mode": "ParMode.EXPRESSION",
+          "expr": "op('ctrl_sample_6')['record']"
+        }
+      }
+    },
+    {
+      "name": "cache_sample_7",
+      "type": "cacheTOP",
+      "params": {
+        "active": {
+          "value": false,
+          "mode": "ParMode.EXPRESSION",
+          "expr": "op('ctrl_sample_7')['record']"
+        }
+      }
+    }
+  ],
+  "abletonMIDI2_detail": {
+    "children": [
+      "out1",
+      "merge1",
+      "defaults",
+      "noteData",
+      "parexec1",
+      "reorder1",
+      "abletonBase",
+      "merge_input",
+      "CallbacksExt",
+      "noteSplitter",
+      "oscin_device",
+      "replaceSplits",
+      "AbletonMIDIExt",
+      "emptyCallbacks",
+      "callbackCreator",
+      "deviceCallbacks",
+      "lastNoteReplace",
+      "oscinDAT_device",
+      "replaceDefaults",
+      "lastNoteSplitter",
+      "chopexec_noteData"
+    ],
+    "customPars": [
+      {
+        "name": "Track",
+        "value": "703847648"
+      },
+      {
+        "name": "Device",
+        "value": "713888936"
+      },
+      {
+        "name": "Chain1",
+        "value": "1244530624"
+      },
+      {
+        "name": "Chain1device",
+        "value": "1244530504"
+      },
+      {
+        "name": "Chain2",
+        "value": "None"
+      },
+      {
+        "name": "Chain2device",
+        "value": "None"
+      },
+      {
+        "name": "Chain3",
+        "value": "None"
+      },
+      {
+        "name": "Chain3device",
+        "value": "None"
+      },
+      {
+        "name": "Chain4",
+        "value": "None"
+      },
+      {
+        "name": "Chain4device",
+        "value": "None"
+      },
+      {
+        "name": "Deviceon",
+        "value": "True"
+      },
+      {
+        "name": "Devicename",
+        "value": "1"
+      },
+      {
+        "name": "Adddevice",
+        "value": "False"
+      },
+      {
+        "name": "Addmpedevice",
+        "value": "False"
+      },
+      {
+        "name": "Enablecallbacks",
+        "value": "False"
+      },
+      {
+        "name": "Splittouchingnotes",
+        "value": "True"
+      },
+      {
+        "name": "Lastnotedata",
+        "value": "True"
+      },
+      {
+        "name": "Stripdeviceprefixsegments",
+        "value": "0"
+      },
+      {
+        "name": "Showdefaultnotechannels",
+        "value": "False"
+      },
+      {
+        "name": "Settorecentlyplayed",
+        "value": "False"
+      },
+      {
+        "name": "Defaultnoterange1",
+        "value": "0"
+      },
+      {
+        "name": "Defaultnoterange2",
+        "value": "127"
+      },
+      {
+        "name": "Showdefaultccchannels",
+        "value": "False"
+      },
+      {
+        "name": "Settorecentlyused",
+        "value": "False"
+      },
+      {
+        "name": "Defaultccrange1",
+        "value": "0"
+      },
+      {
+        "name": "Defaultccrange2",
+        "value": "127"
+      },
+      {
+        "name": "Showdefaultbendchannel",
+        "value": "False"
+      },
+      {
+        "name": "Autosync",
+        "value": "True"
+      },
+      {
+        "name": "Sync",
+        "value": "False"
+      },
+      {
+        "name": "Printcallbacks",
+        "value": "False"
+      },
+      {
+        "name": "Callbackdat",
+        "value": "/project1/sandbox/abletonMIDI1_callbacks2"
+      },
+      {
+        "name": "Tdabletoncomp",
+        "value": "/project1/sandbox/tdAbletonPackage/tdAbleton"
+      },
+      {
+        "name": "Version",
+        "value": "2.6.2"
+      },
+      {
+        "name": "Update",
+        "value": "False"
+      },
+      {
+        "name": "Helppage",
+        "value": "False"
+      },
+      {
+        "name": "Connect",
+        "value": "True"
+      },
+      {
+        "name": "Clearchop",
+        "value": "False"
+      },
+      {
+        "name": "Stripchopprefixsegments",
+        "value": "0"
+      },
+      {
+        "name": "Timesliceoscchops",
+        "value": "False"
+      },
+      {
+        "name": "Sendonly",
+        "value": "False"
+      }
+    ]
+  }
+}

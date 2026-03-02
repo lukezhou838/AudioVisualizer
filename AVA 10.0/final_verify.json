@@ -1,0 +1,149 @@
+{
+  "faders": [
+    {
+      "name": "ch0_fader1",
+      "slidertype": "sliderv",
+      "value": 1.0
+    },
+    {
+      "name": "ch1_fader1",
+      "slidertype": "sliderv",
+      "value": 1.0
+    },
+    {
+      "name": "ch2_fader1",
+      "slidertype": "sliderv",
+      "value": 1.0
+    },
+    {
+      "name": "ch3_fader1",
+      "slidertype": "sliderv",
+      "value": 1.0
+    },
+    {
+      "name": "ch4_fader1",
+      "slidertype": "sliderv",
+      "value": 0.996415770609319
+    },
+    {
+      "name": "ch5_fader1",
+      "slidertype": "sliderv",
+      "value": 0.8813559322033898
+    },
+    {
+      "name": "ch6_fader1",
+      "slidertype": "sliderv",
+      "value": 0.0
+    },
+    {
+      "name": "ch7_fader1",
+      "slidertype": "sliderv",
+      "value": 0.0
+    }
+  ],
+  "cache_connection": {
+    "input_1_connected": true,
+    "input_1_source": "null_sample_1",
+    "expected": "null_sample_1"
+  },
+  "mutes": [
+    {
+      "name": "ch0_mute1",
+      "buttontype": "toggledown",
+      "value": false
+    },
+    {
+      "name": "ch1_mute1",
+      "buttontype": "toggledown",
+      "value": false
+    },
+    {
+      "name": "ch2_mute1",
+      "buttontype": "toggledown",
+      "value": false
+    },
+    {
+      "name": "ch3_mute1",
+      "buttontype": "toggledown",
+      "value": false
+    },
+    {
+      "name": "ch4_mute1",
+      "buttontype": "toggledown",
+      "value": false
+    },
+    {
+      "name": "ch5_mute1",
+      "buttontype": "toggledown",
+      "value": false
+    },
+    {
+      "name": "ch6_mute1",
+      "buttontype": "toggledown",
+      "value": false
+    },
+    {
+      "name": "ch7_mute1",
+      "buttontype": "toggledown",
+      "value": false
+    }
+  ],
+  "level_bindings": [
+    {
+      "name": "level_sample_0",
+      "opacity": 1.0,
+      "mode": "ParMode.EXPRESSION",
+      "has_mute_in_expr": true
+    },
+    {
+      "name": "level_sample_1",
+      "opacity": 1.0,
+      "mode": "ParMode.EXPRESSION",
+      "has_mute_in_expr": true
+    },
+    {
+      "name": "level_sample_2",
+      "opacity": 1.0,
+      "mode": "ParMode.EXPRESSION",
+      "has_mute_in_expr": true
+    },
+    {
+      "name": "level_sample_3",
+      "opacity": 1.0,
+      "mode": "ParMode.EXPRESSION",
+      "has_mute_in_expr": true
+    },
+    {
+      "name": "level_sample_4",
+      "opacity": 0.996415770609319,
+      "mode": "ParMode.EXPRESSION",
+      "has_mute_in_expr": true
+    },
+    {
+      "name": "level_sample_5",
+      "opacity": 0.8813559322033898,
+      "mode": "ParMode.EXPRESSION",
+      "has_mute_in_expr": true
+    },
+    {
+      "name": "level_sample_6",
+      "opacity": 0.0,
+      "mode": "ParMode.EXPRESSION",
+      "has_mute_in_expr": true
+    },
+    {
+      "name": "level_sample_7",
+      "opacity": 0.0,
+      "mode": "ParMode.EXPRESSION",
+      "has_mute_in_expr": true
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "faders_vertical": true,
+    "cache_connected": true,
+    "mutes_toggle": true,
+    "bindings_with_mute": true
+  },
+  "all_passed": true
+}

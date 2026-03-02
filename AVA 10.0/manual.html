@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVA 10.0 — Professional Technical Manual</title>
+<style>
+:root {
+  --bg: #1a1a2e;
+  --bg2: #16213e;
+  --bg3: #0f3460;
+  --text: #e0e0e0;
+  --text2: #a0a0b0;
+  --accent: #e94560;
+  --accent2: #0ea5e9;
+  --green: #4ade80;
+  --yellow: #fbbf24;
+  --orange: #fb923c;
+  --border: #2a2a4a;
+  --code-bg: #0d1117;
+  --sidebar-w: 280px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  display: flex;
+}
+/* Sidebar */
+nav.sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: var(--sidebar-w);
+  height: 100vh;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 20px 0;
+  z-index: 100;
+}
+nav.sidebar .logo {
+  text-align: center;
+  padding: 10px 16px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+nav.sidebar .logo h2 { color: var(--accent); font-size: 1.3em; }
+nav.sidebar .logo .ver {
+  display: inline-block;
+  background: var(--accent2);
+  color: #fff;
+  font-size: 0.7em;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 4px;
+}
+nav.sidebar ul { list-style: none; }
+nav.sidebar ul li a {
+  display: block;
+  padding: 6px 20px;
+  color: var(--text2);
+  text-decoration: none;
+  font-size: 0.85em;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+}
+nav.sidebar ul li a:hover,
+nav.sidebar ul li a.active {
+  color: var(--accent2);
+  background: rgba(14,165,233,0.08);
+  border-left-color: var(--accent2);
+}
+nav.sidebar ul li.section-head {
+  padding: 12px 20px 4px;
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  font-weight: 700;
+}
+/* Main content */
+main {
+  margin-left: var(--sidebar-w);
+  padding: 30px 50px 80px;
+  max-width: 960px;
+  width: 100%;
+}
+h1 { color: var(--accent); font-size: 2em; margin: 40px 0 10px; border-bottom: 2px solid var(--accent); padding-bottom: 8px; }
+h2 { color: var(--accent2); font-size: 1.5em; margin: 35px 0 12px; }
+h3 { color: var(--green); font-size: 1.15em; margin: 25px 0 8px; }
+h4 { color: var(--yellow); font-size: 1em; margin: 18px 0 6px; }
+p { margin: 8px 0; }
+a { color: var(--accent2); }
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9em; }
+th { background: var(--bg3); color: #fff; text-align: left; padding: 8px 12px; }
+td { padding: 6px 12px; border-bottom: 1px solid var(--border); }
+tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+/* Code */
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 14px; overflow-x: auto; margin: 10px 0; font-size: 0.85em; line-height: 1.5; }
+code { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+p code, li code, td code {
+  background: var(--code-bg);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 0.9em;
+  border: 1px solid var(--border);
+}
+/* Diagram boxes */
+.diagram {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+  margin: 12px 0;
+  font-family: 'Cascadia Code', Consolas, monospace;
+  font-size: 0.8em;
+  white-space: pre;
+  overflow-x: auto;
+  line-height: 1.4;
+}
+/* Callout boxes */
+.callout { border-left: 4px solid; padding: 12px 16px; margin: 14px 0; border-radius: 0 6px 6px 0; }
+.callout.warn { border-color: var(--yellow); background: rgba(251,191,36,0.08); }
+.callout.danger { border-color: var(--accent); background: rgba(233,69,96,0.08); }
+.callout.info { border-color: var(--accent2); background: rgba(14,165,233,0.08); }
+.callout.rule { border-color: var(--green); background: rgba(74,222,128,0.08); }
+.callout strong { display: block; margin-bottom: 4px; }
+/* Badges */
+.badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 0.75em; font-weight: 600; margin: 2px; }
+.badge.blue { background: var(--accent2); color: #fff; }
+.badge.red { background: var(--accent); color: #fff; }
+.badge.green { background: var(--green); color: #000; }
+.badge.orange { background: var(--orange); color: #000; }
+/* Header */
+header.hero {
+  text-align: center;
+  padding: 40px 0 30px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 30px;
+}
+header.hero h1 { border: none; font-size: 2.2em; margin: 0 0 8px; }
+header.hero p { color: var(--text2); font-style: italic; }
+ul, ol { padding-left: 24px; margin: 8px 0; }
+li { margin: 4px 0; }
+/* Print */
+@media print {
+  nav.sidebar { display: none; }
+  main { margin-left: 0; max-width: 100%; }
+  body { background: #fff; color: #000; }
+  pre { border: 1px solid #ccc; }
+  h1,h2,h3 { color: #000; }
+}
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="logo">
+    <h2>AVA 10.0</h2>
+    <span class="ver">v10.0-Review</span>
+    <div style="margin-top:6px">
+      <span class="badge blue">Windows</span>
+      <span class="badge green">CUDA 12+</span>
+    </div>
+  </div>
+  <ul>
+    <li class="section-head">Overview</li>
+    <li><a href="#overview">System Overview</a></li>
+    <li><a href="#parameters">Technical Parameters</a></li>
+    <li><a href="#signal-flow">Signal Flow</a></li>
+    <li class="section-head">Encoding</li>
+    <li><a href="#hsv-spec">HSV Encoding Spec</a></li>
+    <li><a href="#decode-rules">Decode Rules</a></li>
+    <li><a href="#pixel-count">Pixel-Count Weighting</a></li>
+    <li><a href="#external-source">External Source Mode</a></li>
+    <li class="section-head">Audio Quality</li>
+    <li><a href="#limiter">Output Limiter Modes</a></li>
+    <li><a href="#clipping">Clipping Prevention</a></li>
+    <li><a href="#latency">Latency Analysis</a></li>
+    <li><a href="#diagnostics">Diagnostic Tests</a></li>
+    <li class="section-head">TouchDesigner</li>
+    <li><a href="#td-integration">TD Integration</a></li>
+    <li><a href="#td-operators">TD Operators Reference</a></li>
+    <li><a href="#td-clipping">TD Clipping Prevention</a></li>
+    <li><a href="#td-agent">TD AI Agent</a></li>
+    <li class="section-head">Build &amp; Config</li>
+    <li><a href="#build">CMake Build</a></li>
+    <li><a href="#troubleshooting">Troubleshooting</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<header class="hero">
+  <h1>AudioVisualizerRT-Review</h1>
+  <p>Real-time Audio &rarr; Visual &rarr; Audio Round-Trip Encoder/Decoder</p>
+  <div style="margin-top:12px">
+    <span class="badge blue">Version 10.0</span>
+    <span class="badge green">CUDA v12+</span>
+    <span class="badge orange">TouchDesigner 2022+</span>
+    <span class="badge red">Windows</span>
+  </div>
+</header>
+
+<!-- ================================================================ -->
+<h1 id="overview">System Overview</h1>
+<p>AVA 10.0 converts real-time audio into visual spectral representations using HSV colour encoding, transmits them via Spout, receives them back, and reconstructs audio. This enables audio transmission through video pipelines and creative visual&rarr;audio sonification.</p>
+
+<h2 id="parameters">Technical Parameters</h2>
+<table>
+  <tr><th>Parameter</th><th>Value</th><th>Description</th></tr>
+  <tr><td>Sample Rate</td><td>48,000 Hz</td><td>Audio sample rate</td></tr>
+  <tr><td>FFT Size</td><td>4,096 samples</td><td>Frequency resolution</td></tr>
+  <tr><td>Hop Size</td><td>1,024 samples</td><td>Time resolution (75% overlap)</td></tr>
+  <tr><td>Frame Rate</td><td>46.875 fps</td><td>Visual frame rate</td></tr>
+  <tr><td>Image Size</td><td>512&times;512 pixels</td><td>Spout texture size</td></tr>
+  <tr><td>Pixel Format</td><td>RGBA32F</td><td>32-bit float per channel</td></tr>
+  <tr><td>Frequency Resolution</td><td>11.72 Hz/bin</td><td>48000 / 4096</td></tr>
+  <tr><td>Time Resolution</td><td>21.33 ms/frame</td><td>1024 / 48000 &times; 1000</td></tr>
+  <tr><td>Frequency Bins</td><td>2,049</td><td>FFT/2 + 1</td></tr>
+</table>
+
+<h2 id="signal-flow">Signal Flow</h2>
+<div class="diagram">Audio Input &rarr; FFT Analysis &rarr; HSV Encode &rarr; Spout Send
+    (WASAPI)      (cuFFT GPU)                        &darr;
+                                              TouchDesigner
+                                              (processing)
+                                                     &darr;
+Audio Output &larr; IFFT &larr; HSV Decode &larr; Spout Receive
+    (WASAPI)    (cuFFT)                (Return)</div>
+
+<!-- ================================================================ -->
+<h1 id="hsv-spec">HSV Encoding Specification</h1>
+
+<table>
+  <tr><th>Channel</th><th>Data</th><th>Range</th><th>Encoding</th></tr>
+  <tr><td><strong>Red (H)</strong></td><td>Frequency</td><td>20 Hz &ndash; 20 kHz</td><td>Logarithmic: <code>log(f/20) / log(1000)</code></td></tr>
+  <tr><td><strong>Green (S)</strong></td><td>Amplitude</td><td>-120 dB &ndash; 0 dB</td><td>Linear: <code>(dB + 120) / 120</code></td></tr>
+  <tr><td><strong>Blue (V)</strong></td><td>Phase</td><td>-&pi; &ndash; +&pi;</td><td>Linear: <code>(phase + &pi;) / (2&pi;)</code></td></tr>
+  <tr><td><strong>Alpha</strong></td><td>Reserved</td><td>1.0</td><td>Always 1.0</td></tr>
+</table>
+
+<h3>Decoding Formulas</h3>
+<pre><code>// Frequency from Hue (0.0-1.0)
+float frequency = 20.0f * pow(1000.0f, hue);  // 20 Hz to 20 kHz
+
+// Amplitude from Saturation (0.0-1.0)
+float dB = saturation * 120.0f - 120.0f;       // -120 dB to 0 dB
+float amplitude = pow(10.0f, dB / 20.0f);
+
+// Phase from Value (0.0-1.0)
+float phase = value * 2.0f * M_PI - M_PI;      // -&pi; to +&pi;</code></pre>
+
+<!-- ================================================================ -->
+<h1 id="decode-rules">Decode Rules</h1>
+
+<div class="callout rule">
+  <strong>FUNDAMENTAL RULE: Hue = Frequency, Always</strong>
+  The decoder ALWAYS uses hue to determine frequency. The Y-axis pixel position is NEVER used for frequency determination. This applies to both audio&rarr;visual&rarr;audio round-trip and visual&rarr;audio (TD) pipelines. The <code>useLogYMapping</code> setting only affects the <strong>encode visual layout</strong> (how pixels are arranged visually), not how frequency is determined during decode.
+</div>
+
+<p>This ensures:</p>
+<ul>
+  <li>Consistent behaviour regardless of visual source (AVA encoder or TouchDesigner)</li>
+  <li>TD-generated visuals can control frequency via hue without mode changes</li>
+  <li>Audio&rarr;visual&rarr;audio round-trip remains high-quality (32-bit float hue precision gives &gt;7 decimal digits, far exceeding the ~0.0005 resolution needed for 2049 bins)</li>
+</ul>
+
+<h3>Per-Bin Accumulation (Same-Frequency Pixels)</h3>
+<p>When multiple pixels share the same hue (same frequency bin):</p>
+<table>
+  <tr><th>Property</th><th>Method</th><th>Rationale</th></tr>
+  <tr><td>Amplitude (Saturation)</td><td><strong>Maximum</strong> wins</td><td>Prevents amplitude summation from multiple pixels at same freq</td></tr>
+  <tr><td>Phase (Value)</td><td>Saturation-weighted average</td><td>Louder pixels contribute more to phase</td></tr>
+  <tr><td>Pan (X position)</td><td>Saturation-weighted average</td><td>Louder pixels dominate stereo position</td></tr>
+</table>
+
+<!-- ================================================================ -->
+<h1 id="pixel-count">Pixel-Count Amplitude Weighting</h1>
+
+<p>When enabled, frequencies that cover more pixels in the image are proportionally louder. This creates a perceptual link between visual area and audio volume.</p>
+
+<p><strong>Formula:</strong></p>
+<pre><code>scaledAmplitude(bin) = amplitude(bin) &times; (pixelCount(bin) / maxPixelCount) ^ exponent</code></pre>
+
+<table>
+  <tr><th>Exponent</th><th>Name</th><th>Behaviour (1000 green vs 1 red pixel)</th></tr>
+  <tr><td>0.0</td><td>None</td><td>Both equal volume (same as off)</td></tr>
+  <tr><td>0.3</td><td>Stevens' Law</td><td>Green ~7&times; louder</td></tr>
+  <tr><td><strong>0.5</strong></td><td><strong>Square Root (recommended)</strong></td><td><strong>Green ~31&times; louder (~30 dB)</strong></td></tr>
+  <tr><td>1.0</td><td>Linear</td><td>Green 1000&times; louder (extreme)</td></tr>
+</table>
+
+<p>Enable in GUI: <strong>Decode Options &rarr; Pixel-Count Weighting</strong> checkbox + exponent slider.</p>
+
+<!-- ================================================================ -->
+<h1 id="external-source">External Source Mode</h1>
+
+<div class="callout warn">
+  <strong>Why does saturation=1.0 produce amplitude=2.0?</strong>
+  The internal encoder averages Left+Right channels (divides by 2). The decoder compensates with a &times;2 multiplier. But TD visuals never went through the encoder, so they get doubled incorrectly.
+</div>
+
+<p><strong>Solution:</strong> Enable <strong>External Source Mode</strong> in the GUI when receiving visuals from TouchDesigner. This removes the &times;2 multiplier, so saturation=1.0 correctly produces amplitude=1.0.</p>
+
+<table>
+  <tr><th>Mode</th><th>&times;2 Multiplier</th><th>Use When</th></tr>
+  <tr><td>Off (default)</td><td>Yes</td><td>Internal audio&rarr;visual&rarr;audio round-trip</td></tr>
+  <tr><td>On</td><td>No</td><td>Receiving visuals from TouchDesigner or external sources</td></tr>
+</table>
+
+<!-- ================================================================ -->
+<h1 id="limiter">Output Limiter Modes</h1>
+
+<p>The output limiter processes audio samples after IFFT synthesis, before output to WASAPI. Selectable via GUI dropdown.</p>
+
+<table>
+  <tr><th>Mode</th><th>ID</th><th>Description</th><th>Character</th></tr>
+  <tr><td><strong>None</strong></td><td>0</td><td>Raw output, no limiting</td><td>Transparent, may clip</td></tr>
+  <tr><td><strong>Soft Clip</strong></td><td>1</td><td>tanh compression above threshold</td><td>Clean, digital limiting</td></tr>
+  <tr><td><strong>Tape Saturation</strong></td><td>2</td><td>Earlier onset (threshold&times;0.625), gentler curve</td><td>Warm, gradual compression</td></tr>
+  <tr><td><strong>Analog Warmth</strong></td><td>3</td><td>Asymmetric distortion: adds even harmonics via x&sup2; term</td><td>Tube-like warmth, musical colouration</td></tr>
+  <tr><td><strong>Lookahead</strong></td><td>4</td><td>~1ms lookahead, smooth attack/release gain envelope</td><td>Transparent limiting, prevents transient cracks</td></tr>
+</table>
+
+<h3>Threshold Parameter</h3>
+<p>Controls where compression begins (0.1 to 1.0). Default: 0.8 (-1.9 dB). Lower threshold = more compression = warmer sound.</p>
+
+<!-- ================================================================ -->
+<h1 id="clipping">Clipping Prevention</h1>
+
+<h3>Why Clipping Occurs from Visuals</h3>
+<ol>
+  <li><strong>&times;2 decode multiplier</strong> &mdash; (fix: enable External Source Mode)</li>
+  <li><strong>Multi-bin summation</strong> &mdash; IFFT sums all active bins' sinusoids. 100 bins at amplitude 1.0 means peaks up to 100.0. Even with random phases, RMS grows as &radic;N.</li>
+</ol>
+
+<h3>Mitigation Strategies</h3>
+<table>
+  <tr><th>Strategy</th><th>Where</th><th>Effect</th></tr>
+  <tr><td>Enable External Source Mode</td><td>AVA GUI</td><td>Removes &times;2 multiplier</td></tr>
+  <tr><td>Reduce saturation in TD</td><td>Level TOP on G channel</td><td>Scale by ~1/&radic;N where N = active bins</td></tr>
+  <tr><td>Use fewer active pixels</td><td>TD visual design</td><td>Fewer bins = less summation</td></tr>
+  <tr><td>Enable Pixel-Count Weighting</td><td>AVA GUI</td><td>Sparse bins get quieter</td></tr>
+  <tr><td>Select appropriate Limiter</td><td>AVA GUI</td><td>Tape Saturation or Lookahead for warmth</td></tr>
+</table>
+
+<!-- ================================================================ -->
+<h1 id="latency">Latency Analysis</h1>
+<table>
+  <tr><th>Stage</th><th>Latency</th><th>Notes</th></tr>
+  <tr><td>WASAPI Capture</td><td>10-21 ms</td><td>Buffer dependent</td></tr>
+  <tr><td>FFT Window Fill</td><td>42.7 ms</td><td>Half of 4096 samples at 48kHz</td></tr>
+  <tr><td>Processing</td><td>&lt; 1 ms</td><td>GPU accelerated</td></tr>
+  <tr><td>Spout Transfer</td><td>&lt; 1 ms</td><td>GPU-to-GPU</td></tr>
+  <tr><td>TouchDesigner</td><td>1-3 frames</td><td>Depends on TD project</td></tr>
+  <tr><td>Spout Return</td><td>&lt; 1 ms</td><td>GPU-to-GPU</td></tr>
+  <tr><td>IFFT + Overlap</td><td>42.7 ms</td><td>Synthesis latency</td></tr>
+  <tr><td>WASAPI Render</td><td>10-21 ms</td><td>Buffer dependent</td></tr>
+  <tr><td><strong>Total (round-trip)</strong></td><td><strong>~160 ms</strong></td><td><strong>Typical end-to-end</strong></td></tr>
+</table>
+
+<!-- ================================================================ -->
+<h1 id="diagnostics">Diagnostic Bypass Tests</h1>
+
+<table>
+  <tr><th>Flag</th><th>Description</th><th>Tests</th></tr>
+  <tr><td><code>--bypass-all</code></td><td>Encode&rarr;Decode directly (no Spout)</td><td>FFT, HSV, IFFT, overlap-add</td></tr>
+  <tr><td><code>--bypass-spout</code></td><td>Spout self-loopback (bypass TD)</td><td>All DSP + GPU texture transfer</td></tr>
+  <tr><td><code>--test-signal sine</code></td><td>Use 440 Hz sine test signal</td><td>Internal signal generation</td></tr>
+  <tr><td><code>--duration N</code></td><td>Run for N seconds then exit</td><td>Automated testing</td></tr>
+</table>
+
+<h3>Diagnostic Flowchart</h3>
+<div class="diagram">Step 1: --bypass-all
+  Audio OK? &rarr; Internal DSP is fine, go to Step 2
+  Audio bad? &rarr; PROBLEM in codec/FFT/overlap-add
+
+Step 2: --bypass-spout
+  Audio OK? &rarr; Problem is in TouchDesigner
+  Audio bad? &rarr; PROBLEM in Spout GPU transfer</div>
+
+<!-- ================================================================ -->
+<h1 id="td-integration">TouchDesigner Integration</h1>
+
+<h3>Basic Setup</h3>
+<ol>
+  <li>Create <strong>Spout In TOP</strong> &mdash; Sender Name: <code>AudioVisualizerRT-Review</code>, Format: <code>32-bit float (RGBA)</code></li>
+  <li>Add your processing (effects chain)</li>
+  <li>Create <strong>Spout Out TOP</strong> &mdash; Sender Name: <code>AudioVisualizerRT-Review_Return</code>, Format: <code>32-bit float (RGBA)</code></li>
+</ol>
+
+<div class="callout danger">
+  <strong>Do NOT use RGB&harr;HSV TOPs in the audio processing chain!</strong>
+  The data is already HSV-encoded in the RGB channels. Adding conversion TOPs will corrupt the spectral data. Use them ONLY for separate display/monitoring outputs.
+</div>
+
+<h3>Frame Rate</h3>
+<p>Set TD project to ~47 FPS: <code>project.cookRate = 47</code></p>
+
+<h3>Integration Checklist</h3>
+<ul>
+  <li>Spout In sender name: <code>AudioVisualizerRT-Review</code></li>
+  <li>Spout In format: 32-bit float RGBA</li>
+  <li>Resolution: 512&times;512</li>
+  <li>No RGB&harr;HSV conversion TOPs in audio path</li>
+  <li>Spout Out sender name: <code>AudioVisualizerRT-Review_Return</code></li>
+  <li>Spout Out format: 32-bit float RGBA</li>
+  <li>TD frame rate: ~47 FPS</li>
+  <li>External Source Mode enabled in AVA (if sending TD-generated visuals)</li>
+</ul>
+
+<!-- ================================================================ -->
+<h1 id="td-operators">TD Operators Reference</h1>
+
+<h3>Setting Blue Channel (Phase) to Constant 0.5</h3>
+<div class="callout warn">
+  <strong>There is NO "Shuffle TOP" in TouchDesigner.</strong>
+  Use one of these operators instead:
+</div>
+<table>
+  <tr><th>Operator</th><th>Method</th><th>Limitation</th></tr>
+  <tr><td><strong>Channel Mix TOP</strong></td><td>Zero out Blue row, set Blue constant to 0.5</td><td>None (best option)</td></tr>
+  <tr><td><strong>Math TOP</strong></td><td>Set B channel To Range: 0.5&ndash;0.5</td><td>None</td></tr>
+  <tr><td><strong>Reorder TOP</strong></td><td>Set B channel source</td><td>Can only do 0 or 1, not 0.5</td></tr>
+</table>
+
+<h3>Per-Hue Statistics (Advanced)</h3>
+<p>No built-in TD operator can compute per-hue grouped statistics (max saturation per unique hue). Use:</p>
+<ul>
+  <li><strong>GLSL TOP</strong> &mdash; Custom shader for GPU-accelerated per-hue binning</li>
+  <li><strong>Script TOP</strong> &mdash; Python/NumPy via <code>copyNumpyArray()</code> (CPU, slower)</li>
+</ul>
+
+<!-- ================================================================ -->
+<h1 id="td-clipping">TD-Side Clipping Prevention</h1>
+
+<h3>GLSL Soft Limiter (for Spout Out TOP)</h3>
+<pre><code>// Soft limiting GLSL — same algorithm as C++ side
+out vec4 fragColor;
+void main() {
+    vec4 color = texture(sTD2DInputs[0], vUV.st);
+    float threshold = 0.8;
+    float sat = color.g;  // Saturation = amplitude
+    if (sat > threshold) {
+        sat = threshold + (1.0 - threshold) *
+              tanh((sat - threshold) / (1.0 - threshold));
+    }
+    fragColor = vec4(color.r, sat, color.b, 1.0);
+}</code></pre>
+
+<!-- ================================================================ -->
+<h1 id="td-agent">TouchDesigner AI Agent Integration</h1>
+
+<p>AVA 10.0 includes an enhanced TD AI Agent bridge for building and modifying TouchDesigner networks from VS Code using an AI assistant.</p>
+
+<h3>File Structure</h3>
+<table>
+  <tr><th>File</th><th>Purpose</th></tr>
+  <tr><td><code>td_listener.py</code></td><td>Enhanced DAT Execute script — monitors <code>build.py</code>, collects errors</td></tr>
+  <tr><td><code>build.py</code></td><td>AI-generated script. TD watches this file.</td></tr>
+  <tr><td><code>log.txt</code></td><td>Human-readable build status + errors</td></tr>
+  <tr><td><code>errors.json</code></td><td>Machine-readable operator diagnostics for AI consumption</td></tr>
+  <tr><td><code>network_state.json</code></td><td>Full network state export (operators, connections, parameters)</td></tr>
+  <tr><td><code>test_results.json</code></td><td>Data verification results</td></tr>
+</table>
+
+<h3>Setup Instructions</h3>
+<ol>
+  <li>In TouchDesigner, create a <strong>Text DAT</strong> named <code>build_script</code></li>
+  <li>Set its <code>File</code> parameter to <code>build.py</code> (relative path)</li>
+  <li>Enable <strong>Sync to File</strong></li>
+  <li>Create a <strong>DAT Execute DAT</strong></li>
+  <li>Set its <code>DAT</code> parameter to reference <code>build_script</code></li>
+  <li>Paste the contents of <code>td_listener.py</code> into the DAT Execute DAT</li>
+  <li>Enable the <strong>Table Change</strong> toggle</li>
+</ol>
+
+<h3>Two Modes: Build vs Edit</h3>
+<table>
+  <tr><th>Mode</th><th>Function Name</th><th>Behaviour</th></tr>
+  <tr><td><strong>Build</strong></td><td><code>def build():</code></td><td>Full rebuild &mdash; may destroy and recreate operators</td></tr>
+  <tr><td><strong>Edit</strong></td><td><code>def edit():</code></td><td>Incremental &mdash; modifies existing operators, adds only what's missing</td></tr>
+</table>
+
+<p>The listener checks for <code>edit()</code> first ; if not found, falls back to <code>build()</code>.</p>
+
+<h3>Edit Mode Pattern</h3>
+<pre><code>def edit():
+    """Incremental edit — modify existing operators without destroying."""
+    parent = op('/project1')
+
+    # Modify existing operator if it exists
+    spout_in = parent.op('spoutin1')
+    if spout_in:
+        spout_in.par.sendername = 'AudioVisualizerRT-Review'
+    else:
+        # Create only if missing
+        spout_in = parent.create(syphonspoutinTOP, 'spoutin1')
+        spout_in.par.sendername = 'AudioVisualizerRT-Review'
+        spout_in.par.format = 'rgba32float'</code></pre>
+
+<h3>Error Collection</h3>
+<p>The enhanced listener captures three types of errors:</p>
+<ol>
+  <li><strong>Python exceptions</strong> &mdash; full traceback from <code>build()</code>/<code>edit()</code></li>
+  <li><strong>Operator errors/warnings</strong> &mdash; walks all operators and collects <code>.errors</code> and <code>.warnings</code> properties</li>
+  <li><strong>Stdout/Stderr capture</strong> &mdash; all <code>print()</code> output during execution</li>
+</ol>
+
+<p>All diagnostics are written to <code>errors.json</code> for the AI agent to read and act upon.</p>
+
+<!-- ================================================================ -->
+<h1 id="build">CMake Build Instructions</h1>
+
+<h3>Prerequisites</h3>
+<table>
+  <tr><th>Component</th><th>Version</th></tr>
+  <tr><td>Visual Studio</td><td>2022</td></tr>
+  <tr><td>CMake</td><td>3.20+</td></tr>
+  <tr><td>CUDA Toolkit</td><td>12.x+</td></tr>
+</table>
+
+<h3>Build Steps</h3>
+<pre><code># From project root
+mkdir build &amp;&amp; cd build
+
+# Configure (adjust CUDA path for your version)
+cmake -G "Visual Studio 17 2022" -A x64 ^
+  -T cuda="C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.0" ..
+
+# Build
+cmake --build . --config Release</code></pre>
+
+<!-- ================================================================ -->
+<h1 id="troubleshooting">Troubleshooting</h1>
+
+<table>
+  <tr><th>Problem</th><th>Cause</th><th>Solution</th></tr>
+  <tr><td>No Spout connection</td><td>TD not receiving</td><td>Check sender name matches exactly</td></tr>
+  <tr><td>Corrupted audio</td><td>8-bit pixel format</td><td>Use 32-bit float in TD</td></tr>
+  <tr><td>Clipping/distortion</td><td>&times;2 multiplier + multi-bin sum</td><td>Enable External Source Mode + reduce saturation</td></tr>
+  <tr><td>Phase artifacts</td><td>Random phase from TD visuals</td><td>Set B channel to constant 0.5 via Channel Mix TOP</td></tr>
+  <tr><td>High latency</td><td>Buffer too large</td><td>Reduce WASAPI buffer size</td></tr>
+  <tr><td>TD hue doesn't change pitch</td><td>N/A (fixed in v10.0)</td><td>Decode always uses hue now</td></tr>
+  <tr><td>TDAbleton version mismatch</td><td>Old TDAbleton component</td><td>Delete and re-add from Palette, or click OK to ignore</td></tr>
+</table>
+
+<div style="text-align:center; margin-top:60px; padding:20px; border-top:1px solid var(--border); color:var(--text2);">
+  <p>AVA 10.0 &mdash; AudioVisualizerRT-Review &mdash; Professional Technical Manual</p>
+</div>
+
+</main>
+</body>
+</html>

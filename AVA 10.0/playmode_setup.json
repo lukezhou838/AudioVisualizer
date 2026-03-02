@@ -1,0 +1,88 @@
+{
+  "mode_toggles": [
+    {
+      "button": "ch0_loop1",
+      "current_mode": 2,
+      "label": "LOOP"
+    },
+    {
+      "button": "ch1_loop1",
+      "current_mode": 2,
+      "label": "LOOP"
+    },
+    {
+      "button": "ch2_loop1",
+      "current_mode": 2,
+      "label": "LOOP"
+    },
+    {
+      "button": "ch3_loop1",
+      "current_mode": 2,
+      "label": "LOOP"
+    },
+    {
+      "button": "ch4_loop1",
+      "current_mode": 2,
+      "label": "LOOP"
+    },
+    {
+      "button": "ch5_loop1",
+      "current_mode": 2,
+      "label": "LOOP"
+    },
+    {
+      "button": "ch6_loop1",
+      "current_mode": 2,
+      "label": "LOOP"
+    },
+    {
+      "button": "ch7_loop1",
+      "current_mode": 2,
+      "label": "LOOP"
+    }
+  ],
+  "playmode_bindings": [
+    {
+      "ctrl": "ctrl_sample_0",
+      "toggle": "ch0_loop1",
+      "current_playmode": 2.0
+    },
+    {
+      "ctrl": "ctrl_sample_1",
+      "toggle": "ch1_loop1",
+      "current_playmode": 2.0
+    },
+    {
+      "ctrl": "ctrl_sample_2",
+      "toggle": "ch2_loop1",
+      "current_playmode": 2.0
+    },
+    {
+      "ctrl": "ctrl_sample_3",
+      "toggle": "ch3_loop1",
+      "current_playmode": 2.0
+    },
+    {
+      "ctrl": "ctrl_sample_4",
+      "toggle": "ch4_loop1",
+      "current_playmode": 2.0
+    },
+    {
+      "ctrl": "ctrl_sample_5",
+      "toggle": "ch5_loop1",
+      "current_playmode": 2.0
+    },
+    {
+      "ctrl": "ctrl_sample_6",
+      "toggle": "ch6_loop1",
+      "current_playmode": 2.0
+    },
+    {
+      "ctrl": "ctrl_sample_7",
+      "toggle": "ch7_loop1",
+      "current_playmode": 2.0
+    }
+  ],
+  "errors": [],
+  "next_step": "Need panel callback on toggle buttons to cycle playmode. When button clicked: ctrl_sample_X.par.value2 = (current + 1) % 3"
+}

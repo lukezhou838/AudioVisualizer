@@ -1,0 +1,280 @@
+{
+  "mixer_panel": {
+    "w": 800,
+    "h": 500
+  },
+  "elements": [
+    {
+      "name": "ch0_fader1",
+      "type": "sliderCOMP",
+      "nodeX": 100,
+      "nodeY": -200,
+      "x": 0,
+      "y": 0,
+      "w": 50,
+      "h": 280,
+      "panelx": 0,
+      "panely": 0,
+      "panelw": 50,
+      "panelh": 280
+    },
+    {
+      "name": "ch0_label",
+      "type": "textTOP",
+      "nodeX": 100,
+      "nodeY": 0
+    },
+    {
+      "name": "ch0_mute1",
+      "type": "buttonCOMP",
+      "nodeX": 100,
+      "nodeY": -350,
+      "x": 0,
+      "y": 0,
+      "w": 50,
+      "h": 35,
+      "panelx": 0,
+      "panely": 0,
+      "panelw": 50,
+      "panelh": 35
+    },
+    {
+      "name": "ch1_fader1",
+      "type": "sliderCOMP",
+      "nodeX": 280,
+      "nodeY": -200,
+      "x": 0,
+      "y": 0,
+      "w": 50,
+      "h": 280,
+      "panelx": 0,
+      "panely": 0,
+      "panelw": 50,
+      "panelh": 280
+    },
+    {
+      "name": "ch1_label",
+      "type": "textTOP",
+      "nodeX": 280,
+      "nodeY": 0
+    },
+    {
+      "name": "ch1_mute1",
+      "type": "buttonCOMP",
+      "nodeX": 280,
+      "nodeY": -350,
+      "x": 0,
+      "y": 0,
+      "w": 50,
+      "h": 35,
+      "panelx": 0,
+      "panely": 0,
+      "panelw": 50,
+      "panelh": 35
+    },
+    {
+      "name": "ch2_fader1",
+      "type": "sliderCOMP",
+      "nodeX": 460,
+      "nodeY": -200,
+      "x": 0,
+      "y": 0,
+      "w": 50,
+      "h": 280,
+      "panelx": 0,
+      "panely": 0,
+      "panelw": 50,
+      "panelh": 280
+    },
+    {
+      "name": "ch2_label",
+      "type": "textTOP",
+      "nodeX": 460,
+      "nodeY": 0
+    },
+    {
+      "name": "ch2_mute1",
+      "type": "buttonCOMP",
+      "nodeX": 460,
+      "nodeY": -350,
+      "x": 0,
+      "y": 0,
+      "w": 50,
+      "h": 35,
+      "panelx": 0,
+      "panely": 0,
+      "panelw": 50,
+      "panelh": 35
+    },
+    {
+      "name": "ch3_fader1",
+      "type": "sliderCOMP",
+      "nodeX": 640,
+      "nodeY": -200,
+      "x": 0,
+      "y": 0,
+      "w": 50,
+      "h": 280,
+      "panelx": 0,
+      "panely": 0,
+      "panelw": 50,
+      "panelh": 280
+    },
+    {
+      "name": "ch3_label",
+      "type": "textTOP",
+      "nodeX": 640,
+      "nodeY": 0
+    },
+    {
+      "name": "ch3_mute1",
+      "type": "buttonCOMP",
+      "nodeX": 640,
+      "nodeY": -350,
+      "x": 0,
+      "y": 0,
+      "w": 50,
+      "h": 35,
+      "panelx": 0,
+      "panely": 0,
+      "panelw": 50,
+      "panelh": 35
+    },
+    {
+      "name": "ch4_fader1",
+      "type": "sliderCOMP",
+      "nodeX": 820,
+      "nodeY": -200,
+      "x": 0,
+      "y": 0,
+      "w": 50,
+      "h": 280,
+      "panelx": 0,
+      "panely": 0,
+      "panelw": 50,
+      "panelh": 280
+    },
+    {
+      "name": "ch4_label",
+      "type": "textTOP",
+      "nodeX": 820,
+      "nodeY": 0
+    },
+    {
+      "name": "ch4_mute1",
+      "type": "buttonCOMP",
+      "nodeX": 820,
+      "nodeY": -350,
+      "x": 0,
+      "y": 0,
+      "w": 50,
+      "h": 35,
+      "panelx": 0,
+      "panely": 0,
+      "panelw": 50,
+      "panelh": 35
+    },
+    {
+      "name": "ch5_fader1",
+      "type": "sliderCOMP",
+      "nodeX": 1000,
+      "nodeY": -200,
+      "x": 0,
+      "y": 0,
+      "w": 50,
+      "h": 280,
+      "panelx": 0,
+      "panely": 0,
+      "panelw": 50,
+      "panelh": 280
+    },
+    {
+      "name": "ch5_label",
+      "type": "textTOP",
+      "nodeX": 1000,
+      "nodeY": 0
+    },
+    {
+      "name": "ch5_mute1",
+      "type": "buttonCOMP",
+      "nodeX": 1000,
+      "nodeY": -350,
+      "x": 0,
+      "y": 0,
+      "w": 50,
+      "h": 35,
+      "panelx": 0,
+      "panely": 0,
+      "panelw": 50,
+      "panelh": 35
+    },
+    {
+      "name": "ch6_fader1",
+      "type": "sliderCOMP",
+      "nodeX": 1180,
+      "nodeY": -200,
+      "x": 0,
+      "y": 0,
+      "w": 50,
+      "h": 280,
+      "panelx": 0,
+      "panely": 0,
+      "panelw": 50,
+      "panelh": 280
+    },
+    {
+      "name": "ch6_label",
+      "type": "textTOP",
+      "nodeX": 1180,
+      "nodeY": 0
+    },
+    {
+      "name": "ch6_mute1",
+      "type": "buttonCOMP",
+      "nodeX": 1180,
+      "nodeY": -350,
+      "x": 0,
+      "y": 0,
+      "w": 50,
+      "h": 35,
+      "panelx": 0,
+      "panely": 0,
+      "panelw": 50,
+      "panelh": 35
+    },
+    {
+      "name": "ch7_fader1",
+      "type": "sliderCOMP",
+      "nodeX": 1360,
+      "nodeY": -200,
+      "x": 0,
+      "y": 0,
+      "w": 50,
+      "h": 280,
+      "panelx": 0,
+      "panely": 0,
+      "panelw": 50,
+      "panelh": 280
+    },
+    {
+      "name": "ch7_label",
+      "type": "textTOP",
+      "nodeX": 1360,
+      "nodeY": 0
+    },
+    {
+      "name": "ch7_mute1",
+      "type": "buttonCOMP",
+      "nodeX": 1360,
+      "nodeY": -350,
+      "x": 0,
+      "y": 0,
+      "w": 50,
+      "h": 35,
+      "panelx": 0,
+      "panely": 0,
+      "panelw": 50,
+      "panelh": 35
+    }
+  ]
+}

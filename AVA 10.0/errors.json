@@ -1,0 +1,42 @@
+{
+  "status": "SUCCESS",
+  "mode": "edit",
+  "python_error": null,
+  "operator_diagnostics": [
+    {
+      "path": "/project1/rig/spout_out",
+      "name": "spout_out",
+      "type": "syphonspoutoutTOP",
+      "family": "TOP",
+      "errors": [
+        "  Error: Not enough sources specified (/project1/rig/spout_out)"
+      ],
+      "warnings": [],
+      "cooking": null
+    },
+    {
+      "path": "/project1/sandbox/tdAbletonPackage/comment1/annotation/opview/select_opviewer",
+      "name": "select_opviewer",
+      "type": "selectCOMP",
+      "family": "COMP",
+      "errors": [
+        "  Error: tdError: Error in /project1/sandbox/tdAbletonPackage/comment1/annotation/opview/select_opviewer parameter Opw <traceback object at 0x00000230067267C0>Context:(Parameter: Width) (/project1/sandbox/tdAbletonPackage/comment1/annotation/opview/select_opviewer)\n  Error: tdError: Error in /project1/sandbox/tdAbletonPackage/comment1/annotation/opview/select_opviewer parameter Oph <traceback object at 0x0000023006726DC0>Context:(Parameter: Height) (/project1/sandbox/tdAbletonPackage/comment1/annotation/opview/select_opviewer)\n  Error: tdError: Error in /project1/sandbox/tdAbletonPackage/comment1/annotation/opview/select_opviewer parameter Aspectviewer <traceback object at 0x0000023006726DC0>Context:(Parameter: Oph) (/project1/sandbox/tdAbletonPackage/comment1/annotation/opview/select_opviewer)\n  Error: tdError: Error in /project1/sandbox/tdAbletonPackage/comment1/annotation/opview/select_opviewer parameter Aspectviewer <traceback object at 0x0000023006726DC0>Context:(Parameter: OPw) (/project1/sandbox/tdAbletonPackage/comment1/annotation/opview/select_opviewer)\n  Error: tdError: Error in /project1/sandbox/tdAbletonPackage/comment1/annotation/opview/select_opviewer parameter Aspectviewer <traceback object at 0x00000230067245C0>Context:(Parameter: OP has Narrower Aspect) (/project1/sandbox/tdAbletonPackage/comment1/annotation/opview/select_opviewer)\n  Error: ZeroDivisionError: float division by zero <traceback object at 0x00000230067245C0>Context:(Parameter: Aspect Ratio of Viewer) (/project1/sandbox/tdAbletonPackage/comment1/annotation/opview/select_opviewer)"
+      ],
+      "warnings": [],
+      "cooking": null
+    },
+    {
+      "path": "/project1/file_monitor",
+      "name": "file_monitor",
+      "type": "executeDAT",
+      "family": "DAT",
+      "errors": [
+        "  Error: Traceback (most recent call last):\n  File \"/project1/file_monitor\", line 28\ntd.tdAttributeError: 'td.OPShortcut' object has no attribute 'store' Context:/project1/file_monitor\n (/project1/file_monitor)"
+      ],
+      "warnings": [],
+      "cooking": null
+    }
+  ],
+  "stdout": "[edit] ========================================\n[edit] Connection test successful!\n[edit] ========================================\n[edit] Top-level containers in /project1:\n  - rig (baseCOMP)\n  - stage (baseCOMP)\n  - sandbox (baseCOMP)\n  - infrastructure (baseCOMP)\n  - project_management (baseCOMP)\n[edit] Done.\n",
+  "stderr": ""
+}

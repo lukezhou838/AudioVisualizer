@@ -1,0 +1,132 @@
+{
+  "cache_pars": [
+    {
+      "name": "pageindex",
+      "val": "1"
+    },
+    {
+      "name": "active",
+      "val": "False"
+    },
+    {
+      "name": "activepulse",
+      "val": "0"
+    },
+    {
+      "name": "cacheonce",
+      "val": "False"
+    },
+    {
+      "name": "replace",
+      "val": "False"
+    },
+    {
+      "name": "replacespulse",
+      "val": "0"
+    },
+    {
+      "name": "replaceindex",
+      "val": "0"
+    },
+    {
+      "name": "prefill",
+      "val": "False"
+    },
+    {
+      "name": "prefillpulse",
+      "val": "0"
+    },
+    {
+      "name": "cachesize",
+      "val": "120"
+    },
+    {
+      "name": "step",
+      "val": "1"
+    },
+    {
+      "name": "outputindex",
+      "val": "0.0"
+    },
+    {
+      "name": "outputindexunit",
+      "val": "indices"
+    },
+    {
+      "name": "interp",
+      "val": "False"
+    },
+    {
+      "name": "alwayscook",
+      "val": "False"
+    },
+    {
+      "name": "reset",
+      "val": "False"
+    },
+    {
+      "name": "resetpulse",
+      "val": "0"
+    },
+    {
+      "name": "outputresolution",
+      "val": "useinput"
+    },
+    {
+      "name": "resolutionw",
+      "val": "256"
+    },
+    {
+      "name": "resolutionh",
+      "val": "256"
+    },
+    {
+      "name": "resmult",
+      "val": "True"
+    },
+    {
+      "name": "outputaspect",
+      "val": "useinput"
+    },
+    {
+      "name": "aspect1",
+      "val": "1.0"
+    },
+    {
+      "name": "aspect2",
+      "val": "1.0"
+    },
+    {
+      "name": "inputfiltertype",
+      "val": "linear"
+    },
+    {
+      "name": "fillmode",
+      "val": "best"
+    },
+    {
+      "name": "filtertype",
+      "val": "linear"
+    },
+    {
+      "name": "npasses",
+      "val": "1"
+    },
+    {
+      "name": "chanmask",
+      "val": "15"
+    },
+    {
+      "name": "format",
+      "val": "useinput"
+    },
+    {
+      "name": "parmcolorspace",
+      "val": "srgb"
+    },
+    {
+      "name": "parmreferencewhite",
+      "val": "default"
+    }
+  ]
+}

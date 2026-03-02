@@ -1,0 +1,490 @@
+presume you're in the room to hear this talk if you are not now is a good time to leave um hopefully we'll have some
+fun hopefully it'll be interesting entertaining and informative so let's see where we go
+um I'm Pete hi I'm uh a programmer I'm an author I'm a columnist I'm also
+really I've not been I've not resp spoken in a place that like people sat behind desks and I'm constrained behind
+a table I kind of want to walk around bit so apologies if I start to get bit pent up and frustrated but I'm um
+teacher author columnist I like to call myself a conscientious coder making the world better one line of code at a time
+uh just so that you kind of have an idea about me I written uh a few books on
+software programming um becoming a better programmer who who which of you guys were here last year at the uh due
+Summit a few of you cool okay so you heard me speak then I gave a talk cool becoming a better programmer I WR
+magazine columns uh I've been doing that for about 16 years it's called becoming a better programmer so this is something
+I kind of really care about um and I've contributed to lots of other books and important thing to point out and I
+pointed this out last year as well I do not want to pretend to be any kind of expert or genius uh so uh know take
+don't don't necessarily believe everything I say um it's going to be good stuff but just uh take it with a pinch of salt keep your thinker switched
+on I'm still learning as much as anyone else is in the industry um also I head up software for in music so that's AI
+Newar lasis M Audio lots of Brands and we make really cool fun stuff and I love
+my job it's cool we make fun stuff so uh check out things this talk is apparently
+an hour long uh originally I told I was told it's 45 minutes so let's see how long it takes it'll be interesting it's
+an adventure for me as much as for you guys um also Fair disclaimer unlike most of the
+other talks at this conference this talk was not peer-reviewed I was invited to talk so what you hear may be theologically incorrect and utter tripe
+in which case blame me and don't blame anyone from the conference I think that's just a fair disclaimer of course it will all be marvelous the plan is
+this and hopefully I'll will stick to it uh I waffle for a bit and you and you nod and this is where you begin to fall
+asleep um then I'm going to make some assumptions about what uh what our
+shared languages so that we talk about the same thing I describe the landscape of audio programming and then these
+mythical rules the here to find out about um and at the end you applaud throw roses you're underwear it'll be
+marvelous so the rules of audio programming um in the synopsis I said
+this that there are these these these common bits of
+wisdom that audio programers pass down father to son generation to generation these are the things you must never
+break uh they're the fundamental tenets of what we do and uh we have to pay attention to them and I mean I guess a
+number of you guys guys are experienced audio devs and you probably know all this stuff which is cool nod and and
+agree uh I'm guessing that you know some of you are super awesome and youve got it covered some of you you know it's
+probably good reminder for this kind of stuff and some of you guys are maybe Newby audio devs and hopefully this will
+be super useful for you um so yeah these rules are passed down as I say from
+Father's son mother to daughter we talk about them around the Fireside you know
+campfire songs are written about these rules of all audio development and uh and we must not ever break them apart
+from let's work out how we can break them rules sches so this is all of these
+rules come back from experience from things that we have seen work and not work and uh and they give us a framework
+with which within which we solve the problems that we have to solve as I say we can break them uh you can prove
+anything by finding someone who has a quote that agrees with you so throughout this talk you'll find lots of quotes that agree with me from very wise
+intelligent people so it's wise not to violate rules until you know how to observe them tsia clearly again I'm
+talking marvelous stuff uh Picasso learn the rules like a pro so you can break
+them like an artist and I mean I hope you guys think you know we're writing
+audio code we're making fun things that people interact with in a in a in a in an interesting visceral way what we
+program it's not just it's not science it is an art we're making beautiful things so I think this is kind of like
+really important and why you know some of the rules are kind of dull they're housekeeping
+they're mundane but it enables us to make these beautiful things and that's what I I really care about this kind of stuff so the assumptions that I make if
+any of these don't hold you are free to leave except uh except I'll shoot you later um oh yeah what a man believes may
+from his Creed not by the assumptions with which he habitually acts so these are the things that
+uh I think constitute what most of us here think of as audience programming so
+um audio programing here we're we're uh we're really caring about the realtime performance of our application now this
+might be like we might be writing something Grand like a Daw um something a synthesizer either a
+standalone kind of thing or a VST uh DJ product an insert effect that kind of stuff the key point there is we are
+talking about realtime audio applications if you're doing something like iTunes a media player the
+constraints are very different you don't have to process stuff in real time you can be bu on up an awful lot of audio or
+just doing some simple pipelining stuff we care about real time audio performance so that's that's one of the assumptions I'm making here and I think
+it's a fair guess you know we're talking in a c C++ kind of environment um if you're writing your audio application
+Eiffel good luck to you uh and this could be uh desktop software it could be
+an embedded product most of this stuff applies equally in both of those kind of environments so those are my assumptions
+now you walk out uh the landscape of audio programming them so uh it's
+important to consider this up front because we might be making decisions or or optimizations or something in one
+context but let's just stand a you know as far up as we can and look at the
+thing that we're building to to inform uh how we could build it better not making micro optimizations but looking
+at the system uh from its largest from the highest level uh there
+are two main things that uh that are realtime audio code is going to sit
+within the CPU the execution environment the CPU the the the memory the the the
+actual processor the computer whether it's embedded or desktop you're working in and the buffer sizes
+because all realtime audio application is just making audio whenever audio is
+needed as fast as you can possibly make it this will become a running theme so
+CPU speeds this is conal graph it was it was the latest one I could find from my
+you know until I got bored Google searching but this is a graph of processor speed versus year and I mean I
+guess we have seen this I would I would like to have had a more upto-date one because the the the the the key point to
+take away here is as I hope we all know the trend is flatlining in CPU speed
+yeah so um herb sus the free lunch is over we know that so Moors law is
+famously not uh Mo's law being uh the number of transistors you can pack onto
+a die doubles every two three pick a number at your
+ass it consistently um grows with time the the number of CP the number of
+transistors on those dies have still been growing but CPU speeds are tailing off because why speed the speed of light
+no because of multicore instead we still have transistors we we're still packing more transistors onto dies but we're having multiple CES on the same D so our
+CPU graph is trailing off but we're having uh CPUs with multiple cores in them yeah so that is one of the parts of
+the landscape uh does multicore mean you can do more probably um so most desk I mean I
+when did someone last make a desktop computer with only a single core CPU in it such a long time ago we kind of don't
+care so you can almost take that for granted on desktop computers in in the embedded space when did someone Last
+Ship a phone or a tablet now is we were just in Dan's talk we're thinking is is a mobile phone is an iOS device is an
+Android thing embedded H he says no good okay so it's not so that's computer fine
+but there's lots of embeded things that have these same kind of arm chips in them when did someone you know Last Ship
+anything like that with a single core arm chip in it yeah uh there are some
+even the microcontrollers now uh increasingly multi-core xmos uh sort of
+Arm based ships for example multi-core uh microcontrollers so multicort is everywhere this does mean we can do more
+as long as you do the right things uh if if you write your code really well you can do less with more cause so uh let's
+uh let's just bear that in mind um if you have multiple CS clearly all
+you have to do is just spawn threads left right and center and everything will go really well I still threaten to
+cut off the hands of anyone in my team who writes the word thread in their code it's a dangerous pernicious thing and uh
+and we have to wield threads with respect and care so this is the point um you have
+multi it doesn't mean you can just write what you like and you gain more performance
+uh audio programming is by its very nature multi-threaded programming anyway
+so uh multiple cores allow us to do stuff that uh the structure of our projects want to do anyway as in keep
+the UI separate from the audio thread so this is um it's kind of it's it's
+beautiful happen stance the multicore has occurred at the same time well has occurred now and so we can sort of
+exploit this in most of our designs but it doesn't mean we can be sloppy it doesn't mean we can just presume that that gives us
+uh kittens fairies and performance without thinking about it so uh also
+just because we have multiple calls doesn't mean we could just and a faster process doesn't mean we can just relax
+not optimize not care about the quality the speed of our code because if you're writing a software plugin you probably
+want to have multiple instances of your plugin running at once inside one daww so even if you can run one instance on
+your CPU ah cool relax no need to optimize can you run five uh and I guarantee you if your if
+your software synth is great you will want to add more features you want to add deeper modulation matrices support more voices running at once so you'll
+always want to add more features or and uh this is a classic as well you write your code for a particular platform and
+that's great so I'm going to write you know I presume the user has at least uh an II running at 2.4 gig we'll see some
+numbers about those in a minute like that's cool so that's my minimum spec and then somewhere down the line you uh
+you decide to Port it to a mobile platform and all those presumptions you made about that wonderful processor fall on the floor as uh as processor speed
+and memory the memory bandwidth environments full around around you and you have to completely ride from scratch
+so uh there we go these these these are the times we live in so CPU speed um
+it's not just CPU speed I won't go to town on that but also the memory bandwidth is an important thing uh different uh different platforms have
+different access speeds different bus speeds got different processes have different cache topologies and that again really changes how your code would
+perform and you have to be thinking about those kind of things that's very much I think what would characterize the
+embedded side of of this thing where you take more of a assist approach you're really thinking about the execution environment more than on a on a desktop
+audio application perhaps the other thing and this is where you know now we're beginning to get into the tedious stuff where audio
+buffer size um really affects responsivity and what we need to do is make highly responsive Real Time
+Performance based things so if you know the this is time the Relentless Mar of time going on down here and every now
+and again we need to perform we need to produce an audio packet of this size you set a buffer size don't know how many
+maybe it's two 2 five six samples whatever at some point the user presses the honk button expecting immediately to
+hear a honk but they have to wait up to 256
+samples before no so we already have this buffer in flight and we have to wait we have to wait and we have to wait and a little while later
+256 samples later which is an age in CPU terms honk now this is this is not a
+performing real time audio application so what do we do what do we do we want to aim to reduce the buffer size so when
+they hit the honk button be a very short time before they get a hon and if you do it really well you know the honk is
+smaller than a packet size you'll probably have a hon and then a a bit later on that's what we're aiming for so
+uh that's simple isn't it smaller buffers is more responsive and that is hard because audio you know if you're trying
+to optimize our code if you're trying to run uh smaller buffer sizes the CPU has
+less chance you're not exploiting um efficiencies from caches uh optimization
+of algorithms and un Loop and rolling all that kind of good stuff so uh you'll
+be you'll have a harder hit on the CPU even though you're effectively doing the same amount of work with the smaller packets so we need to aim to get our C-
+performant and work well with these smaller buffer sizes somebody said to me when I described
+this as somebody once they said oh that's simple if you want to solve this problem you just Pro process the input
+more often in the packet size simple isn't it duh no just just just to say we this
+is one you can't this is a rule you can't break this is something you can't cheat if you process your input four times within that one buffer side that's
+fine but you're still building that audio head so even if the user press the honk button here and you process the
+input here there's still a delay in how the input comes out so you may win a little bit of responsivity this is not
+the way to solve this problem you have a sort of hit H rather than a hit honk but you know these are the
+things we work with it so the rule and we know this rule don't we audio buffer
+generation must take longer than the period size of the buffer playing back 101 audio programming why do we get this
+so wrong and we know what happens we a
+number of people have been talking about this in this conference already but you know if if your process if your render thread sort of just is wandering along
+and then suddenly decides it's a bit tired takes a nap sits down wakes up a bit later feels refreshed but then takes
+longer than its period size then you've got to drop out because audio hasn't made it to the to the sound clicker and
+a pop and then the next packet's like Oh I'm a bit delayed come on hurry up get out my way get out my way and then the last packet's falling off the back of
+the bus and the users disappointed uh and your audio sounds terrible and this is the important thing um any audio
+program this problem is not specific to audio programming all threaded problem all threaded programs have this kind of
+um issue uh it's and the VR guys sort of have these kind of hard realtime
+constraints as well but for us in the kind of products we're talking about you hear a glitch much uh it's it's more
+obvious than a visual glitch in the kind of applications we're we're we're uh producing specifically um this is like I
+went back to some of the oldest research I could about this um so this is a 1968
+study I believe this was one of the first ones about looking at UI response in Computing systems and there the study
+there showed that a response time of 100 milliseconds was perceived as instantaneous now again this is in 1968
+these days you know with more caffeine and ADHD we may expect you know our expectation of computing systems is
+higher but again the perceived 100 milliseconds was perceived instantaneous for them a second or less of delay it's
+like n it's all right 10 seconds then you've lost their attention so you know maybe the numbers change but it's it's
+that's the kind of ballpark we're playing in certainly as what is perceived as instantaneous in static uis
+um sort of virtual reality immersion um it's a different thing but the uh audio
+response uh again this is the earliest research I could find on it if you know something earlier please tell me
+1949 um they were measuring uh the the P the uh the perception difference of uh
+of of gaps between audio so things between one and five milliseconds uh
+that those sounds were considered instantaneous now that's important because say if you're making a drum machine you hitting the pad and the
+sound coming out within those 5 milliseconds that will be the instantaneous that's like the real- time response we're aiming for um anything up
+to 40 milliseconds for more complex sound playing back was sort of felt
+instantaneous but again that's more your iTunes kind of style stuff so we we're definitely we need to aim for this 1 to
+5 millisecond kind of performance thing and anything longer feels like an echo as in it's it's not what we're aiming
+for so like the numbers say that uh we have to we have more constraints on the audio throughput than the visual side of
+stuff um we can't miss our buffer periods and anyway if we miss our buffer periods even once we get that click we
+really don't want that click so we know this stuff hopefully I'm just reminding
+us not sagely So based on those facts the rules of
+audio programming the golden rule is there are no golden rules the first rule of rule
+Club um so rule number one I'm just going to say what I just said again in a
+slightly different voice you must keep within your CPU
+budget um yeah and even Shakespeare agree Shakespeare the original Awesome Audio
+program so yeah that diagram I just showed you you can't you can't have your
+audio buffer your audio render process fall asleep and fail to get audio out in the time slice it's allotted it's just
+unacceptable so we have hard constraints to work with them now those constraints aren't
+necessarily that constraint let's say um know we're working down we're doing something beautifully real time DJ
+application uh software synth if we were going at 4 to 4.1 a 64
+sample buffer size which is very achievable these days that is you know you're you have to generate only 1.45
+milliseconds of audio but that that's a beautiful response time even if you come up to uh 128 samples that's 2. so you
+know 256 these are achievable numbers what that means on a that's a and this
+is like a very pedestrian 2.4 gig I5 say you have a metric shenanigan of instructions
+so you actually the C pus that we're working on at least on desktop systems they just there there there's no way we
+can't make beautiful audio with that many millions of instructions cool so
+why do we get it so wrong and don't forget on a on a on a modern desktop platform you have four calls doing this
+as well cheapers we are spoiled oh I remember when I was a lad we had 16
+instructions to rub together and we had to uh and we had to keep ourselves warm whil we did it um so those those there
+those good old days uh let's say this is uh the the UI work that we do and this
+is the audio work that we do we have to keep processing our audio reliably multicore gives us the ability to not
+you know have contention on the One Core that's great we're all happy uh and so
+this this multiprocessing model is great as long as and we know we know this we know this as long as our processes don't
+depend on each other and we write our code very carefully so that the UI work does not block stall or interact with in
+bad ways with the audio thread most of this talk will be highlighting ways with which we do this
+wrong but again thinking about this because it's a fair ask to say what is your deployment Target the thing about
+multicore I5 means that we can rely on multiple cores and doing this kind of stuff cool so if you say your
+development your minimum sort of spec for the code you're writing is this world you can do as little or as much
+optimization to hit that platform Target as you want that's cool except so many
+projects I know then move platforms so and just it's it's a question that's
+always in the back of your mind what is your assumption about the platform you're running on because I bet you in 10 years time it'll be
+wrong sucks to be you um so that rule number one what I'm trying
+to do is is highlight the rules the golden rules of audio program and then work at how we can break them this one
+you can't break you can't can't not render your audio in the in the CP budget you have even though the CP
+budget is huge so there's no problem is there um so you can't break this rule
+except well yeah okay rules are there to be broken um we can and uh Marilyn Monro
+if i' had observed all the rules i' never gotten anywhere so let's just how can we flout that rule and well it's not really flouting it's not really breaking
+it's just designing well all the stuff that you might do on your audio thread
+that would cause it to overrun just don't do it on your audio thread simple isn't it so uh all that slow calculation
+of coefficients push that off somewhere else maybe in the design if you if you're running uh multiple if you has
+like sort of multi-channel uh audio playback if you're if you have a sequence of running within your thing
+then push off the rendering of the things that aren't actually needing to be real time maybe one maybe one of your
+tracks is sort of in the user can drive in real time the other ones if they're not in real time punt all the generation
+of that audio off so that it's not going to clog up your a all those kind of clever things uh we heard some talks
+yesterday on audio visualization and and audio analysis don't do that on the audio thread duh uh and more
+intelligently if you have uh processing that is quite intensive if you can split
+these things if you can amortize it over each of your audio render blocks in an intelligent and cunning way then you
+can sort of gain lots of wins um we'll see examples of some of these
+as we go on through the talk but the point is even then it's not it's not breaking the rules per se so that's not
+necessarily fair but you know you we we we can do stuff to arrange not to overload our CP budget by just smearing
+our work around the system rule number two which is basically a coroller I
+guess of rule number one but this is this is this is where it gets important um and most of the talk I guess is
+basically around these rules and uh this particular Rule and what I'm going to do
+is increasingly take away all of your shiny toys uh if you don't know how long
+the work will take do not do it on the audio thread that is basically the
+golden shiniest golden golden rule of all um and this is about the Relentless
+matter of time every talk has to have a do Zeus quote in it it's the law they say I'm old fashioned and we live in the past but sometimes I think progress
+progresses too fast deal with it um so
+uh this really is about those two beautiful things latency and Jitter so
+latency is you know what we've just been talking about about the reactivity of your app but this rule is all about
+Jitter on a it's fine if you if you have a 3 millisecond audio period that's cool
+and if in on average your code Only Takes Two milliseconds to render that audio so you've got a whole millisecond
+to spare and sit down and smoke a cigarette and have lemon cello on the veranda and then come back the next
+millisecond do some more audio that's wonderful except if every now and again
+every now and again it's so rarely every now and again your audio render takes 4
+milliseconds that's not acceptable it has to always take less than three milliseconds that Jitter even if very
+occasional is the Killer and this is the key thing because from from the sort of
+the numbers I showed you from the from the uh studies I showed you before we hear clicks one click the user hears
+that it could uh remember who said this earlier it could literally kill a DJ set if there was one click in a DJ performance then
+game over it's terrible but trying to track that down with an instrumented build running
+profiling whatever you can't find the thing that caughts the stall so we have to be neand on this Jitter is
+unacceptable oh talk underrun so
+um I should I should I should buffered up more words in advance so how do we
+what what what uh what things affect uh what things don't run in bounded time
+and how do we avoid doing them how do we break the rule or or how do we yeah keep
+the that so consider algorithm complexity and again I say this is your
+a lot of the stuff we do runs normally in perfectly well the average case but
+that is unacceptable most like so when you look at uh ksky Big O notation we look at the complex of algorithms we
+that Big O is talking about the average time complexity most algorithms most
+Library functions most of the sort of the the research and algorithmic and and data complexity considers the average
+case it's optimized for the average case and that's marvelous unless you're operating on a real-time audio thread in
+which case is disastrous you have to consider the worst case because uh Jitter is the bane of audio
+performance um so glitches yeah they're not it's not necessarily always writing
+an efficient code you could just be doing the work on the wrong thread as we said before my main thing my my my Clincher
+for this is as soon as you start writing any audio related code that audio render
+thread at least in debug build leave the audio render thread instrumented so measure how long you
+take measure each of the if if you've got multiple steps in your pipeline measure how long they take keep an eye
+on that that that's your that's your goal thing count the number of underruns maybe you didn't hear an underrun
+because on your system it didn't manifest but that same underrun would destroy someone's speakers so leave your
+instrumentation in all the time and treat any kind of underrun as like the most important
+thing part from all the other bugs um and tied with this is the data structure complexity and the so the post poster
+child for this the poster child for this is stood Vector now
+uh often we choose different data types in C++ for different reasons but you know Common wisdom is if you're going to
+choose a data type use a vector why do we use a vector it's simple but most of the the cunning things like if you use a
+stood map for something very complicated and it's cool but most of the stuff we do you just want to iterate through data
+and a vector that's contiguous data in memory you get cache effects you that just speed you along Vector is
+wonderful and you should use vectors everywhere on the audio thread if you can except don't ever write or don't
+ever append data to a vector on the audio thread why well it's normally
+absolutely fine pend another item onto the vector put something on the end apart from that one case in a million
+where the vector needs to reallocate itself the memory underneath you hit memory allocation and then every and
+again and you can't trace it you can't find out why your your system stalls because the vector is reallocating its
+memory so that it's the vector is a beautiful data structure that's optimized for the average case and it
+works beautifully for the average case reading and writing on an audio thread or any other system if you have a hard
+real-time constraint never ever ever write to a vector pen data to a vector ever remove anything from a vector ever
+just don't do it so
+anything that runs in unbounded time what runs in unbounded time the classic is locks and we know why we shouldn't be
+taking any locks on the audio thread yeah deadlock me that's not the reason because if you deadlock then doesn't
+matter it's not a drop back that's a disastrous audio that's a disastrous programming problem you may as well just give up and uh and and become a nun but
+a priority inversion that's the kicker so if you take any lock on the audio thread and the UI or some other thread
+is already holding that lock your audio thread is wedged until the UI finishes
+printing a spinning teapot on the screen disaster so we should never take any
+locks this is just we it's just the rules some people sort of take a more relaxed approach locks are fine as long
+as you use them responsibly and you know what you're doing as long as you're only locking around something that's you know
+very unlikely to have any contention on it or uh you know so we we know whoever's going to have the other moment
+of the lock is then going to do something very quickly within you know micros seconds then release the lock it
+will all be fine good luck uh probably fine but this is the
+thing it's probably fine and you know I have seen that code and then somebody else added an extra thing on oh that's a
+lock that's that's that's a mutex block so I'll just add some extra stuff in here and then suddenly Without You
+realizing it two years later that mutex section is huge and causing you dropouts
+everywhere so be relaxed if you like but just you know deal with it so how do we
+break the no locks rule easy don't use locks okay so uh in the real world uh
+how do we not use locks there are plenty of very good lock
+free weight free data structures I will not present you any but they are there
+use them um some of the the the standard receive wisdom of of communicating from
+the audio thread to the UI thread some of the the things your libraries will give you may not actually be as Lock
+Free as you expect I have been surprised by some of those Primitives that told me this is how to communicate back to the
+UI thread that took a lock um and uh most of the time it works but
+in some environments like I had this this communication mechanism caused me problems when running as an Ras plugin
+on win32 only there was some pathological special case about that piece of Library code that meant that it
+just massively stalled when trying to send data back to the UI thread so
+um use things you definitely definitely trust and and be very careful about who
+you trust sometimes your friends are not very friendly um so for for those kind
+of streaming things use lock free weight free data structures and use Atomic data
+that's two things and we'll look at these a bit later on be very careful about your your data model use things
+that are known not to tear on your platform if you know what your platform is now and what it might be in the
+future or use uh Atomic wrappers around data types these things exist in our
+languages these days and we're grown up boys and girls and we can use them use
+them I was just talking about stood Vector reallocating the Golden Rule no
+memory allocation this is the one most uh and know this whole talk is basically a series of
+wies about all the things I have seen go wrong on many many audio projects that I have worked on and this is the classic
+most people know not to use locks that's kind of obvious no memory allocation it seems to be something that
+everyone agrees with and aspires to but everyone's just allocating memory willy-nilly on the audio thread either
+because they know it or because they don't realize again what the the the things they do do under the cover so
+never allocate any memory on the AUD ever just know and don't call anything
+else that all might allocate memory why should we not uh allocate any memory
+because most platforms memory allocators take locks rule that reason number one
+reason number two most platforms memory allocators do not run in fixed size we
+the rule here is don't perform operations if you don't know exactly how long they take some of the memory allocators were uh they almost always
+optimized for the average case which is great for the average person but when it has to deal with some fragmentation or
+work out how to readjust its tables it may run in unbounded time and it may cause you to stall so the rule is no
+memory allocation and be very careful about what you call because many other things you call unbeknownst to you even
+in well-regarded uh libraries or framework allocate behind your back and you don't know
+about it how how do we break the no memory allocation
+rule it isn't actually that hard but you have to do it intentionally use custom allocators for your audio thread isn't
+that just memory allocation yes but it's memory allocation you trust because you
+intentionally using it you're reducing contention one but also you know the behavioral characteristics so um boost
+memory pool is great for example so uh you can make a custom allocator and a boost memory pool and it's very simple
+and uh the dougle um maloc I've seen some um coas basically take that that's
+the thing that's used this the standard on I think many bsds and sort of have their own copy of that but again that
+still is optimized for the average case but if you reduce contention you'd probably get away with it but um your
+own custom allocator for the audio thread that is the right answer or far more simply just
+pre-allocate all the flipping memory you need up front just like go for the worst case as long as your platform allows you
+to do this and then you do not need to allocate any memory dynamically whenn simplifies the code and removes all the
+allocations that's kind of like an ideal otherwise the winning solution is do
+your memory allocation for these kind of things on the UI thread and pass the memory safely down to the audio thread
+so you just have the these Solutions are all really important because they are basically baked into the design this
+stuff isn't something you can easily cram in later and most of the rules we're talking about here that we need to break you have to sort of build into the
+DNA of your audio app early you can't sort of retrofit a good threading model
+or remove all the audio all the memory allocation on the audio thread by the time you've got six million lines of
+code so this is fundamental stuff that we have to get right from the beginning if you haven't done it right yet uh and
+you're four years into a project you're doomed the next rule no logging on the
+audio thread so many audio apps with all the diagnostics for how things are doing on
+the audio on the audio thread and if you do an NS log or a printf you're doomed
+why because those things look disaster and then oh I've got some glitches so
+I'll print out the Diagnostics of of you know of the audo thre performance like it's even worse than it was before Oh so I'll put some more logging around the
+print F to find out oh my word sort it out how do you break that rule easy use a better logging library and um again
+you have to use one that you trust and uh maybe that's the one you write yourself just put the data in a circular
+buffer read it back out on do the printf on another audio thread it's not hard but just don't pepper your audio thread
+with debug statements terrible so you know this as I said this is me taking away all of your Shiny Toys The Next
+Step Up no operating system calls whatsoever because they could lock most
+operating systems uh have you know various things just be taking locks for certain functionality the only time you can
+break this if you're using an actual real-time operating system that guarantees you the performance of the system calls I'm pretty certain that
+apart from some classes of embedded products most of us aren't using those kind of operating systems so no OS calls
+whatsoever on your audio thread basically all you can do on your audio thread is you know shuffle some numbers
+and be done with it is boring isn't it no disc access this this was a bug bear of I I
+I've looked at a number of different streaming engines um in different audio products and my word when I looked at
+them and on the audio thread there is a call to F re like that's not a streaming audio engine that's a that's a disaster
+just waiting to happen uh for obvious reasons you cannot um perform any file
+IO networked or uh attached storage on the audio thread because you just don't
+know seek times of the seek time even if if it was a performant read it's probably longer than yri buffer period
+it's just out of the question and again because the operating system is allowing multiple threads to access the F system
+it's probably taking a lock no dis access um and again we we fixed this by
+pulling all dis access onto another thread and carefully managing audio buffers between the file read thread and
+the audio thread these are things that we must do if you don't do that it's not a dis rooming engine it's a disaster
+similarly no network activity on the AUD thread now the way guys were talking about their sound grid thing yesterday
+beautiful Network system I'm sure that they know what they're doing and they don't do any network activity on the
+audio thread uh we just have no idea so basically no s calls literally do
+nothing on the audo thread that you do not trust uh this even includes any
+other third party libraries I've already voiced my distrust of major Frameworks in various libraries
+anything you call could allocate memory could make an OS call could call some other third party code may wait till you
+go out call all its friends around have a party drink all your booze destroy it
+when your parents come home it'll be a disaster don't trust anyone even if you think they're your friends unless you
+inspect all the thing comes with a real- Time guarantee and
+um now I'm not going to name names but some very well-known bits of platform that say we are thread safe and we are
+performant uh I pretty much guarantee you they are performant because they
+were not thread safe so you know uh I didn't lock but I fell apart so even if they tell you something you have to
+inspect and measure and measure and measure trust no one What a Sad world we live in love all trust a few do wrong To
+None that's basically the motto we have to work with um even stepping further
+back our choices of language there there's given up on the on the arguments about what language is better
+for certain things you know most of us are coding this DSP stuff in in a c like language that's fine um but again it's
+pretty obvious but there's nothing wrong with interpreted code per se if you if you know it's guaranteed to run within a
+CPU budget but most interpreters come with a baggage of garbage collection or whatever or ref counting and
+so you have to be very careful what you're doing that's probably not issue for us because we're probably mostly coding in these languages um but if your
+code so maybe you're all mostly C plus devs obviously we are grown-ups and we
+use ra resource acquisition is initialization smart pointers and all that kind of stuff this is great but
+again those are pentious little beasties if you're using something in a shed pointer on the audio thread and on the
+audio thread you let go of the last shed pointer to it then you may be deallocating that thing on the audio thread and you don't notice it so uh
+that's kind of like a big super hint and cause of a number of bugs that I've seen in the past latency bugs is treat your
+uh smart pointers on the audio th with super care and actually have a have a wrapped smart pointer that when the last
+one goes away moves the work onto another queue to be flushed on the audio thread or something use a cleverer Smart
+pointer smarter smart pointer so so for this rule basically
+it's a sad world we live in um the constraints of your system may vary but the rules are assume the worst any
+operating system any Library call anything you do May block tiing your shoelaces May block
+use RI with caveats specifically use your own memory pools and uh and good
+message cues and um this this interesting dichotomy because often when we're doing this kind of work I would
+say in other contexts don't roll your own don't you know the not invented here policy is often dangerous and if you
+write your own thing rather than taking something off the shelf then you're likely to introduce your own bugs and
+you haven't had the you know the experience of doing making a lock free queue or something where some expert has
+so ordinarily I'd say always use some third party code that's trusted that's peer reviewed that's you know been in
+use for years however if you write it yourself you know you trust it and you know again all bugs are your own so I
+like my own bugs I don't like other people's bugs that's our main that is that is the
+Golden Rule of audio programming really so how for
+time I'm having fun if you are uh respect threads rule number three
+so um of course this quite has nothing to do with actual threads but again Victor he goes cool um surprising thing
+number one don't presume the audio thread is the audio thread this is so I I wrote some beautiful lock free data
+structures making the presumption that the audio thread runs over here and its high priority the oi thread runs over here and there's only one producer one
+consumer and you it's not too hard to write a reasonable careful lock free data structure and then logic comes
+along and pumps you for audio on the UI thread and it completely uh destroys the world so don't always presume that the
+audio thread is actually the realtime high priority thread because you you get running some context where that that
+presumption doesn't hold um but mostly we think about well there are a few things we think about threading not just
+this whole don't lock bobbins um data tearing is the uh is the classic
+respecting threads issue when we try to push say the calculating calculating coefficients of a bod say which may slow
+if we push the calculating of the coefficients off to the AUD thread we just run the bcod on the AUD thread genius so how are we going to do that we
+have a structure for those coefficients and then down here on the UI thread OBS
+then we calculate the coefficients and then the AUD thread can wrong with those coefficients this is that's efficient
+code now because we're not going to do all this shenanigans on the AUD thread which could run in goodness knows how long genius uh except what is the
+problem tearing so uh you know we're half halfway through updating these and
+then the auto thread kicks in runs your B in random State and then you finish
+off with the things and so you end up some kind of unstable audio uh filter or pops and clicks and it sounds disastrous
+we don't want to do that so obviously we know how to fix that yeah mutex is no so
+it's it you just have to think about this stuff it's not too hard to have solutions to that rather than just
+updating the coefficients in place have two sets of coefficients and the audio thread works with a pointer to the
+current One update another set of coefficients in the background and then basically just switch it atomically on
+the audio thread now we're coming to the the the sort of one of those things about threading we have to think about
+understand what data types are tear-free and what tear on most major platforms
+int bull which is probably an INT float uh and pointers are all Atomic
+so if you if you do this very carefully because there are other issues rather than just oh this particular value
+doesn't tear but you can do this and and and that right would be safe so update your data to the side and switch just an
+atomic data type that that's that's not cheating it's just the right way of doing it um using your brains carefully
+uh because long and double depending on your platform may or may not be tear threee if you're if you're if your long
+is 64- bit be on a 32bit platform then that probably tears because the CPU is going to write the first 32-bits you
+could swap before it writes the second second 32 bits to memory so just use your brain but but these guys are tear
+free so respect respect that um the data model of your code though um
+that that was an example of some of the data model think about where your data lives does it live on the UI thread or
+does it live on the audio thread the right answer is all of your data if you're playing back or storing step
+sequence data it lives on the UI thread and you you have a renderable copy on the audio thread if your audio threads
+tries to edit that sort of the data you're going to end up in terrible sticky problems and you're going to
+you're going to end up M texting stuff don't do that your data lives the whole design the fundamental design of your data model should be the data lives on
+the UI thread um so
+uh depending on uh depending on what you do the main issues there may be if
+you're having automation sort of driven in real time on the audio thread how are you going to have that change to the
+data model that is actioned on the AUD thread on the UI thread those are problems you have to solve and solve well at the beginning because uh you're
+going to struggle to get them in later on so that's what we've covered that grind
+already um choosing the right data representation then is
+uh I guess the final Golden Rule we should look at um and God We Trust all
+others must bring data um just talking data representation most of us are
+probably writing audio processing things using float because that's just the
+easiest thing is what the Frameworks give us it's what we just it's the presumption oh floats are good if you're
+doing any audio processing and you don't know how floats work stop learn how
+floats work and then do your audio processing understanding the difference between your calculations in the
+floating point I e754 representation or
+fixed Point audio fix fixed Point uh audio manipulation is terrible awful
+looks ugly requires you to use your brain it's great because it requires you to use your brain it requires you to be
+very explicit about underflow and overflow and uh and and uh basically uh
+you could introduce errors with your uh with your bad fix Point arithmetic but you could avoid an awful lot of terrible
+problems that you can back yourself into with float so I'm not I am not
+advocating just oh if you if your entire audio path right now is floating Point stop go and rewrite it in fix point I am
+advocating you understand the difference between the two ways of of shoveling audio the fundamental differences
+between them and there is no better floating Point sort of uh number
+representation than what is built into you know the i e 754 it's it's it's
+beautiful it's clever it's ingenious it's very good good and it has surprising problems surprising problems
+when you get down to infinitesimal size or very large Sid you lose Precision but your code is that those surprising
+things are not evident in the code whereas in fixed point you you see very clearly where your resolution Falls over
+where you you hit overflow or uh or underflow and uh with fixo you don't run
+into some of those terrible problems like random not numbers the the the D normals those subnormal numbers as you
+approach uh approach zero um there are tricks with floating Point
+numbers when to avoid dormal like feeding in sort of low level noise in order to avoid subnormal stuff I we
+can't go into that in any kind of detail but if you don't know about fix Point audio processing and I know lots of
+people don't learn about it actually work out
+go through some examples do some fixo stuff it's interesting it forces you to think about all these kind of problems
+that you may encounter if nothing else will inform what you're doing in the floating Point domain um the choice you make is as I
+say is often you're already in float or your platform T takes you one way the other that's fine um if you want to go
+to double you can't just go to double and that solves a problem it brings in different sets of problems it just means
+the resolution limit Falls us somewhere else and you can end up with some strange tearing if you're in a 32-bit
+world for 64-bit uh floating Point numbers you could potentially break the rule by pulling in a C++ fixo library
+that just does it all for you often that's the bad idea because what you can do with the fixo maths is uh do a number
+of uh operations and then sort of bring your sort of renormalize your fixo number down later on in the chain and if
+you're using a fixo library often it will just sort of renormalize every single operation and so it won't be as
+efficient as as hand rolling your fix Point uh audio code yourself so um
+just be aware of it it's very important so these are the four golden rules I think keep within your CPU budget if you
+and the Cory if you don't know how long it will take don't do it which is basically do so little stuff on the audio thread it hurts respect threads
+and choose the right data representation so uh since uh I need
+quotes to prove that everything I'm saying is correct here are some quotes the rules of survival never change whether you're in a desert or an arena
+be grills another Awesome Audio programmer Leon trosky you know again a
+a well-known respected audio geek there are no absolute rules of conduct either on pie or what everything depends on circumstances so everything I say
+depends on circumstances every decision you make is in the context of your particular problem on your particular
+platform so maybe you can say oh my process is fast enough so I don't have to spend
+time here I can expect my my multi-thread system to cover this that's fine but only do that with your bra
+brain switched on don't just rely on CPUs to be fast enough deusi works of art make no rules
+we we're building works of art yeah rules do not make works of art so ignore the rules and the most important quote
+of all Mr T I believe in the golden rule that with the gold rules so that's it thank you very much
+for listening [Applause]

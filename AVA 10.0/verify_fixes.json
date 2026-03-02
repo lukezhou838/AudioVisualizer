@@ -1,0 +1,138 @@
+{
+  "faders": {
+    "all_vertical": true,
+    "details": [
+      {
+        "name": "ch0_fader1",
+        "slidertype": "sliderv"
+      },
+      {
+        "name": "ch1_fader1",
+        "slidertype": "sliderv"
+      },
+      {
+        "name": "ch2_fader1",
+        "slidertype": "sliderv"
+      },
+      {
+        "name": "ch3_fader1",
+        "slidertype": "sliderv"
+      },
+      {
+        "name": "ch4_fader1",
+        "slidertype": "sliderv"
+      },
+      {
+        "name": "ch5_fader1",
+        "slidertype": "sliderv"
+      },
+      {
+        "name": "ch6_fader1",
+        "slidertype": "sliderv"
+      },
+      {
+        "name": "ch7_fader1",
+        "slidertype": "sliderv"
+      }
+    ]
+  },
+  "cache_1_connection": {
+    "connected": true,
+    "detail": "Input 1 = null_sample_1"
+  },
+  "mutes": {
+    "all_wired": true,
+    "all_toggle": false,
+    "details": [
+      {
+        "name": "ch0_mute1",
+        "buttontype": "momentary"
+      },
+      {
+        "name": "ch1_mute1",
+        "buttontype": "momentary"
+      },
+      {
+        "name": "ch2_mute1",
+        "buttontype": "momentary"
+      },
+      {
+        "name": "ch3_mute1",
+        "buttontype": "momentary"
+      },
+      {
+        "name": "ch4_mute1",
+        "buttontype": "momentary"
+      },
+      {
+        "name": "ch5_mute1",
+        "buttontype": "momentary"
+      },
+      {
+        "name": "ch6_mute1",
+        "buttontype": "momentary"
+      },
+      {
+        "name": "ch7_mute1",
+        "buttontype": "momentary"
+      }
+    ]
+  },
+  "level_expressions": [
+    {
+      "level": "level_sample_0",
+      "mode": "ParMode.EXPRESSION",
+      "value": 1.0,
+      "expr_contains_mute": true
+    },
+    {
+      "level": "level_sample_1",
+      "mode": "ParMode.EXPRESSION",
+      "value": 1.0,
+      "expr_contains_mute": true
+    },
+    {
+      "level": "level_sample_2",
+      "mode": "ParMode.EXPRESSION",
+      "value": 1.0,
+      "expr_contains_mute": true
+    },
+    {
+      "level": "level_sample_3",
+      "mode": "ParMode.EXPRESSION",
+      "value": 1.0,
+      "expr_contains_mute": true
+    },
+    {
+      "level": "level_sample_4",
+      "mode": "ParMode.EXPRESSION",
+      "value": 0.996415770609319,
+      "expr_contains_mute": true
+    },
+    {
+      "level": "level_sample_5",
+      "mode": "ParMode.EXPRESSION",
+      "value": 0.8813559322033898,
+      "expr_contains_mute": true
+    },
+    {
+      "level": "level_sample_6",
+      "mode": "ParMode.EXPRESSION",
+      "value": 0.0,
+      "expr_contains_mute": true
+    },
+    {
+      "level": "level_sample_7",
+      "mode": "ParMode.EXPRESSION",
+      "value": 0.0,
+      "expr_contains_mute": true
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "faders_ok": true,
+    "cache_ok": true,
+    "mutes_ok": false
+  },
+  "all_passed": false
+}

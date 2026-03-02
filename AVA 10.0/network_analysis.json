@@ -1,0 +1,179 @@
+{
+  "abletonMIDI2": {
+    "exists": true,
+    "path": "/project1/sandbox/abletonMIDI2",
+    "type": "base",
+    "out1_path": "/project1/sandbox/abletonMIDI2/out1",
+    "out1_channels": [
+      {
+        "name": "song/2-Simpler/keys/Device_On/value",
+        "val": 1.0
+      },
+      {
+        "name": "midi/t1/keys/last_note",
+        "val": 64.0
+      },
+      {
+        "name": "midi/t1/keys/last_velocity",
+        "val": 100.0
+      },
+      {
+        "name": "midi/t1/keys/ch1/note_60",
+        "val": 0.0
+      },
+      {
+        "name": "midi/t1/keys/ch1/note_62",
+        "val": 0.0
+      },
+      {
+        "name": "midi/t1/keys/ch1/note_64",
+        "val": 100.0
+      }
+    ],
+    "children": [
+      "out1",
+      "merge1",
+      "defaults",
+      "noteData",
+      "parexec1",
+      "reorder1",
+      "abletonBase",
+      "merge_input",
+      "CallbacksExt",
+      "noteSplitter",
+      "oscin_device",
+      "replaceSplits",
+      "AbletonMIDIExt",
+      "emptyCallbacks",
+      "callbackCreator",
+      "deviceCallbacks",
+      "lastNoteReplace",
+      "oscinDAT_device",
+      "replaceDefaults",
+      "lastNoteSplitter",
+      "chopexec_noteData"
+    ]
+  },
+  "ctrl_samples": [
+    {
+      "name": "ctrl_sample_0",
+      "channels": {
+        "2": {
+          "mode": "ParMode.EXPRESSION",
+          "expr": "2 if op('/project1/sandbox/mixer_panel/ch0_loop1').par.value0.eval() else 0",
+          "val": 2.0
+        },
+        "3": {
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 1.0
+        },
+        "5": {
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        },
+        "6": {
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        }
+      }
+    },
+    {
+      "name": "ctrl_sample_1",
+      "channels": {
+        "2": {
+          "mode": "ParMode.EXPRESSION",
+          "expr": "2 if op('/project1/sandbox/mixer_panel/ch1_loop1').par.value0.eval() else 0",
+          "val": 2.0
+        },
+        "3": {
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 1.0
+        },
+        "5": {
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        },
+        "6": {
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        },
+        "7": {
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 1.0
+        }
+      }
+    },
+    {
+      "name": "ctrl_sample_2",
+      "channels": {
+        "2": {
+          "mode": "ParMode.EXPRESSION",
+          "expr": "2 if op('/project1/sandbox/mixer_panel/ch2_loop1').par.value0.eval() else 0",
+          "val": 2.0
+        },
+        "3": {
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 1.0
+        },
+        "5": {
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        },
+        "6": {
+          "mode": "ParMode.CONSTANT",
+          "expr": null,
+          "val": 120.0
+        }
+      }
+    }
+  ],
+  "caches": [
+    {
+      "name": "cache_sample_0",
+      "outputindex_mode": "ParMode.EXPRESSION",
+      "outputindex_expr": "-(int(op('ctrl_sample_0')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_0')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_0')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_0')['play'] == 1 else 0",
+      "outputindex_val": 0.0,
+      "cachesize": 120
+    },
+    {
+      "name": "cache_sample_1",
+      "outputindex_mode": "ParMode.EXPRESSION",
+      "outputindex_expr": "-(int(op('ctrl_sample_1')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_1')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_1')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_1')['play'] == 1 else 0",
+      "outputindex_val": 0.0,
+      "cachesize": 120
+    },
+    {
+      "name": "cache_sample_2",
+      "outputindex_mode": "ParMode.EXPRESSION",
+      "outputindex_expr": "-(int(op('ctrl_sample_2')['length'] * op('global_ctrl')['length_mult']) - 1 - int((absTime.frame * op('ctrl_sample_2')['speed'] * op('global_ctrl')['speed_mult']) % int(op('ctrl_sample_2')['length'] * op('global_ctrl')['length_mult']))) if op('ctrl_sample_2')['play'] == 1 else 0",
+      "outputindex_val": 0.0,
+      "cachesize": 120
+    }
+  ],
+  "time_sources": [
+    {
+      "name": "global_ctrl",
+      "exists": true,
+      "channels": [
+        "length_mult",
+        "speed_mult",
+        "reverb_mix",
+        "reverb_decay"
+      ]
+    },
+    {
+      "name": "absTime.frame",
+      "val": 236870
+    }
+  ],
+  "errors": []
+}
