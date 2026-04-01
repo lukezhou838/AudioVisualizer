@@ -1,0 +1,20 @@
+
+I intend to do the following:
+
+1) Record the different test signals that I load into AVA's gui directly (bypassing the analysis, the visualisations and spout) to test the audio passthrough from loaded wav file to saved output wav file. 
+
+2) Record the different test signals that I load into AVA's gui (bypassing the visualisations and spout). to test the visualiser-side analysis and the sonifier side's reverse process
+
+3) Record the different test signals that I load into AVA's gui  (bypassing spout). to test the visualiser and the sonifier's reverse process.
+
+4) Record the different test signals that I load into AVA's gui with the spout sender connected to the spout receiver  (bypassing TD). to test the spout sender and the sonifier's reverse process.
+
+5) Record the different test signals that I load into AVA's gui with the full pipeline including TD to test TD.
+
+6) Record the different test signals that I load into AVA's gui with the full pipeline including TD and external audio in to test ava's audio in function.
+
+7) Record the different test signals that I load into AVA's gui with the full pipeline including TD and external audio out to test ava's audio out function.
+
+8) Record the different test signals that I load into AVA's gui with the full pipeline including TD and external audio in and out to test full pipeline. 
+
+So, let me know when the saving of AVA's wav recorder is fixed and tell me how it works and i will conduct the tests myself. 

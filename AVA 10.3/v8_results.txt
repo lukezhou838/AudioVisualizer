@@ -1,0 +1,6 @@
+1kHzReference: unknown format: 3 dB
+WhiteNoise: unknown format: 3 dB
+LowFreqSweep: unknown format: 3 dB
+StereoImaging: unknown format: 3 dB
+MultiToneClose: unknown format: 3 dB
+BeeMoved48k: unknown format: 3 dB

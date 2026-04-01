@@ -1,0 +1,28 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 20,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "vs2022-cuda",
+      "displayName": "VS2022 CUDA v13.0",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "toolset": "cuda=C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.0",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "vs2022-cuda-release",
+      "configurePreset": "vs2022-cuda",
+      "configuration": "Release"
+    }
+  ]
+}

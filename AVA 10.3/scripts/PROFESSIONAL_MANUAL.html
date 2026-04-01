@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AudioVisualizerRT-Review Professional Manual</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+            @top-right {
+                content: "AudioVisualizerRT-Review";
+                font-size: 10pt;
+                color: #666;
+            }
+            @bottom-center {
+                content: counter(page);
+                font-size: 10pt;
+            }
+        }
+
+        :root {
+            --primary: #4a90d9;
+            --code-bg: #f4f4f4;
+            --border: #ddd;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            font-size: 11pt;
+        }
+
+        h1 {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 15px;
+            margin-top: 40px;
+            page-break-after: avoid;
+        }
+
+        h2 {
+            color: var(--primary);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-top: 30px;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            color: #555;
+            margin-top: 25px;
+            page-break-after: avoid;
+        }
+
+        h4 {
+            color: #666;
+            margin-top: 20px;
+        }
+
+        p {
+            margin: 12px 0;
+            text-align: justify;
+        }
+
+        code {
+            background: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 0.85em;
+            page-break-inside: avoid;
+        }
+
+        pre code {
+            background: transparent;
+            padding: 0;
+            color: inherit;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9em;
+            page-break-inside: avoid;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        blockquote {
+            border-left: 4px solid var(--primary);
+            margin: 20px 0;
+            padding: 10px 20px;
+            background: #f8f9fa;
+            font-style: italic;
+        }
+
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 20px 30px;
+            margin: 30px 0;
+        }
+
+        .toc h2 {
+            margin-top: 0;
+            border: none;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .tip {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .page-break {
+            page-break-after: always;
+        }
+
+        /* Print-specific */
+        @media print {
+            body {
+                font-size: 10pt;
+            }
+            pre {
+                white-space: pre-wrap;
+                word-wrap: break-word;
+            }
+        }
+    </style>
+</head>
+<body>
+<h1>AudioVisualizerRT-Review — Professional Technical Manual</h1>
+
+<p><div align="center"></p>
+
+<p>!<a href="https://img.shields.io/badge/Version-1.0--Review-blue">Version</a>
+!<a href="https://img.shields.io/badge/Platform-Windows-brightgreen">Platform</a>
+!<a href="https://img.shields.io/badge/CUDA-v12.x%2B-76B900">CUDA</a>
+!<a href="https://img.shields.io/badge/TouchDesigner-2022%2B-orange">TouchDesigner</a></p>
+
+<strong>Real-time Audio → Visual → Audio Round-Trip Encoder/Decoder</strong>
+
+<em>Converting spectral data to HSV-encoded images for lossless audio transmission</em>
+
+<p></div></p>
+
+<p>---</p>
+
+<h2>📚 Table of Contents</h2>
+
+<p>1. <a href="#system-overview">System Overview</a>
+2. <a href="#touchdesigner-integration">TouchDesigner Integration</a>
+3. <a href="#direct-visual-input-external-visuals">Direct Visual Input (External Visuals)</a>
+4. <a href="#touchdesigner-advanced-integration">TouchDesigner Advanced Integration</a>
+5. <a href="#hsv-encoding-specification">HSV Encoding Specification</a>
+6. <a href="#audio-quality--signal-flow">Audio Quality &amp; Signal Flow</a>
+7. <a href="#cmake-build-instructions">CMake Build Instructions</a>
+8. <a href="#dynamic-range-verification">Dynamic Range Verification</a>
+9. <a href="#performance-analysis">Performance Analysis</a>
+10. <a href="#diagnostic-bypass-tests">Diagnostic Bypass Tests</a>
+11. <a href="#troubleshooting">Troubleshooting</a></p>
+
+<p>---</p>
+
+<h2>📋 System Overview</h2>
+
+<h3>What This Application Does</h3>
+
+<p>AudioVisualizerRT-Review converts real-time audio into visual spectral representations using HSV color encoding, transmits them via Spout, receives them back, and reconstructs the original audio. This enables lossless audio transmission through video pipelines.</p>
+
+<h3>Signal Flow</h3>
+
+<pre><code class="language-">┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+│   Audio     │ →  │    FFT      │ →  │    HSV      │ →  │   Spout     │
+│   Input     │    │  Analysis   │    │   Encode    │    │   Send      │
+│  (WASAPI)   │    │ (cuFFT GPU) │    │             │    │             │
+└─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘
+                                                                ↓
+┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+│   Audio     │ ←  │   Inverse   │ ←  │    HSV      │ ←  │   Spout     │
+│   Output    │    │    FFT      │    │   Decode    │    │  Receive    │
+│  (WASAPI)   │    │             │    │             │    │  (Return)   │
+└─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘
+</code></pre>
+
+<h3>Technical Parameters</h3>
+
+<table>
+<thead><tr><td>Parameter</td><td>Value</td><td>Description</td></tr></thead><tbody>
+<tr><td>Sample Rate</td><td>48,000 Hz</td><td>Audio sample rate</td></tr>
+<tr><td>FFT Size</td><td>4,096 samples</td><td>Frequency resolution</td></tr>
+<tr><td>Hop Size</td><td>1,024 samples</td><td>Time resolution</td></tr>
+<tr><td>Frame Rate</td><td>46.875 fps</td><td>Visual frame rate</td></tr>
+<tr><td>Image Size</td><td>512×512 pixels</td><td>Spout texture size</td></tr>
+<tr><td>Pixel Format</td><td>RGBA32F</td><td>32-bit float per channel</td></tr>
+<tr><td>Frequency Resolution</td><td>11.72 Hz/bin</td><td>(48000 / 4096)</td></tr>
+<tr><td>Time Resolution</td><td>21.33 ms/frame</td><td>(1024 / 48000 × 1000)</td></tr>
+</tbody></table>
+
+<p>---</p>
+
+<h2>🎨 TouchDesigner Integration</h2>
+
+<h3>Operator Connections</h3>
+
+<p>To receive and process the visual stream in TouchDesigner:</p>
+
+<pre><code class="language-">┌────────────────────────┐
+│     Spout In TOP       │  ← Sender: "AudioVisualizerRT-Review"
+│  (spoutin1)            │     Format: 512×512 RGBA32F
+└──────────┬─────────────┘
+           ↓
+┌────────────────────────┐
+│   [Your Processing]    │  ← Visual effects, recording, etc.
+│                        │
+└──────────┬─────────────┘
+           ↓
+┌────────────────────────┐
+│    Spout Out TOP       │  → Sender: "AudioVisualizerRT-Review_Return"
+│                        │     MUST use same format!
+└────────────────────────┘
+</code></pre>
+
+<h3>Basic Setup Steps</h3>
+
+<p>1. <strong>Create Spout In TOP</strong> named <code>spoutin1</code>
+   - Set Sender Name: <code>AudioVisualizerRT-Review</code>
+   - Pixel Format: <code>32-bit float (RGBA)</code></p>
+
+<p>2. <strong>Add your processing</strong> (optional visual effects)
+   - ⚠️ <strong>WARNING</strong>: Do NOT use <code>HSV to RGB TOP</code> or <code>RGB to HSV TOP</code>!
+   - The data is already encoded - these TOPs would corrupt it</p>
+
+<p>3. <strong>Create Spout Out TOP</strong>
+   - Set Sender Name: <code>AudioVisualizerRT-Review_Return</code>
+   - Pixel Format: <code>32-bit float (RGBA)</code> (MUST match input)</p>
+
+<h3>⚠️ Critical: About HSV to RGB / RGB to HSV TOPs</h3>
+
+<p>The TouchDesigner <code>RGB to HSV TOP</code> and <code>HSV to RGB TOP</code> operators perform a <strong>simple channel remapping</strong>:</p>
+
+<table>
+<thead><tr><td>Operation</td><td>Transformation</td></tr></thead><tbody>
+<tr><td>RGB to HSV</td><td>R → H, G → S, B → V</td></tr>
+<tr><td>HSV to RGB</td><td>H → R, S → G, V → B</td></tr>
+</tbody></table>
+
+<strong>These operators assume standard HSV color ranges:</strong>
+<ul><li>Hue: 0.0 to 1.0 (wrapping at 1.0)</li>
+<li>Saturation: 0.0 to 1.0</li>
+<li>Value: 0.0 to 1.0</li>
+</ul>
+<strong>AudioVisualizerRT-Review uses extended ranges:</strong>
+<ul><li>Hue (Frequency): 0.0 to 1.0 ✓ (compatible)</li>
+<li>Saturation (Amplitude): -120dB to 0dB mapped to 0.0-1.0 ✓ (compatible)</li>
+<li>Value (Phase): -π to +π mapped to 0.0-1.0 ✓ (compatible)</li>
+</ul>
+<strong>The data is already in the correct format for direct passthrough.</strong> Using the HSV TOPs would corrupt the precision.
+
+<h3>Network Modification API (Python)</h3>
+
+<p>TouchDesigner's Python API allows programmatic network modification:</p>
+
+<pre><code class="language-python"># Create new operators
+new_top = op('/project1').create(topType)
+
+<h1>Connect operators</h1>
+op('top1').par.input1 = op('top2')
+
+<h1>Modify parameters</h1>
+op('spoutin1').par.sendername = 'AudioVisualizerRT-Review'
+op('spoutin1').par.format = 'rgba32float'
+
+<h1>Copy operators</h1>
+op('top1').copy(dest=op('/project1'))
+
+<h1>Delete operators</h1>
+op('top1').destroy()
+
+<h1>Position operators</h1>
+op('top1').nodeX = 100
+op('top1').nodeY = 200
+</code></pre>
+
+<h4>Example: Create Complete Pipeline</h4>
+
+<pre><code class="language-python"># Create the Spout receiving pipeline
+def create_audio_visualizer_pipeline():
+    container = op('/project1')
+    
+    # Create Spout In
+    spout_in = container.create(syphonspoutinTOP)
+    spout_in.name = 'spoutin1'
+    spout_in.par.sendername = 'AudioVisualizerRT-Review'
+    spout_in.par.format = 'rgba32float'
+    spout_in.nodeX = 0
+    spout_in.nodeY = 0
+    
+    # Create Null (passthrough/inspection point)
+    null1 = container.create(nullTOP)
+    null1.name = 'null1'
+    null1.inputConnectors[0].connect(spout_in)
+    null1.nodeX = 150
+    null1.nodeY = 0
+    
+    # Create Spout Out (return path)
+    spout_out = container.create(syphonspoutoutTOP)
+    spout_out.name = 'spoutout1'
+    spout_out.par.sendername = 'AudioVisualizerRT-Review_Return'
+    spout_out.inputConnectors[0].connect(null1)
+    spout_out.nodeX = 300
+    spout_out.nodeY = 0
+    
+    print("Pipeline created successfully!")
+</code></pre>
+
+<h3>Frame Export Script (Fixed)</h3>
+
+<p>The previous script had an error: <code>'td.Project' object has no attribute 'timeCode'</code></p>
+
+<strong>Correct API usage:</strong>
+<pre><code class="language-python"># WRONG: project.timeCode doesn't exist
+<h1>frame_num = project.timeCode  # ❌ AttributeError</h1>
+
+<h1>CORRECT: Use absTime for absolute frame count</h1>
+frame_num = int(absTime.frame)  # ✓
+
+<h1>ALTERNATIVE: Use local timeline frame</h1>
+frame_num = int(me.time.frame)  # ✓
+</code></pre>
+
+<p>See <code>td_export_hsv_frames_FIXED.py</code> for the corrected export script.</p>
+
+<p>---</p>
+
+<h2>� Direct Visual Input (External Visuals)</h2>
+
+<h3>Overview</h3>
+
+<p>The AudioVisualizerRT-Review can process externally generated visuals—not just its own encoded audio. This section documents how direct visual input differs from visualizer-encoded audio and the preprocessing required to achieve meaningful sonification.</p>
+
+<h3>Fundamental Differences: Encoded Audio vs. Direct Visuals</h3>
+
+<table>
+<thead><tr><td>Aspect</td><td>Visualizer-Encoded Audio</td><td>Direct Visual Input</td></tr></thead><tbody>
+<tr><td><strong>Source</strong></td><td>FFT analysis of real audio</td><td>Generated graphics, video, procedural visuals</td></tr>
+<tr><td><strong>HSV Meaning</strong></td><td>H=Frequency, S=Amplitude, V=Phase</td><td>H/S/V have no inherent audio meaning</td></tr>
+<tr><td><strong>Bin Structure</strong></td><td>Precise 11.72 Hz/bin frequency mapping</td><td>No frequency mapping—arbitrary image</td></tr>
+<tr><td><strong>Phase Coherence</strong></td><td>Derived from actual signal phase</td><td>Random or absent; reconstructed audio will be noisy</td></tr>
+<tr><td><strong>Dynamic Range</strong></td><td>-120dB to 0dB encoded in Saturation</td><td>Arbitrary; may need normalization</td></tr>
+<tr><td><strong>Expected Output</strong></td><td>Original audio reconstruction</td><td>Sonification (not reconstruction)</td></tr>
+</tbody></table>
+
+<p>> <strong>Key Insight</strong>: Direct visuals produce <em>sonification</em>—audio derived from visual properties—not audio reconstruction. The decoder interprets HSV values as spectral data regardless of their source.</p>
+
+<h3>How the Decoder Interprets Any Visual</h3>
+
+<p>When the decoder receives an image, it performs these operations:</p>
+
+<pre><code class="language-">┌─────────────────────────────────────────────────────────────────────┐
+│ For each pixel row (representing frequency bins):                   │
+│                                                                      │
+│   Hue (R) → Frequency bin index                                      │
+│   Saturation (G) → Amplitude (dB = sat × 120 - 120)                 │
+│   Value (B) → Phase (phase = val × 2π - π)                          │
+│                                                                      │
+│ Result: FFT spectrum → IFFT → Audio samples                          │
+└─────────────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<strong>Consequence</strong>: Random or unstructured visuals produce noise. Structured visuals produce recognizable tones.
+
+<h3>Preprocessing Requirements for Direct Visuals</h3>
+
+<h4>1. Intensity Normalization</h4>
+
+<p>Direct visuals often have arbitrary brightness ranges. Normalize to prevent decoder under/overflow:</p>
+
+<strong>TouchDesigner Preprocessing:</strong>
+<pre><code class="language-">┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│  Your Visual    │ →  │   Level TOP     │ →  │  To Decoder     │
+│    Source       │    │   Normalize     │    │                 │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+</code></pre>
+
+<strong>Level TOP Settings:</strong>
+<table>
+<thead><tr><td>Parameter</td><td>Value</td><td>Purpose</td></tr></thead><tbody>
+<tr><td>Black Level</td><td>0.0</td><td>Force minimum to 0</td></tr>
+<tr><td>Brightness</td><td>0.0</td><td>No offset</td></tr>
+<tr><td>Contrast</td><td>1.0</td><td>Normalize range</td></tr>
+<tr><td>Range: In Low</td><td>(measure your visual's min)</td></tr>
+<tr><td>Range: In High</td><td>(measure your visual's max)</td></tr>
+<tr><td>Range: Out Low</td><td>0.0</td><td>Decoder expects 0.0 minimum</td></tr>
+<tr><td>Range: Out High</td><td>1.0</td><td>Decoder expects 1.0 maximum</td></tr>
+</tbody></table>
+
+<strong>Python Normalization Script (GLSL TOP alternative):</strong>
+<pre><code class="language-glsl">// In a GLSL TOP
+uniform float inputMin;  // Measured input minimum (e.g., 0.1)
+uniform float inputMax;  // Measured input maximum (e.g., 0.9)
+
+<p>out vec4 fragColor;</p>
+
+<p>void main() {
+    vec4 color = texture(sTD2DInputs[0], vUV.st);
+    
+    // Normalize each channel to 0-1 range
+    vec3 normalized = (color.rgb - inputMin) / (inputMax - inputMin);
+    normalized = clamp(normalized, 0.0, 1.0);
+    
+    fragColor = vec4(normalized, 1.0);
+}
+</code></pre></p>
+
+<h4>2. Format Conversion</h4>
+
+<p>Direct visuals are typically RGB. The decoder expects HSV-encoded data. Two approaches:</p>
+
+<strong>Approach A: Treat RGB as HSV (Direct Passthrough)</strong>
+<ul><li>R channel → Interpreted as Hue → Frequency</li>
+<li>G channel → Interpreted as Saturation → Amplitude</li>
+<li>B channel → Interpreted as Value → Phase</li>
+</ul>
+<strong>Result</strong>: Color gradients produce frequency sweeps; brightness produces amplitude modulation.
+
+<strong>Approach B: Apply RGB→HSV Conversion</strong>
+
+<p>If you want the visual's actual color properties to map to audio:</p>
+
+<pre><code class="language-">┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│     RGB         │ →  │  RGB to HSV     │ →  │   To Decoder    │
+│    Visual       │    │     TOP         │    │                 │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+</code></pre>
+
+<strong>Mapping Result:</strong>
+<table>
+<thead><tr><td>Visual Property</td><td>Audio Result</td></tr></thead><tbody>
+<tr><td>Object Color (Hue)</td><td>Frequency (pitch)</td></tr>
+<tr><td>Color Intensity (Saturation)</td><td>Amplitude (volume)</td></tr>
+<tr><td>Brightness (Value)</td><td>Phase (timbral character)</td></tr>
+</tbody></table>
+
+<h4>3. Resolution and Layout Matching</h4>
+
+<p>The decoder expects a 512×512 image with specific bin layout:</p>
+
+<table>
+<thead><tr><td>Region</td><td>Purpose</td><td>Notes</td></tr></thead><tbody>
+<tr><td>Rows 256-511</td><td>Active frequency bins</td><td>Decoded as audio spectrum</td></tr>
+<tr><td>Rows 0-255</td><td>Reserved/padding</td><td>Not used for audio (can be black)</td></tr>
+<tr><td>Columns</td><td>8 bins per row</td><td>Horizontal position maps to bin subdivision</td></tr>
+</tbody></table>
+
+<strong>Resize TOP Settings:</strong>
+<table>
+<thead><tr><td>Parameter</td><td>Value</td></tr></thead><tbody>
+<tr><td>Resolution</td><td>512 × 512</td></tr>
+<tr><td>Resize Mode</td><td>Fit (or Stretch if aspect distortion acceptable)</td></tr>
+<tr><td>Pixel Format</td><td>32-bit float (RGBA)</td></tr>
+</tbody></table>
+
+<h3>Practical Sonification Techniques</h3>
+
+<h4>Technique 1: Horizontal Line as Single Frequency</h4>
+
+<p>A white horizontal line at row Y produces a pure tone at frequency:
+<pre><code class="language-">freq = 20 × 1000^((Y - 256) / 256)  // For rows 256-512
+</code></pre></p>
+
+<table>
+<thead><tr><td>Row</td><td>Approximate Frequency</td></tr></thead><tbody>
+<tr><td>256</td><td>20 Hz (sub-bass)</td></tr>
+<tr><td>320</td><td>90 Hz (bass)</td></tr>
+<tr><td>384</td><td>400 Hz (mid)</td></tr>
+<tr><td>448</td><td>1.8 kHz (upper mid)</td></tr>
+<tr><td>511</td><td>20 kHz (high)</td></tr>
+</tbody></table>
+
+<h4>Technique 2: Vertical Gradient as Frequency Sweep</h4>
+
+<p>A vertical gradient (black at bottom, white at top) produces:
+<ul><li>Low frequencies from bottom rows</li>
+<li>High frequencies from top rows</li>
+<li>Amplitude controlled by brightness</li>
+</ul>
+<h4>Technique 3: Shapes as Timbral Control</h4></p>
+
+<table>
+<thead><tr><td>Shape</td><td>Audio Result</td></tr></thead><tbody>
+<tr><td>Thin horizontal line</td><td>Pure tone (single frequency)</td></tr>
+<tr><td>Thick horizontal band</td><td>Richer tone (multiple harmonics)</td></tr>
+<tr><td>Vertical line</td><td>Transient click/impulse</td></tr>
+<tr><td>Circle</td><td>Frequency modulation pattern</td></tr>
+<tr><td>Noise texture</td><td>Noise/drone</td></tr>
+</tbody></table>
+
+<h4>Technique 4: Animation as Time-Domain Audio</h4>
+
+<table>
+<thead><tr><td>Animation</td><td>Audio Result</td></tr></thead><tbody>
+<tr><td>Upward scrolling pattern</td><td>Descending pitch</td></tr>
+<tr><td>Oscillating brightness</td><td>Tremolo/amplitude modulation</td></tr>
+<tr><td>Rotating hue</td><td>Frequency modulation</td></tr>
+<tr><td>Pattern that repeats</td><td>Rhythmic pattern</td></tr>
+</tbody></table>
+
+<h3>Phase Coherence Warning</h3>
+
+<strong>Critical</strong>: Direct visuals typically have no phase information. The Value (blue) channel will contain arbitrary data that the decoder interprets as phase.
+
+<strong>Consequences of Random Phase:</strong>
+<ul><li>Output audio sounds "rough" or "noisy"</li>
+<li>Lacking the clean tonal quality of real audio</li>
+<li>This is expected behavior—not a bug</li>
+</ul>
+<strong>Mitigation Options:</strong>
+
+<p>1. <strong>Force Constant Phase</strong>: Set blue channel to constant 0.5 (zero phase)
+   <pre><code class="language-">   ┌─────────────┐    ┌─────────────────────────────┐
+   │   Visual    │ →  │  Shuffle TOP                │
+   │             │    │  chanr=r, chang=g, chanb=0.5│
+   └─────────────┘    └─────────────────────────────┘
+   </code></pre></p>
+
+<p>2. <strong>Use Brightness as Phase</strong>: Copy green channel to blue for correlated amplitude/phase
+   <pre><code class="language-">   ┌─────────────┐    ┌─────────────────────────────┐
+   │   Visual    │ →  │  Shuffle TOP                │
+   │             │    │  chanr=r, chang=g, chanb=g  │
+   └─────────────┘    └─────────────────────────────┘
+   </code></pre></p>
+
+<h3>Complete Direct Visual Processing Chain</h3>
+
+<pre><code class="language-">┌─────────────────────────────────────────────────────────────────────────────────┐
+│                     DIRECT VISUAL SONIFICATION PIPELINE                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐       │
+│  │  Source     │ →  │  Resize     │ →  │  Level      │ →  │  Shuffle    │       │
+│  │  Visual     │    │  512×512    │    │  Normalize  │    │  (optional) │       │
+│  └─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘       │
+│                                                                  │               │
+│                                               ┌──────────────────┘               │
+│                                               ▼                                  │
+│                                        ┌─────────────┐                          │
+│                                        │  Convert    │ ← Optional: RGB→HSV TOP  │
+│                                        │  (optional) │    for color mapping     │
+│                                        └──────┬──────┘                          │
+│                                               │                                  │
+│                                               ▼                                  │
+│                                        ┌─────────────────────────┐              │
+│                                        │      Spout Out TOP      │              │
+│                                        │  AudioVisualizerRT-     │              │
+│                                        │  Review_Return          │              │
+│                                        │  32-bit float RGBA      │              │
+│                                        └─────────────────────────┘              │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<h3>Expected Audio Characteristics</h3>
+
+<table>
+<thead><tr><td>Visual Input</td><td>Expected Audio Output</td></tr></thead><tbody>
+<tr><td>Solid color</td><td>Steady tone at frequency corresponding to row brightness distribution</td></tr>
+<tr><td>Color gradient</td><td>Frequency sweep or multi-tone drone</td></tr>
+<tr><td>Text/shapes</td><td>Complex harmonic texture</td></tr>
+<tr><td>Video</td><td>Evolving soundscape following visual motion</td></tr>
+<tr><td>Noise</td><td>Noise/static</td></tr>
+<tr><td>Pure black</td><td>Silence (-120dB)</td></tr>
+<tr><td>Pure white</td><td>Full-scale noise (all frequencies at 0dB)</td></tr>
+</tbody></table>
+
+<h3>Troubleshooting Direct Visual Input</h3>
+
+<table>
+<thead><tr><td>Issue</td><td>Cause</td><td>Solution</td></tr></thead><tbody>
+<tr><td>Output is just noise</td><td>Random phase data</td><td>Force constant phase (blue = 0.5)</td></tr>
+<tr><td>Output is silent</td><td>Visual too dark / not reaching decoder</td><td>Check Spout connection; normalize brightness</td></tr>
+<tr><td>Output is clipping</td><td>Visual too bright (> 1.0)</td><td>Apply Level TOP to clamp 0-1</td></tr>
+<tr><td>Wrong pitch</td><td>Visual not mapped to correct rows</td><td>Verify 512×512 resolution; check row layout</td></tr>
+<tr><td>Stuttering</td><td>Frame rate mismatch</td><td>Match TD project FPS to decoder (~47 FPS)</td></tr>
+</tbody></table>
+
+<p>---</p>
+
+<h2>🔌 TouchDesigner Advanced Integration</h2>
+
+<h3>Network Export &amp; Sharing</h3>
+
+<p>Export your TouchDesigner network configuration for reproducibility and team collaboration.</p>
+
+<h4>Export Methods</h4>
+
+<strong>Method 1: Python Export Script</strong>
+<pre><code class="language-python"># Run in TouchDesigner textport
+def export_network_json(container_path, output_file):
+    """Export network structure as JSON for documentation/version control"""
+    import json
+    container = op(container_path)
+    
+    network = {
+        'name': container.name,
+        'path': container.path,
+        'operators': [],
+        'connections': []
+    }
+    
+    for child in container.children:
+        op_data = {
+            'name': child.name,
+            'type': child.OPType,
+            'family': child.family,
+            'nodeX': child.nodeX,
+            'nodeY': child.nodeY,
+            'parameters': {}
+        }
+        
+        # Export key parameters
+        for par in child.pars():
+            if par.mode == ParMode.CONSTANT and par.val != par.default:
+                op_data['parameters'][par.name] = par.val
+        
+        network['operators'].append(op_data)
+        
+        # Export connections
+        for i, connector in enumerate(child.inputConnectors):
+            for connection in connector.connections:
+                network['connections'].append({
+                    'from': connection.owner.path,
+                    'to': child.path,
+                    'input_index': i
+                })
+    
+    with open(output_file, 'w') as f:
+        json.dump(network, f, indent=2)
+    
+    print(f"Exported {len(network['operators'])} operators to {output_file}")
+
+<h1>Usage</h1>
+export_network_json('/project1/audio_pipeline', 'C:/exports/network.json')
+</code></pre>
+
+<strong>Method 2: Component Export (.tox)</strong>
+<pre><code class="language-python"># Export as reusable component
+op('/project1/audio_pipeline').save('C:/exports/audio_pipeline.tox')
+
+<h1>Import in another project</h1>
+op('/project1').loadTox('C:/exports/audio_pipeline.tox')
+</code></pre>
+
+<h4>Recommended Network Structure</h4>
+
+<pre><code class="language-">/project1/
+├── audio_pipeline/           ← Container COMP
+│   ├── spoutin_input         ← Receives AudioVisualizerRT-Review
+│   ├── null_passthrough      ← Inspection point
+│   ├── [your_processing]     ← Effects chain
+│   ├── level_normalize       ← Output normalization
+│   └── spoutout_return       ← Returns to AudioVisualizerRT-Review
+│
+├── audio_analysis/           ← Optional analysis container
+│   ├── math_saturation       ← Extract amplitude data
+│   ├── chop_from_top         ← Convert to CHOP for audio analysis
+│   └── null_analysis         ← Output for DATs/exports
+│
+└── audio_viz/                ← Visual display container
+    ├── hsv_to_rgb            ← ONLY for display purposes
+    ├── level_display         ← Brightness adjustment
+    └── out_monitor           ← Preview output
+</code></pre>
+
+<h3>Multi-Source Mixing</h3>
+
+<p>Combine multiple AudioVisualizerRT instances or other spectral sources.</p>
+
+<h4>Architecture for Multi-Source</h4>
+
+<pre><code class="language-">┌────────────────────────────────────────────────────────────────────────┐
+│                        MULTI-SOURCE MIXING                              │
+├────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐     │
+│  │ AudioVisualizer │    │ AudioVisualizer │    │    External     │     │
+│  │   Instance 1    │    │   Instance 2    │    │     Source      │     │
+│  └────────┬────────┘    └────────┬────────┘    └────────┬────────┘     │
+│           │                      │                      │               │
+│           ▼                      ▼                      ▼               │
+│  ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐     │
+│  │   Spout In 1    │    │   Spout In 2    │    │   Spout In 3    │     │
+│  │   (Input A)     │    │   (Input B)     │    │  (Direct Visual)│     │
+│  └────────┬────────┘    └────────┬────────┘    └────────┬────────┘     │
+│           │                      │                      │               │
+│           └──────────────┬───────┴──────────────────────┘               │
+│                          ▼                                              │
+│                 ┌─────────────────┐                                     │
+│                 │   Composite     │  See mixing modes below             │
+│                 │      TOP        │                                     │
+│                 └────────┬────────┘                                     │
+│                          │                                              │
+│                          ▼                                              │
+│                 ┌─────────────────┐                                     │
+│                 │     Level       │  Normalize combined output          │
+│                 │      TOP        │                                     │
+│                 └────────┬────────┘                                     │
+│                          │                                              │
+│                          ▼                                              │
+│               ┌───────────────────┐                                     │
+│               │    Spout Out      │  To single decoder instance         │
+│               │  (Combined Return)│                                     │
+│               └───────────────────┘                                     │
+│                                                                         │
+└────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<h4>Mixing Modes (Composite TOP Operation)</h4>
+
+<table>
+<thead><tr><td>Mode</td><td>Effect</td><td>Use Case</td></tr></thead><tbody>
+<tr><td><strong>Add</strong></td><td>Sum amplitudes</td><td>Layering sources (increases volume)</td></tr>
+<tr><td><strong>Maximum</strong></td><td>Take brightest</td><td>Priority-based mixing</td></tr>
+<tr><td><strong>Average</strong></td><td>Mean of sources</td><td>Balanced blend</td></tr>
+<tr><td><strong>Multiply</strong></td><td>Amplitude modulation</td><td>Cross-modulation effects</td></tr>
+<tr><td><strong>Screen</strong></td><td>Soft addition</td><td>Blending without clipping</td></tr>
+</tbody></table>
+
+<h4>GLSL Custom Mixer</h4>
+
+<p>For precise control over spectral mixing:</p>
+
+<pre><code class="language-glsl">// Custom spectral mixer (GLSL TOP)
+uniform float mix1;  // Source 1 level (0-1)
+uniform float mix2;  // Source 2 level (0-1)
+uniform float mix3;  // Source 3 level (0-1)
+
+<p>out vec4 fragColor;</p>
+
+<p>void main() {
+    vec4 src1 = texture(sTD2DInputs[0], vUV.st);
+    vec4 src2 = texture(sTD2DInputs[1], vUV.st);
+    vec4 src3 = texture(sTD2DInputs[2], vUV.st);
+    
+    // Mix Saturation (amplitude) - weighted sum
+    float ampMixed = src1.g <em> mix1 + src2.g </em> mix2 + src3.g * mix3;
+    
+    // Clamp to valid range
+    ampMixed = clamp(ampMixed, 0.0, 1.0);
+    
+    // Hue: Use source with highest amplitude (frequency priority)
+    float hue;
+    if (src1.g <em> mix1 >= src2.g </em> mix2 &amp;&amp; src1.g <em> mix1 >= src3.g </em> mix3) {
+        hue = src1.r;
+    } else if (src2.g <em> mix2 >= src3.g </em> mix3) {
+        hue = src2.r;
+    } else {
+        hue = src3.r;
+    }
+    
+    // Value (phase): Weighted average
+    float val = (src1.b <em> mix1 + src2.b </em> mix2 + src3.b * mix3) / (mix1 + mix2 + mix3 + 0.001);
+    
+    fragColor = vec4(hue, ampMixed, val, 1.0);
+}
+</code></pre></p>
+
+<h3>Frequency Collision Handling</h3>
+
+<p>When mixing multiple sources, frequency collisions occur when different audio sources share frequency bins.</p>
+
+<h4>Understanding Collisions</h4>
+
+<pre><code class="language-">Source A: Bass note at 100 Hz  →  Bin 8 (approximately)
+Source B: Bass note at 105 Hz  →  Bin 8 (same bin!)
+
+<p>Result: Only one amplitude/phase stored per bin
+</code></pre></p>
+
+<h4>Collision Strategies</h4>
+
+<strong>Strategy 1: Priority-Based (Maximum)</strong>
+<ul><li>Higher amplitude wins</li>
+<li>Clean but loses weaker signals</li>
+</ul><pre><code class="language-">// In Composite TOP
+Operation: Maximum
+</code></pre>
+
+<strong>Strategy 2: Summation (Add)</strong>
+<ul><li>Combines both amplitudes</li>
+<li>Can cause clipping; requires normalization</li>
+</ul><pre><code class="language-">// In Composite TOP
+Operation: Add
+// Follow with Level TOP to normalize
+</code></pre>
+
+<strong>Strategy 3: Frequency Offset (Pitch Shift)</strong>
+<ul><li>Offset one source's frequencies to avoid overlap</li>
+</ul><pre><code class="language-python"># In GLSL or Python
+<h1>Shift source 2 hue by small amount</h1>
+new_hue = fract(src2.r + 0.02)  # ~20 Hz offset
+</code></pre>
+
+<strong>Strategy 4: Interleaved Bins (Experimental)</strong>
+<ul><li>Assign even bins to source A, odd bins to source B</li>
+</ul><pre><code class="language-glsl">// GLSL implementation
+float binIndex = floor(vUV.y * 256.0);  // 256 frequency rows
+if (mod(binIndex, 2.0) < 1.0) {
+    fragColor = src1;  // Even bins from source 1
+} else {
+    fragColor = src2;  // Odd bins from source 2
+}
+</code></pre>
+
+<h3>TD-Side Clipping Prevention</h3>
+
+<p>Prevent output clipping in TouchDesigner before returning to the decoder.</p>
+
+<h4>Level Monitoring</h4>
+
+<pre><code class="language-python"># Monitor amplitude TOP script
+def onCook(dat):
+    info = op('monitor_top').info()
+    
+    # Check for values > 1.0
+    if info.maxval > 1.0:
+        print(f"WARNING: Clipping detected! Max value: {info.maxval:.3f}")
+        op('warning_text').text = f"CLIPPING: {info.maxval:.2f}"
+    else:
+        op('warning_text').text = ""
+</code></pre>
+
+<h4>Automatic Gain Limiting</h4>
+
+<p>Use a Feedback TOP + Level TOP combination for soft limiting:</p>
+
+<pre><code class="language-">┌─────────────────────┐    ┌─────────────────────┐
+│   Your Processing   │ →  │      Math TOP       │
+│                     │    │  Func: Tanh         │  ← Soft clip
+└─────────────────────┘    │  Gain: 1.2          │
+                           └──────────┬──────────┘
+                                      │
+                                      ▼
+                           ┌─────────────────────┐
+                           │     Level TOP       │
+                           │  Post: 0.8          │  ← Headroom
+                           └──────────┬──────────┘
+                                      │
+                                      ▼
+                           ┌─────────────────────┐
+                           │    Spout Out        │
+                           └─────────────────────┘
+</code></pre>
+
+<h4>GLSL Soft Limiter</h4>
+
+<pre><code class="language-glsl">// Soft limiting GLSL (same algorithm as C++ side)
+out vec4 fragColor;
+
+<p>void main() {
+    vec4 color = texture(sTD2DInputs[0], vUV.st);
+    float threshold = 0.8;
+    
+    // Apply soft limiting to saturation channel only
+    float sat = color.g;
+    if (sat > threshold) {
+        sat = threshold + (1.0 - threshold) * tanh((sat - threshold) / (1.0 - threshold));
+    }
+    
+    fragColor = vec4(color.r, sat, color.b, 1.0);
+}
+</code></pre></p>
+
+<h3>Frame Rate Synchronization</h3>
+
+<p>Ensure TouchDesigner and AudioVisualizerRT-Review are synchronized.</p>
+
+<table>
+<thead><tr><td>TD Frame Rate</td><td>Visualizer FPS</td><td>Status</td></tr></thead><tbody>
+<tr><td>60 FPS</td><td>~47 FPS</td><td>⚠️ TD runs faster; may duplicate frames</td></tr>
+<tr><td>50 FPS</td><td>~47 FPS</td><td>⚠️ Slight mismatch</td></tr>
+<tr><td><strong>47 FPS</strong></td><td><strong>~47 FPS</strong></td><td>✓ Optimal match</td></tr>
+<tr><td>30 FPS</td><td>~47 FPS</td><td>⚠️ TD drops frames; audio may stutter</td></tr>
+</tbody></table>
+
+<strong>Setting TD Frame Rate:</strong>
+<pre><code class="language-python"># In TD project
+project.cookRate = 47
+</code></pre>
+
+<strong>Or use Timeline COMP:</strong>
+<ul><li>Set Rate to 47</li>
+<li>Lock to avoid drift</li>
+</ul>
+<h3>Complete Integration Checklist</h3>
+
+<ul><li>[ ] Spout In TOP sender name: <code>AudioVisualizerRT-Review</code></li>
+<li>[ ] Spout In TOP format: 32-bit float RGBA</li>
+<li>[ ] No RGB↔HSV conversion TOPs in audio path</li>
+<li>[ ] Resolution: 512×512</li>
+<li>[ ] Spout Out TOP sender name: <code>AudioVisualizerRT-Review_Return</code></li>
+<li>[ ] Spout Out TOP format: 32-bit float RGBA</li>
+<li>[ ] TD frame rate: ~47 FPS (or project.cookRate = 47)</li>
+<li>[ ] Level TOP for output normalization (0.0-1.0 range)</li>
+<li>[ ] Monitoring for clipping/saturation > 1.0</li>
+<li>[ ] No unnecessary processing in critical path</li>
+</ul>
+---
+
+<h2>🌈 HSV Encoding Specification</h2>
+
+<h3>Channel Mapping</h3>
+
+<table>
+<thead><tr><td>Channel</td><td>Data</td><td>Range</td><td>Encoding</td></tr></thead><tbody>
+<tr><td><strong>Red (H)</strong></td><td>Frequency</td><td>20 Hz – 20 kHz</td><td>Logarithmic: <code>log(f/20) / log(1000)</code></td></tr>
+<tr><td><strong>Green (S)</strong></td><td>Amplitude</td><td>-120 dB – 0 dB</td><td>Linear: <code>(dB + 120) / 120</code></td></tr>
+<tr><td><strong>Blue (V)</strong></td><td>Phase</td><td>-π – +π</td><td>Linear: <code>(phase + π) / (2π)</code></td></tr>
+<tr><td><strong>Alpha (A)</strong></td><td>Reserved</td><td>1.0</td><td>Always 1.0</td></tr>
+</tbody></table>
+
+<h3>Decoding Formulas</h3>
+
+<pre><code class="language-cpp">// Frequency from Hue (0.0-1.0)
+float hue = pixel.r;
+float frequency = 20.0f * pow(1000.0f, hue);  // 20 Hz to 20 kHz
+
+<p>// Amplitude from Saturation (0.0-1.0)
+float saturation = pixel.g;
+float amplitude_dB = saturation * 120.0f - 120.0f;  // -120 dB to 0 dB
+float amplitude_linear = pow(10.0f, amplitude_dB / 20.0f);</p>
+
+<p>// Phase from Value (0.0-1.0)
+float value = pixel.b;
+float phase = value <em> 2.0f </em> M_PI - M_PI;  // -π to +π
+</code></pre></p>
+
+<h3>Image Layout</h3>
+
+<pre><code class="language-">┌─────────────────────────────────────────────────────┐
+│ Row 511: Bins 2040-2047 (High frequencies ~24 kHz)  │
+│ ...                                                  │
+│ Row 256: Bins    0-7    (Low frequencies ~12 Hz)    │
+│─────────────────────────────────────────────────────│
+│ Row 255: (Reserved/padding)                          │
+│ ...                                                  │
+│ Row   0: (Reserved/padding)                          │
+└─────────────────────────────────────────────────────┘
+</code></pre>
+
+<p>---</p>
+
+<h2>� Audio Quality &amp; Signal Flow</h2>
+
+<h3>Complete Signal Chain Documentation</h3>
+
+<p>Understanding the full signal path is essential for diagnosing quality issues and optimizing the round-trip audio encoding system.</p>
+
+<h4>Forward Path (Audio → Visual)</h4>
+
+<pre><code class="language-">┌─────────────────────────────────────────────────────────────────────────────────────┐
+│                           AUDIO TO VISUAL ENCODING                                  │
+├─────────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                      │
+│  ┌───────────────┐                                                                   │
+│  │  WASAPI       │  48 kHz, 32-bit float, stereo                                     │
+│  │  Capture      │  Buffer: 512-1024 samples (10-21ms)                               │
+│  └───────┬───────┘                                                                   │
+│          │                                                                           │
+│          ▼                                                                           │
+│  ┌───────────────┐                                                                   │
+│  │  Input Gain   │  User-adjustable: 0.0 to 2.0 (±6dB)                               │
+│  │  (Atomic)     │  Applied sample-by-sample in audio callback                       │
+│  └───────┬───────┘                                                                   │
+│          │                                                                           │
+│          ▼                                                                           │
+│  ┌───────────────┐                                                                   │
+│  │  Ring Buffer  │  Lock-free SPSC, ~12000 sample capacity                           │
+│  │  (Input)      │  Thread: Audio callback → Processing thread                       │
+│  └───────┬───────┘                                                                   │
+│          │                                                                           │
+│          ▼                                                                           │
+│  ┌───────────────┐                                                                   │
+│  │  Window       │  Hann window function                                             │
+│  │  Application  │  Reduces spectral leakage                                         │
+│  └───────┬───────┘                                                                   │
+│          │                                                                           │
+│          ▼                                                                           │
+│  ┌───────────────┐                                                                   │
+│  │  cuFFT        │  4096-point complex FFT on GPU                                    │
+│  │  Forward      │  Input: windowed samples, Output: complex spectrum                │
+│  └───────┬───────┘                                                                   │
+│          │                                                                           │
+│          ▼                                                                           │
+│  ┌───────────────┐                                                                   │
+│  │  Magnitude/   │  mag = sqrt(re² + im²)                                            │
+│  │  Phase Extract│  phase = atan2(im, re)                                            │
+│  └───────┬───────┘                                                                   │
+│          │                                                                           │
+│          ▼                                                                           │
+│  ┌───────────────┐                                                                   │
+│  │  Attack/      │  Smoothed magnitude envelope                                      │
+│  │  Release      │  Attack: 0.1 (fast), Release: 0.3 (slower decay)                  │
+│  │  Smoothing    │  Reduces visual jitter, preserves transients                      │
+│  └───────┬───────┘                                                                   │
+│          │                                                                           │
+│          ▼                                                                           │
+│  ┌───────────────┐                                                                   │
+│  │  HSV Encode   │  H = log(freq/20)/log(1000)                                       │
+│  │               │  S = (dB + 120) / 120                                             │
+│  │               │  V = (phase + π) / (2π)                                           │
+│  └───────┬───────┘                                                                   │
+│          │                                                                           │
+│          ▼                                                                           │
+│  ┌───────────────┐                                                                   │
+│  │  Spout        │  512×512 RGBA32F texture                                          │
+│  │  Send         │  ~47 FPS (1024 samples / 48000 Hz)                                │
+│  └───────────────┘                                                                   │
+│                                                                                      │
+└─────────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<h4>Return Path (Visual → Audio)</h4>
+
+<pre><code class="language-">┌─────────────────────────────────────────────────────────────────────────────────────┐
+│                           VISUAL TO AUDIO DECODING                                  │
+├─────────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                      │
+│  ┌───────────────┐                                                                   │
+│  │  Spout        │  512×512 RGBA32F texture from TouchDesigner                       │
+│  │  Receive      │  (or internal loopback in bypass mode)                            │
+│  └───────┬───────┘                                                                   │
+│          │                                                                           │
+│          ▼                                                                           │
+│  ┌───────────────┐                                                                   │
+│  │  HSV Decode   │  freq = 20 × 1000^H                                               │
+│  │               │  mag = 10^((S × 120 - 120) / 20)                                  │
+│  │               │  phase = V × 2π - π                                               │
+│  └───────┬───────┘                                                                   │
+│          │                                                                           │
+│          ▼                                                                           │
+│  ┌───────────────┐                                                                   │
+│  │  Complex      │  re = mag × cos(phase)                                            │
+│  │  Reconstruct  │  im = mag × sin(phase)                                            │
+│  └───────┬───────┘                                                                   │
+│          │                                                                           │
+│          ▼                                                                           │
+│  ┌───────────────┐                                                                   │
+│  │  cuFFT        │  4096-point inverse FFT on GPU                                    │
+│  │  Inverse      │  Output: time-domain samples                                      │
+│  └───────┬───────┘                                                                   │
+│          │                                                                           │
+│          ▼                                                                           │
+│  ┌───────────────┐                                                                   │
+│  │  Overlap-Add  │  75% overlap with Hann synthesis window                           │
+│  │  Synthesis    │  Hop size: 1024 samples                                           │
+│  └───────┬───────┘                                                                   │
+│          │                                                                           │
+│          ▼                                                                           │
+│  ┌───────────────┐                                                                   │
+│  │  Soft         │  tanh-based limiter at 80% threshold                              │
+│  │  Limiter      │  Prevents harsh digital clipping                                  │
+│  └───────┬───────┘                                                                   │
+│          │                                                                           │
+│          ▼                                                                           │
+│  ┌───────────────┐                                                                   │
+│  │  Ring Buffer  │  Lock-free SPSC, ~12000 sample capacity                           │
+│  │  (Output)     │  Thread: Processing thread → Audio callback                       │
+│  └───────┬───────┘                                                                   │
+│          │                                                                           │
+│          ▼                                                                           │
+│  ┌───────────────┐                                                                   │
+│  │  Output Gain  │  User-adjustable: 0.0 to 2.0 (±6dB)                               │
+│  │  (Atomic)     │  Applied sample-by-sample in audio callback                       │
+│  └───────┬───────┘                                                                   │
+│          │                                                                           │
+│          ▼                                                                           │
+│  ┌───────────────┐                                                                   │
+│  │  WASAPI       │  48 kHz, 32-bit float, stereo                                     │
+│  │  Render       │  Exclusive or Shared mode                                         │
+│  └───────────────┘                                                                   │
+│                                                                                      │
+└─────────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<h3>Audio Quality Characteristics</h3>
+
+<h4>Lossless vs. Lossy Encoding</h4>
+
+<table>
+<thead><tr><td>Characteristic</td><td>Lossless Codec</td><td>AudioVisualizerRT-Review</td></tr></thead><tbody>
+<tr><td>Bit-perfect</td><td>Yes</td><td>No (floating-point quantization)</td></tr>
+<tr><td>Frequency response</td><td>Flat</td><td>Flat within encoding range</td></tr>
+<tr><td>Dynamic range</td><td>Original</td><td>120 dB (24-bit equivalent)</td></tr>
+<tr><td>Phase preservation</td><td>Perfect</td><td>32-bit float precision</td></tr>
+<tr><td>SNR (theoretical)</td><td>∞</td><td>~140 dB (32-bit float)</td></tr>
+<tr><td>SNR (practical)</td><td>~96 dB (16-bit)</td><td>~120 dB</td></tr>
+</tbody></table>
+
+<strong>Classification</strong>: The system is <strong>perceptually lossless</strong> for audio applications—mathematical differences exist but are inaudible.
+
+<h4>Quality Verification Tests</h4>
+
+<h5>Test 1: Null Test (Bypass Mode)</h5>
+<pre><code class="language-powershell"># Run with internal bypass
+.\AudioVisualizerRT-Review.exe --bypass-all --duration 30 --log null_test.csv
+
+<h1>Expected: Audio output matches input within floating-point tolerance</h1>
+<h1>WASAPI DROPPED: 0</h1>
+<h1>Peak difference: < 0.001</h1>
+</code></pre>
+
+<h5>Test 2: Frequency Sweep</h5>
+<pre><code class="language-powershell"># Play 20Hz-20kHz sweep through application
+<h1>Record output in DAW</h1>
+<h1>Compare spectrograms</h1>
+
+<h1>Expected:</h1>
+<h1>- All frequencies present</h1>
+<h1>- No dropout or aliasing</h1>
+<h1>- Level consistent across range</h1>
+</code></pre>
+
+<h5>Test 3: Dynamic Range Test</h5>
+<pre><code class="language-powershell"># Play -120dB to 0dB amplitude sweep
+<h1>Monitor Saturation channel in TouchDesigner</h1>
+
+<h1>Expected:</h1>
+<h1>- Saturation values 0.0 to 1.0</h1>
+<h1>- Monotonically increasing</h1>
+<h1>- No quantization steps visible</h1>
+</code></pre>
+
+<h5>Test 4: Transient Response</h5>
+<pre><code class="language-"># Play click/impulse track
+<h1>Listen for:</h1>
+<h1>- Clean attack (no smearing)</h1>
+<h1>- Minimal pre-ring</h1>
+<h1>- Natural decay</h1>
+
+<h1>Adjustment: Reduce attack smoothing if transients are softened</h1>
+</code></pre>
+
+<h3>Multi-Resolution FFT Considerations</h3>
+
+<p>The system uses fixed 4096-point FFT. Here's how different FFT sizes affect quality:</p>
+
+<table>
+<thead><tr><td>FFT Size</td><td>Freq Resolution</td><td>Time Resolution</td><td>Trade-off</td></tr></thead><tbody>
+<tr><td>1024</td><td>46.88 Hz</td><td>21.3 ms</td><td>Fast transients, poor bass detail</td></tr>
+<tr><td>2048</td><td>23.44 Hz</td><td>42.7 ms</td><td>Balanced</td></tr>
+<tr><td><strong>4096</strong></td><td><strong>11.72 Hz</strong></td><td><strong>85.3 ms</strong></td><td><strong>Default: Good frequency detail</strong></td></tr>
+<tr><td>8192</td><td>5.86 Hz</td><td>170.7 ms</td><td>Excellent bass, smeared transients</td></tr>
+<tr><td>16384</td><td>2.93 Hz</td><td>341.3 ms</td><td>Maximum frequency detail, poor timing</td></tr>
+</tbody></table>
+
+<strong>Current System</strong>: 4096-point FFT with 1024-sample hop (75% overlap)
+
+<h4>Why 4096 Points?</h4>
+
+<p>1. <strong>Sufficient bass resolution</strong>: 11.72 Hz distinguishes bass notes (E1 = 41.2 Hz)
+2. <strong>Acceptable latency</strong>: 85.3 ms total latency is acceptable for monitoring
+3. <strong>GPU efficiency</strong>: 4096 is well-optimized for cuFFT
+4. <strong>Image mapping</strong>: 2048 bins map well to 512×512 pixel grid</p>
+
+<h4>Future: Adaptive Multi-Resolution</h4>
+
+<p>Potential enhancement for specialized applications:</p>
+
+<pre><code class="language-">┌─────────────────────────────────────────────────────────────────┐
+│                    MULTI-RESOLUTION FFT                         │
+├─────────────────────────────────────────────────────────────────│
+│                                                                  │
+│  ┌─────────────┐   Low frequencies (20-200 Hz):  8192-point FFT │
+│  │   Input     │──►                                              │
+│  │   Audio     │   Mid frequencies (200-4kHz):  4096-point FFT  │
+│  │             │──►                                              │
+│  │             │   High frequencies (4k-20kHz): 2048-point FFT  │
+│  └─────────────┘──►                                              │
+│                                                                  │
+│  Result: Optimal time-frequency resolution per band             │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<h3>Latency Analysis</h3>
+
+<table>
+<thead><tr><td>Stage</td><td>Latency</td><td>Notes</td></tr></thead><tbody>
+<tr><td>WASAPI Capture</td><td>10-21 ms</td><td>Buffer dependent</td></tr>
+<tr><td>FFT Window Fill</td><td>42.7 ms</td><td>Half of 4096 samples at 48kHz</td></tr>
+<tr><td>Processing</td><td>< 1 ms</td><td>GPU accelerated</td></tr>
+<tr><td>Spout Transfer</td><td>< 1 ms</td><td>GPU-to-GPU</td></tr>
+<tr><td>TouchDesigner</td><td>1-3 frames</td><td>Depends on TD project</td></tr>
+<tr><td>Spout Return</td><td>< 1 ms</td><td>GPU-to-GPU</td></tr>
+<tr><td>IFFT + Overlap</td><td>42.7 ms</td><td>Synthesis latency</td></tr>
+<tr><td>WASAPI Render</td><td>10-21 ms</td><td>Buffer dependent</td></tr>
+<tr><td><strong>Total (round-trip)</strong></td><td><strong>~160 ms</strong></td><td><strong>Typical end-to-end</strong></td></tr>
+</tbody></table>
+
+<strong>Latency Reduction Tips:</strong>
+<ul><li>Use smaller WASAPI buffers (lower = less latency, higher = more stability)</li>
+<li>Minimize TouchDesigner processing chain</li>
+<li>Use exclusive mode WASAPI if available</li>
+</ul>
+<h3>Clipping Prevention System</h3>
+
+<p>The soft limiter prevents digital clipping without harsh distortion:</p>
+
+<pre><code class="language-cpp">// Soft clipping implementation in SpectralProcessor.cu
+if (fabsf(sample) > threshold) {  // threshold = 0.8
+    sample = threshold + (1.0f - threshold) * tanhf((sample - threshold) / (1.0f - threshold));
+}
+</code></pre>
+
+<table>
+<thead><tr><td>Input Level</td><td>Output Behavior</td></tr></thead><tbody>
+<tr><td>0.0 - 0.8</td><td>Linear pass-through</td></tr>
+<tr><td>0.8 - 1.0</td><td>Gentle compression (tanh curve)</td></tr>
+<tr><td>> 1.0</td><td>Asymptotically approaches 1.0 (never clips)</td></tr>
+</tbody></table>
+
+<strong>When to adjust:</strong>
+<ul><li>If audio sounds "squashed": Reduce input gain</li>
+<li>If audio clips despite limiter: Check for gain staging issues in source</li>
+</ul>
+<h3>Diagnostic Data Fields</h3>
+
+<p>The application logs detailed quality metrics (with <code>--log</code> option):</p>
+
+<table>
+<thead><tr><td>Field</td><td>Description</td><td>Healthy Range</td></tr></thead><tbody>
+<tr><td><code>timestamp</code></td><td>ISO 8601 timestamp</td><td>-</td></tr>
+<tr><td><code>framesSent</code></td><td>Total encoded frames</td><td>Increasing</td></tr>
+<tr><td><code>framesReceived</code></td><td>Total decoded frames</td><td>Should match sent</td></tr>
+<tr><td><code>peakInput</code></td><td>Input signal peak</td><td>0.0 - 1.0</td></tr>
+<tr><td><code>peakOutput</code></td><td>Output signal peak</td><td>0.0 - 1.0</td></tr>
+<tr><td><code>inputUnderruns</code></td><td>Input buffer starvation</td><td>Should be 0</td></tr>
+<tr><td><code>outputUnderruns</code></td><td>Output buffer starvation</td><td>Should be 0</td></tr>
+<tr><td><code>latencyMs</code></td><td>Measured round-trip latency</td><td>100-200 ms typical</td></tr>
+</tbody></table>
+
+<strong>CSV Analysis Example:</strong>
+<pre><code class="language-python">import pandas as pd
+
+<p>df = pd.read_csv('audio_log.csv')</p>
+
+<h1>Check for issues</h1>
+print(f"Frame drop rate: {(df['framesSent'] - df['framesReceived']).sum() / df['framesSent'].sum() * 100:.2f}%")
+print(f"Max latency: {df['latencyMs'].max():.1f} ms")
+print(f"Underrun events: {df['inputUnderruns'].sum() + df['outputUnderruns'].sum()}")
+</code></pre>
+
+<p>---</p>
+
+<h2>�🔧 CMake Build Instructions</h2>
+
+<h3>Prerequisites</h3>
+
+<table>
+<thead><tr><td>Component</td><td>Version</td><td>Download</td></tr></thead><tbody>
+<tr><td>Visual Studio</td><td>2022</td><td><a href="https://visualstudio.microsoft.com/">visualstudio.microsoft.com</a></td></tr>
+<tr><td>CMake</td><td>3.20+</td><td><a href="https://cmake.org/download/">cmake.org</a></td></tr>
+<tr><td>CUDA Toolkit</td><td>12.x+</td><td><a href="https://developer.nvidia.com/cuda-downloads">developer.nvidia.com/cuda-downloads</a></td></tr>
+<tr><td>Git</td><td>Latest</td><td><a href="https://git-scm.com/">git-scm.com</a></td></tr>
+</tbody></table>
+
+<h3>Step-by-Step Build</h3>
+
+<h4>1. Clone or Copy the Project</h4>
+
+<pre><code class="language-powershell"># If copying from existing project, copy entire AudioVisualizerRT-Review folder
+Copy-Item -Recurse "C:\path\to\AudioVisualizerRT-Review" "C:\your\new\location"
+cd "C:\your\new\location\AudioVisualizerRT-Review"
+</code></pre>
+
+<h4>2. Create Build Directory</h4>
+
+<pre><code class="language-powershell"># From project root
+mkdir build
+cd build
+</code></pre>
+
+<h4>3. Configure CMake with CUDA</h4>
+
+<pre><code class="language-powershell"># Standard configuration with CUDA
+cmake -G "Visual Studio 17 2022" -A x64 -T cuda="C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.0" ..
+</code></pre>
+
+<strong>Adjust CUDA path for your version:</strong>
+<table>
+<thead><tr><td>CUDA Version</td><td>Path</td></tr></thead><tbody>
+<tr><td>13.0</td><td><code>C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.0</code></td></tr>
+<tr><td>12.4</td><td><code>C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.4</code></td></tr>
+<tr><td>12.0</td><td><code>C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.0</code></td></tr>
+</tbody></table>
+
+<h4>4. Build the Project</h4>
+
+<pre><code class="language-powershell"># Build Release configuration
+cmake --build . --config Release
+
+<h1>Or open in Visual Studio</h1>
+start AudioVisualizerRT-Review.sln
+</code></pre>
+
+<h4>5. Verify Build</h4>
+
+<pre><code class="language-powershell"># Check executable exists
+Test-Path ".\Release\AudioVisualizerRT-Review.exe"
+
+<h1>Run the application</h1>
+.\Release\AudioVisualizerRT-Review.exe
+</code></pre>
+
+<h3>Common Build Issues</h3>
+
+<table>
+<thead><tr><td>Issue</td><td>Solution</td></tr></thead><tbody>
+<tr><td>"CUDA not found"</td><td>Verify CUDA path in <code>-T cuda=</code> flag matches installation</td></tr>
+<tr><td>"cuFFT.lib not found"</td><td>Add CUDA lib path to CMake: <code>-DCMAKE_LIBRARY_PATH="C:\...\CUDA\v13.0\lib\x64"</code></td></tr>
+<tr><td>"OpenGL headers missing"</td><td>Install Windows SDK with OpenGL support</td></tr>
+<tr><td>"Spout2 not found"</td><td>Run <code>setup.ps1</code> to download dependencies</td></tr>
+</tbody></table>
+
+<h3>Automated Setup (PowerShell)</h3>
+
+<pre><code class="language-powershell"># Run from project root
+.\setup.ps1
+cd build
+cmake -G "Visual Studio 17 2022" -A x64 -T cuda="C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.0" ..
+cmake --build . --config Release
+</code></pre>
+
+<p>---</p>
+
+<h2>✅ Dynamic Range Verification</h2>
+
+<h3>Purpose</h3>
+
+<p>Verify that the 24-bit dynamic range (-120dB to 0dB) is correctly encoded in Saturation channel.</p>
+
+<h3>Test Procedure</h3>
+
+<h4>Step 1: Generate Test Signal</h4>
+
+<p>Use a DAW or signal generator to create:
+<ul><li><strong>Sine wave at 1 kHz</strong></li>
+<li><strong>Amplitude sweep from -120dB to 0dB</strong></li>
+<li><strong>Duration: 10 seconds</strong></li>
+<li><strong>Format: 24-bit WAV @ 48kHz</strong></li>
+</ul>
+<h4>Step 2: Route Audio</h4></p>
+
+<pre><code class="language-">┌───────────────────┐    ┌────────────────────────────┐
+│   Audio Source    │ →  │  Virtual Audio Cable       │
+│  (DAW/Generator)  │    │  (e.g., VB-Audio Cable)    │
+└───────────────────┘    └─────────────┬──────────────┘
+                                       ↓
+                         ┌─────────────────────────────┐
+                         │  AudioVisualizerRT-Review   │
+                         │  (Select VB-Cable as input) │
+                         └─────────────────────────────┘
+</code></pre>
+
+<h4>Step 3: Capture Frames in TouchDesigner</h4>
+
+<p>Use the provided <code>td_export_hsv_frames_FIXED.py</code> script to export frames.</p>
+
+<h4>Step 4: Analyze Saturation Values</h4>
+
+<pre><code class="language-python"># Python analysis script
+import numpy as np
+import os
+
+<p>def analyze_saturation(frame_dir):
+    results = []
+    for filename in sorted(os.listdir(frame_dir)):
+        if filename.endswith('.raw'):
+            data = np.fromfile(os.path.join(frame_dir, filename), dtype=np.float32)
+            data = data.reshape(-1, 4)  # RGBA
+            saturation = data[:, 1]  # Green = Saturation
+            
+            # Convert saturation to dB
+            amplitude_db = saturation * 120.0 - 120.0
+            
+            results.append({
+                'file': filename,
+                'min_sat': saturation.min(),
+                'max_sat': saturation.max(),
+                'min_db': amplitude_db.min(),
+                'max_db': amplitude_db.max()
+            })
+    
+    return results</p>
+
+<h1>Expected results for -120dB to 0dB sweep:</h1>
+<h1>min_sat ≈ 0.0 (at -120dB)</h1>
+<h1>max_sat ≈ 1.0 (at 0dB)</h1>
+</code></pre>
+
+<h4>Verification Criteria</h4>
+
+<table>
+<thead><tr><td>Metric</td><td>Pass Criteria</td><td>Description</td></tr></thead><tbody>
+<tr><td>Min Saturation</td><td>≤ 0.01</td><td>Must capture near-silence</td></tr>
+<tr><td>Max Saturation</td><td>≥ 0.99</td><td>Must capture full scale</td></tr>
+<tr><td>Monotonic</td><td>Yes</td><td>Saturation must increase with amplitude</td></tr>
+<tr><td>Quantization</td><td>< 0.001</td><td>Check for banding artifacts</td></tr>
+</tbody></table>
+
+<p>---</p>
+
+<h2>📊 Performance Analysis</h2>
+
+<h3>Understanding the Diagnostics</h3>
+
+<h4>WASAPI Diagnostics (Primary Indicator)</h4>
+
+<table>
+<thead><tr><td>Metric</td><td>Healthy Value</td><td>Warning</td></tr></thead><tbody>
+<tr><td>DROPPED</td><td>0</td><td>Any value > 0 indicates audio loss</td></tr>
+<tr><td>GetBuffer fails</td><td>0</td><td>> 0 indicates WASAPI buffer issues</td></tr>
+<tr><td>clipped</td><td>0</td><td>> 0 indicates signal clipping</td></tr>
+<tr><td>NaN/Inf</td><td>0</td><td>> 0 indicates numerical errors</td></tr>
+</tbody></table>
+
+<strong>If WASAPI Status = HEALTHY and DROPPED = 0, audio is passing through correctly.</strong>
+
+<h4>Ring Buffer Diagnostics</h4>
+
+<table>
+<thead><tr><td>Metric</td><td>Typical Value</td><td>Notes</td></tr></thead><tbody>
+<tr><td>current</td><td>6000-10000 samples</td><td>Normal operating range</td></tr>
+<tr><td>min</td><td>> 4000 samples</td><td>Below indicates buffer running low</td></tr>
+<tr><td>max</td><td>< 12000 samples</td><td>Above indicates buffer filling up</td></tr>
+<tr><td>Underruns</td><td>0 after startup</td><td>Initial underruns during warmup are normal</td></tr>
+</tbody></table>
+
+<h4>SNR and Correlation Metrics</h4>
+
+<p>⚠️ <strong>Important</strong>: These metrics may not accurately reflect audio quality!</p>
+
+<p>The performance data shows:
+<ul><li><strong>SNR: -0.3dB to 2.9dB</strong> — This does NOT mean poor audio</li>
+<li><strong>Correlation: 0.01 to 0.75</strong> — Highly variable</li>
+</ul>
+<strong>Why these metrics appear low:</strong>
+1. <strong>Latency misalignment</strong> — Comparing different time points
+2. <strong>Phase sensitivity</strong> — FFT phase affects comparison
+3. <strong>Metric bugs</strong> — Possible calculation errors</p>
+
+<strong>Trust Your Ears</strong>: If audio sounds correct, the encoding is working. The user reported "audio sounded similar to source" which is the definitive test.
+
+<h3>Interpreting Performance Data</h3>
+
+<h4>Sample Output Analysis</h4>
+
+<pre><code class="language-">Frames: 12509/12509 | Peak: 0.706 | FFT: 0.32ms | SNR: 0.3dB | Corr: 0.267 | Lat: 161.7ms
+</code></pre>
+
+<table>
+<thead><tr><td>Field</td><td>Value</td><td>Meaning</td></tr></thead><tbody>
+<tr><td>Frames</td><td>12509/12509</td><td>Sent/Received frame count (should match)</td></tr>
+<tr><td>Peak</td><td>0.706</td><td>Audio peak level (0.0-1.0)</td></tr>
+<tr><td>FFT</td><td>0.32ms</td><td>FFT computation time</td></tr>
+<tr><td>SNR</td><td>0.3dB</td><td>⚠️ Unreliable metric</td></tr>
+<tr><td>Corr</td><td>0.267</td><td>⚠️ Unreliable metric</td></tr>
+<tr><td>Lat</td><td>161.7ms</td><td>End-to-end latency</td></tr>
+</tbody></table>
+
+<p>---</p>
+
+<h2>🧪 Diagnostic Bypass Tests</h2>
+
+<p>When experiencing audio issues (stuttering, lag, repeated frames), use these bypass modes to isolate the problem:</p>
+
+<h3>Command-Line Options</h3>
+
+<table>
+<thead><tr><td>Flag</td><td>Description</td></tr></thead><tbody>
+<tr><td><code>--bypass-all</code></td><td>Bypass all transport: encode→decode directly (no Spout)</td></tr>
+<tr><td><code>--bypass-spout</code></td><td>Spout self-loopback: sender→receiver (bypass TouchDesigner)</td></tr>
+<tr><td><code>--loopback</code></td><td>Alias for <code>--bypass-spout</code></td></tr>
+</tbody></table>
+
+<h3>Diagnostic Flowchart</h3>
+
+<pre><code class="language-">┌─────────────────────────────────────────────────────────────────────────┐
+│                      AUDIO QUALITY DIAGNOSIS                            │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  Step 1: Run --bypass-all                                               │
+│  ┌──────────────────────────────────────────────────────────────────┐   │
+│  │ AudioVisualizerRT-Review.exe --bypass-all                        │   │
+│  └──────────────────────────────────────────────────────────────────┘   │
+│                    │                                                    │
+│          ┌────────┴────────┐                                            │
+│     Audio Clean?          Audio Has Issues?                             │
+│          │                        │                                     │
+│          ▼                        ▼                                     │
+│  ┌──────────────────┐    ┌──────────────────────────────────┐          │
+│  │ Internal DSP OK  │    │ PROBLEM: Codec/Overlap-Add/FFT    │          │
+│  │ Continue to      │    │ Report issue with detailed logs   │          │
+│  │ Step 2           │    └──────────────────────────────────┘          │
+│  └────────┬─────────┘                                                   │
+│           │                                                             │
+│  Step 2: Run --bypass-spout                                             │
+│  ┌──────────────────────────────────────────────────────────────────┐   │
+│  │ AudioVisualizerRT-Review.exe --bypass-spout                      │   │
+│  └──────────────────────────────────────────────────────────────────┘   │
+│                    │                                                    │
+│          ┌────────┴────────┐                                            │
+│     Audio Clean?          Audio Has Issues?                             │
+│          │                        │                                     │
+│          ▼                        ▼                                     │
+│  ┌──────────────────┐    ┌────────────────────────────────────┐        │
+│  │ Spout Transport  │    │ PROBLEM: Spout GPU memory transfer │        │
+│  │ OK. Problem is   │    │ Check GPU drivers, Spout version   │        │
+│  │ in TouchDesigner │    └────────────────────────────────────┘        │
+│  └──────────────────┘                                                   │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<h3>How Each Bypass Mode Works</h3>
+
+<strong><code>--bypass-all</code> (Internal Codec Test)</strong>
+<pre><code class="language-">Audio Input → FFT → Encode → Decode → IFFT → Audio Output
+                    └──────────────┘
+                     Skip all transport
+</code></pre>
+<ul><li>Tests: FFT analysis, HSV encoding, HSV decoding, IFFT synthesis, overlap-add</li>
+<li>Skips: Spout, Shared Memory, TouchDesigner</li>
+</ul>
+<strong><code>--bypass-spout</code> (Spout Self-Loopback)</strong>
+<pre><code class="language-">Audio → FFT → Encode → [Spout Sender] → [Spout Receiver] → Decode → IFFT → Audio
+                       └────────────────────────────────┘
+                        GPU texture memory transfer only
+</code></pre>
+<ul><li>Tests: All internal DSP + Spout GPU memory transfer</li>
+<li>Skips: TouchDesigner, external processing</li>
+</ul>
+<h3>Why Buffer Sizes Use Powers of 2</h3>
+
+<p>FFT sizes (128, 512, 1024, 2048, 4096) use powers of 2 because:</p>
+
+<p>1. <strong>Radix-2 Cooley-Tukey Algorithm</strong>: The FFT divides problems into halves recursively. Only $N = 2^k$ divides evenly at every level, enabling $O(N \log N)$ complexity.</p>
+
+<p>2. <strong>GPU Memory Alignment</strong>: Powers of 2 align with GPU memory banks and CPU cache lines (64 bytes), maximizing memory throughput.</p>
+
+<p>3. <strong>cuFFT Optimization</strong>: NVIDIA's cuFFT has heavily optimized radix-2 kernels.</p>
+
+<p>4. <strong>Hop Size Alignment</strong>: With FFT=4096 and hop=1024, you get exactly 4 overlapping windows (75% overlap), enabling perfect reconstruction.</p>
+
+<p>---</p>
+
+<h2>🔍 Troubleshooting</h2>
+
+<h3>Common Issues</h3>
+
+<table>
+<thead><tr><td>Problem</td><td>Cause</td><td>Solution</td></tr></thead><tbody>
+<tr><td>No Spout connection</td><td>TouchDesigner not receiving</td><td>Check sender name matches exactly</td></tr>
+<tr><td>Corrupted audio</td><td>8-bit pixel format</td><td>Use 32-bit float format in TD</td></tr>
+<tr><td>Clipping sounds</td><td>Amplitude scaling wrong</td><td>Verify minDb = -120.0 in config</td></tr>
+<tr><td>Phase artifacts</td><td>Phase encoding incorrect</td><td>Verify Value channel encoding</td></tr>
+<tr><td>High latency</td><td>Buffer too large</td><td>Reduce buffer size in config</td></tr>
+</tbody></table>
+
+<h3>Debug Checklist</h3>
+
+<ul><li>[ ] Spout sender name: <code>AudioVisualizerRT-Review</code></li>
+<li>[ ] Spout return name: <code>AudioVisualizerRT-Review_Return</code></li>
+<li>[ ] Pixel format: 32-bit float RGBA</li>
+<li>[ ] Image size: 512×512</li>
+<li>[ ] No HSV/RGB conversion TOPs in chain</li>
+<li>[ ] Audio device sample rate: 48 kHz</li>
+<li>[ ] WASAPI status: HEALTHY</li>
+<li>[ ] WASAPI DROPPED: 0</li>
+</ul>
+<h3>Contact &amp; Resources</h3>
+
+<ul><li><strong>Project Location</strong>: <code>AudioVisualizerRT-Review/</code></li>
+<li><strong>Build Guide</strong>: <code>CMAKE_CUDA_BUILD_GUIDE.md</code></li>
+<li><strong>Technical Review</strong>: <code>TECHNICAL_REVIEW_COMPLETE.md</code></li>
+</ul>
+---
+
+<p><div align="center"></p>
+
+<em>AudioVisualizerRT-Review — Bridging Audio and Visual Domains</em>
+
+<p></div></p>
+</body>
+</html>

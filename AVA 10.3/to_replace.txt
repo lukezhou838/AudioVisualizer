@@ -1,0 +1,150 @@
+// Output is pre-scaled so that performOverlapAdd (×1/N ×window) gives
+// the same level as the old IFFT path.
+// ──────────────────────────────────────────────────────────────────────
+__global__ void additiveSynthesisKernel(
+    const BinAccumGPU* binData,
+    float* outputLeft, float* outputRight,
+    int numBins, int fftSize,
+    float sampleRate,
+    float minDb, float maxDb,
+    int isExternalSource,
+    float* phaseAccum, int hopSize,
+    float olaCorrectionFactor)
+{
+    int bin = blockIdx.x * blockDim.x + threadIdx.x;
+    if (bin >= numBins) return;
+
+    const BinAccumGPU& acc = binData[bin];
+    float maxSat = __uint_as_float(acc.maxSatRaw);
+    if (maxSat < 1e-7f) return;
+
+    // --- PEAK PICK: Only synthesize local maxima to prevent inter-bin beating ---
+    // When a spectral peak spans multiple bins (e.g., 1kHz between bins 85 and 86),
+    // independent sinusoids at bin-center frequencies beat at sr/fftSize (~11.7 Hz).
+    // By only synthesizing the peak bin, we eliminate inter-bin interference.
+    if (bin > 1 && bin < numBins - 2) {
+        float leftSat  = __uint_as_float(binData[bin - 1].maxSatRaw);
+        float rightSat = __uint_as_float(binData[bin + 1].maxSatRaw);
+        if (maxSat < leftSat || maxSat < rightSat) {
+            // Not a peak — still advance phase accumulator for continuity
+            float freq0 = (float)bin * sampleRate / (float)fftSize;
+            double phaseAdvD = 2.0 * 3.14159265358979323846 * (double)freq0 * (double)hopSize / (double)sampleRate;
+            double nextPhaseD = (double)phaseAccum[bin] + phaseAdvD;
+            nextPhaseD = nextPhaseD - 6.28318530717958647692 * floor(nextPhaseD / 6.28318530717958647692);
+            phaseAccum[bin] = (float)nextPhaseD;
+            return;
+        }
+        // Peak bin: absorb neighbor energy for correct total amplitude
+        float leftDb  = minDb + leftSat  * (maxDb - minDb);
+        float rightDb = minDb + rightSat * (maxDb - minDb);
+        float leftMag  = (leftSat  > 1e-7f) ? exp2f(leftDb  * 0.16609640f) : 0.0f;
+        float rightMag = (rightSat > 1e-7f) ? exp2f(rightDb * 0.16609640f) : 0.0f;
+        // Use quadrature sum (energy-preserving) of self + neighbors
+        float selfDb = minDb + maxSat * (maxDb - minDb);
+        float selfMag = exp2f(selfDb * 0.16609640f);
+        float totalMag = sqrtf(selfMag * selfMag + leftMag * leftMag + rightMag * rightMag);
+        // Skip the normal magnitude computation below — use totalMag
+        float pan0 = (acc.satSum > 0.0f) ? (acc.panSum / acc.satSum) : 0.5f;
+        pan0 = fmaxf(0.0f, fminf(1.0f, pan0));
+        float fftSizeF0 = (float)fftSize * olaCorrectionFactor;
+        float freq0;
+        if (isExternalSource) {
+            freq0 = (acc.satSum > 0.0f) ? (acc.freqSum / acc.satSum) : 0.0f;
+            if (freq0 <= 0.0f) return;
+        } else {
+            freq0 = (float)bin * sampleRate / (float)fftSize;
+        }
+        float phase0 = phaseAccum[bin];
+        double phaseAdvD0 = 2.0 * 3.14159265358979323846 * (double)freq0 * (double)hopSize / (double)sampleRate;
+        double nextPhaseD0 = (double)phase0 + phaseAdvD0;
+        nextPhaseD0 = nextPhaseD0 - 6.28318530717958647692 * floor(nextPhaseD0 / 6.28318530717958647692);
+        phaseAccum[bin] = (float)nextPhaseD0;
+        float magMult0 = 2.0f;
+        float leftAmp0  = totalMag * magMult0 * (1.0f - pan0) * fftSizeF0;
+        float rightAmp0 = totalMag * magMult0 * pan0           * fftSizeF0;
+        float phaseInc0 = 2.0f * 3.14159265358979f * freq0 / sampleRate;
+        for (int n = 0; n < fftSize; ++n) {
+            float samplePhase = phase0 + phaseInc0 * (float)n;
+            float s = __cosf(samplePhase);
+            atomicAdd(&outputLeft[n],  s * leftAmp0);
+            atomicAdd(&outputRight[n], s * rightAmp0);
+        }
+        // Also advance neighbor phase accumulators for continuity
+        // NOTE: Removed — each bin thread advances its own phase (no race condition)
+        return;
+    }
+
+    // saturation → dB → linear amplitude
+    float db        = minDb + maxSat * (maxDb - minDb);
+    float magnitude = exp2f(db * 0.16609640f);
+
+    // Pan (0 = left, 1 = right)
+    float pan = (acc.satSum > 0.0f) ? (acc.panSum / acc.satSum) : 0.5f;
+    pan = fmaxf(0.0f, fminf(1.0f, pan));
+
+    // OLA correction: synthesisWindow divides by colaFactor (Σw² = 1.5 for Hann@75%),
+    // but additive synthesis output is unwindowed, so OLA sees Σw = 2.0 instead.
+    // Correction = Σw²/Σw = 1.5/2.0 = 0.75 compensates the gain mismatch.
+    float fftSizeF = (float)fftSize * olaCorrectionFactor;
+
+    // --- DC bin (bin 0): constant offset, no sinusoid ---
+    if (bin == 0) {
+        float leftAmp  = magnitude * (1.0f - pan) * fftSizeF;
+        float rightAmp = magnitude * pan           * fftSizeF;
+        for (int n = 0; n < fftSize; ++n) {
+            atomicAdd(&outputLeft[n],  leftAmp);
+            atomicAdd(&outputRight[n], rightAmp);
+        }
+        return;
+    }
+
+    // --- Nyquist bin (bin N/2): alternating ±1, cos(π·n) = (-1)^n ---
+    if (bin == numBins - 1) {
+        float leftAmp  = magnitude * (1.0f - pan) * fftSizeF;
+        float rightAmp = magnitude * pan           * fftSizeF;
+        for (int n = 0; n < fftSize; ++n) {
+            float s = (n & 1) ? -1.0f : 1.0f;
+            atomicAdd(&outputLeft[n],  s * leftAmp);
+            atomicAdd(&outputRight[n], s * rightAmp);
+        }
+        return;
+    }
+
+    // --- Normal bins: sinusoidal reconstruction ---
+    // Both external and roundtrip modes use the free-running phase accumulator
+    // to ensure phase continuity across OLA blocks. Without this, consecutive
+    // blocks have ω×hop phase discontinuities that cause amplitude modulation.
+    float freq, phase;
+    if (isExternalSource) {
+        freq = (acc.satSum > 0.0f) ? (acc.freqSum / acc.satSum) : 0.0f;
+        if (freq <= 0.0f) return;
+    } else {
+        freq = (float)bin * sampleRate / (float)fftSize;
+        if (freq <= 0.0f) return;
+    }
+
+    // Free-running phase accumulator: start this block where the previous one ended
+    phase = phaseAccum[bin];
+    double phaseAdvD = 2.0 * 3.14159265358979323846 * (double)freq * (double)hopSize / (double)sampleRate;
+    double nextPhaseD = (double)phase + phaseAdvD;
+    nextPhaseD = nextPhaseD - 6.28318530717958647692 * floor(nextPhaseD / 6.28318530717958647692);
+    phaseAccum[bin] = (float)nextPhaseD;
+
+    // magMult=2 doubles positive-frequency bins to match C2R IFFT convention
+    float magMult  = 2.0f;
+    float leftAmp  = magnitude * magMult * (1.0f - pan) * fftSizeF;
+    float rightAmp = magnitude * magMult * pan           * fftSizeF;
+
+    float phaseInc = 2.0f * 3.14159265358979f * freq / sampleRate;
+
+    for (int n = 0; n < fftSize; ++n) {
+        float samplePhase = phase + phaseInc * (float)n;
+        float s = __cosf(samplePhase);
+        atomicAdd(&outputLeft[n],  s * leftAmp);
+        atomicAdd(&outputRight[n], s * rightAmp);
+    }
+}
+
+} // anonymous namespace
+
+// ============================================================================

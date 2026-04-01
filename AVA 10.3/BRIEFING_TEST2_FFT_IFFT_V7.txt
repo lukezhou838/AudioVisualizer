@@ -1,0 +1,264 @@
+================================================================================
+BRIEFING: AVA 10.3 — Test 2 (FFT→IFFT) Failures & Required Fixes
+================================================================================
+Date: 2026-03-31
+Context: Test 2 uses --bypass-all to test internal FFT→IFFT loopback (no
+visual encode/decode). All 5 test files show consistent failures.
+Test 1 (--signal-passthrough) already passes at 32-bit perfect (300-317dB null).
+
+NOTE: NEVER use --headless. The GUI must always be visible during testing.
+
+================================================================================
+SECTION 1: COMPLETE V6 DELTAWAVE RESULTS (ALL 6 FILES)
+================================================================================
+
+All tests run with: --bypass-all --audio-file <file> --record <output> -v
+Audio: 48kHz, 32-bit float, stereo, ~60 seconds each (except BeeMoved ~40s)
+BeeMoved48k has NOT been tested yet — it is a new addition.
+
+File               | Gain(dB) | Gain(x) | Offset(samples) | CorrNull(dB) | Inverted? | Phase 0-10k
+-------------------+----------+---------+-----------------+---------------+-----------+------------
+1kHzReference      | -1.48    | 0.843   | 10120           | 28.9          | YES       | 0.09°
+WhiteNoise         | -1.47    | 0.843   | -4000           | 46.6          | NO        | 10.59°
+LowFreqSweep      | -0.87    | 0.905   | -106            | 36.6          | YES       | 27.23°
+StereoImaging      | -1.54    | 0.838   | -9              | 35.2          | NO        | 14.14°
+MultiToneClose     | -1.48    | 0.843   | 10432           | 8.02          | NO        | 21.74°
+
+CONSISTENT ACROSS ALL 5:
+- Gain loss: ~1.48 dB (0.843x) consistently. LowFreqSweep slightly better at -0.87dB.
+- Sample offsets: Wildly variable from -4000 to +10432. Non-deterministic between runs.
+- Phase inversion: NON-DETERMINISTIC. Flips between runs with identical code/binary.
+- Correlated Null Depth: 8-47 dB (should be >100 dB for a good FFT→IFFT roundtrip)
+- Zero bit-perfect match at any bit depth
+
+================================================================================
+SECTION 2: PRIORITY ISSUES (FIX IN THIS ORDER)
+================================================================================
+
+--- P0: AUDIBLE DROPOUTS (OPERATIONAL UNDERRUNS) ---
+
+Symptom: 4-6 operational underruns per ~60-second run. User can HEAR dropouts
+in the recorded audio. Dropouts occur BOTH at startup AND mid-stream.
+
+Root cause: The processing thread cannot always keep up with the audio callback.
+The audioCallback reads from m_outputRing (Application.h:124, capacity 65536).
+When it's empty, it outputs zeros (Application.cpp:701-707):
+
+    if (!m_outputRing.pop(sample)) {
+        output[i] = 0.0f;    // <-- audible glitch
+        hadUnderrun = true;
+    }
+
+Why it falls behind:
+1. The processingThread pushes to outputRing at Application.cpp:1086-1091 AFTER
+   calling popSamples(). But setProcessedFrame() (SpectralProcessor.cu:1001-1035)
+   calls cudaStreamSynchronize() which blocks on GPU kernel completion. Any GPU
+   latency spike (thermal throttle, context switch, display driver) stalls the
+   entire processing pipeline.
+
+2. No pre-fill: On startup, the audio callback starts pulling from outputRing
+   immediately, but the processing thread needs to process at least
+   (fftSize/hopSize) = 4 frames before the first OLA output is available
+   (due to overlap delay at SpectralProcessor.cu:1061: overlapDelay = fftSize - hopSize = 3072).
+   At 48kHz that's ~85ms of zeros at startup.
+
+3. The OLA ring buffer in SpectralProcessor.cu is only (fftSize * 4) = 16384 samples.
+   There is NO cushion between production and consumption.
+
+Required fix:
+A) Pre-fill m_outputRing with at least (fftSize) = 4096 silence samples BEFORE
+   starting the audio engine. This eliminates startup dropout.
+B) For mid-stream: either increase outputRing capacity from 65536 to 131072+,
+   OR decouple the GPU sync from the critical path by using double-buffered IFFT
+   (launch IFFT async, swap buffers when done), OR process multiple hops per
+   processingThread iteration to build headroom.
+C) Consider processing in a tight loop WITHOUT the 100µs sleep at line 1758-1762
+   when in bypass-all mode, since there's no transport delay to wait for.
+
+--- P1: 1.5 dB GAIN LOSS (0.843x multiplier) ---
+
+Symptom: All files show ~-1.48 dB gain loss. OLA diagnostic reads olaVal=0.513
+instead of the signal's true peak value.
+
+VERIFIED: The COLA math is theoretically correct:
+  - Analysis window: Hann
+  - Synthesis window: Hann / colaFactor where colaFactor = (N/hop)*0.375 = 1.5
+  - IFFT normalization: 1/N applied in performOverlapAdd (line ~1301)
+  - Overlap ratio: 4:1 (hop=1024, fftSize=4096)
+  - Net COLA sum should = 1.0
+
+BUT 0.843x ≈ 1/1.186 which is suspiciously close to 1/sqrt(1.5).
+This MAY indicate the colaFactor is being applied somewhere it shouldn't, or
+the magnitude extraction (getFrame) uses 2/N normalization which is correct for
+amplitude spectrum but the roundtrip through mag/phase/cos/sin may lose energy
+at bin boundaries due to spectral leakage.
+
+The getFrame/setProcessedFrame roundtrip:
+  getFrame():          mag = sqrt(re² + im²), then mag *= nf (where nf=2/N or 1/N)
+  setProcessedFrame(): mag_restored = frame.mag / nf, then re=mag*cos(phase), im=mag*sin(phase)
+
+This is mathematically a no-op for isolated bins, BUT:
+- sqrt(re² + im²) → mag → mag*cos(atan2(im,re)) = re (exact only for infinite precision)
+- Float32 precision loss in atan2f/cosf/sinf can accumulate across 2049 bins
+- For broadband signals (WhiteNoise, MultiToneClose), energy in the imaginary
+  component that doesn't perfectly reconstruct through the cos/sin roundtrip is lost
+
+Suggested investigation:
+1. Add a diagnostic that computes the complex spectrum directly (skip mag/phase),
+   does IFFT, and compares to the mag→phase→complex→IFFT path. If the direct
+   path has unity gain, the problem is confirmed as mag/phase roundtrip loss.
+2. Alternatively, try using double precision for the getFrame/setProcessedFrame
+   normalization arithmetic.
+3. Check if colaFactor calculation uses integer division anywhere that truncates.
+
+--- P2: NON-DETERMINISTIC PHASE INVERSION & SAMPLE OFFSETS ---
+
+Symptom: Phase inversion flips between runs with identical binary. Sample offsets
+vary from -4000 to +10432 between runs.
+
+This is almost certainly caused by P0 (dropouts). When zeros are inserted into
+the output stream during underruns, the effective sample offset changes. If the
+first dropout happens at an odd sample count or during a particular OLA overlap
+region, it can flip the phase alignment.
+
+Expected: Fixing P0 will make startup deterministic, which should make the offset
+consistent (likely exactly overlapDelay = 3072 samples) and eliminate phase flips.
+
+Fix P0 first, then re-test before investigating this separately.
+
+================================================================================
+SECTION 3: HOW TO RUN THE TESTS
+================================================================================
+
+--- BUILD ---
+
+cd "C:\Users\HAL\Documents\Projects\- tools\- audio analyser\AVA 10.3"
+cmake --build build --config Release
+
+The executable will be at:
+  AVA 10.3\build\Release\AVA 10.3.exe
+
+IMPORTANT: Do NOT use cmake --build build --config Release --clean-first
+A clean build deletes DLL files from the Release directory, causing 0xC0000135.
+If you must clean, rebuild incrementally after to restore DLLs.
+
+--- TEST FILES ---
+
+All test files are in:
+  C:\Users\HAL\Documents\Projects\- tools\- audio analyser\AVA 10.3\build\Release\test_output\
+
+Source (original) files:
+  1kHzReference_original.wav      (pure 1kHz sine, 60s)
+  WhiteNoise_original.wav         (broadband noise, 60s)
+  LowFreqSweep_original.wav      (low frequency sweep, 60s)
+  StereoImaging_original.wav      (stereo test signal, 60s)
+  MultiToneClose_original.wav     (closely-spaced tones, 60s)
+  BeeMoved48k_original.wav        (real-world music, ~40s, NEW — not yet tested)
+
+All are 48kHz, 32-bit float, stereo WAV format.
+
+--- RUN A SINGLE TEST ---
+
+cd "C:\Users\HAL\Documents\Projects\- tools\- audio analyser\AVA 10.3\build\Release"
+& ".\AVA 10.3.exe" --bypass-all --audio-file "test_output\1kHzReference_original.wav" --record "test_output\1kHzReference_fftifft_v7.wav" -v 2>&1
+
+RULES:
+- NEVER add --headless. The GUI window MUST be visible.
+- Use -v for verbose logging (shows underrun counts, OLA diagnostics)
+- Output files should use suffix _fftifft_v7.wav (increment version each time)
+- The app auto-stops when the file finishes playing (non-looping)
+- Wait for the process to exit before starting the next test
+
+--- RUN ALL 6 TESTS ---
+
+Run each one sequentially (one at a time, wait for exit):
+
+$exe = ".\AVA 10.3.exe"
+$dir = "test_output"
+$ver = "v7"
+
+cd "C:\Users\HAL\Documents\Projects\- tools\- audio analyser\AVA 10.3\build\Release"
+
+& $exe --bypass-all --audio-file "$dir\1kHzReference_original.wav" --record "$dir\1kHzReference_fftifft_$ver.wav" -v 2>&1
+& $exe --bypass-all --audio-file "$dir\WhiteNoise_original.wav" --record "$dir\WhiteNoise_fftifft_$ver.wav" -v 2>&1
+& $exe --bypass-all --audio-file "$dir\LowFreqSweep_original.wav" --record "$dir\LowFreqSweep_fftifft_$ver.wav" -v 2>&1
+& $exe --bypass-all --audio-file "$dir\StereoImaging_original.wav" --record "$dir\StereoImaging_fftifft_$ver.wav" -v 2>&1
+& $exe --bypass-all --audio-file "$dir\MultiToneClose_original.wav" --record "$dir\MultiToneClose_fftifft_$ver.wav" -v 2>&1
+& $exe --bypass-all --audio-file "$dir\BeeMoved48k_original.wav" --record "$dir\BeeMoved48k_fftifft_$ver.wav" -v 2>&1
+
+--- WHAT TO CHECK IN OUTPUT ---
+
+1. Look for "Operational underrun" messages — count should be 0
+2. Look for "OLA drop" messages — count should be 0  
+3. Look for olaVal in diagnostics — should be close to 1.0 (currently 0.513)
+4. File should auto-stop with "[BypassAll] File playback complete, stopping..."
+5. Output WAV file size should be approximately:
+   - 60s files: ~21.95 MB (2,880,000 samples * 2ch * 4 bytes + header)
+   - BeeMoved48k (~40s): ~14.6 MB
+
+--- DELTAWAVE ANALYSIS ---
+
+For each test, open DeltaWave (user has it installed) and compare:
+  Reference: <name>_original.wav
+  Comparison: <name>_fftifft_v7.wav
+
+Key metrics to report:
+  - Gain (dB and linear)
+  - X-Correlation offset (samples)
+  - Correlated Null Depth (dB)
+  - Phase inversion (yes/no)
+  - Phase difference 0-10kHz
+
+Target metrics for a good FFT→IFFT roundtrip:
+  - Gain: 0.00 dB (±0.01 dB)
+  - Offset: consistent value (expected ~3072 samples from OLA delay)
+  - Corr Null Depth: >100 dB
+  - Phase inversion: NO (consistently)
+  - Phase difference: <1°
+
+================================================================================
+SECTION 4: CODE LOCATIONS (KEY FILES)
+================================================================================
+
+Application.h:123-125     — Ring buffer sizes (input=65536, output=65536, record=1M)
+Application.cpp:690-707   — audioCallback: outputRing pop, underrun → zeros
+Application.cpp:776-795   — audioCallback: recordRing push (LRLR interleaved)
+Application.cpp:800-825   — writerThread: recordRing → WAV file
+Application.cpp:1048-1057 — processingThread entry
+Application.cpp:1078-1098 — processingThread: popSamples → outputRing push
+Application.cpp:1188-1205 — bypassAll auto-stop on file completion
+Application.cpp:1467-1478 — bypassAll: spectralFrame → setProcessedFrame (IFFT)
+SpectralProcessor.cu:1001-1035 — setProcessedFrame: mag/phase→complex, IFFT, OLA
+SpectralProcessor.cu:1050-1093 — popSamples: OLA buffer → output with limiter
+SpectralProcessor.cu:1061  — overlapDelay = fftSize - hopSize (3072 samples)
+SpectralProcessor.cu:1264-1310 — performOverlapAdd: IFFT output * invNorm * synWindow
+
+================================================================================
+SECTION 5: WHAT WAS ALREADY FIXED (DO NOT REVERT)
+================================================================================
+
+1. Double-getFrame bug: The bypassAll block originally called isFrameReady()/
+   getFrame() a second time AFTER the frame was already consumed at ~line 1216.
+   Fixed by reusing the existing `spectralFrame` variable. (Application.cpp:1467)
+
+2. Auto-stop: Added m_shouldStop when bypassAll file playback completes.
+   (Application.cpp:1196-1202)
+
+3. Limiter bypass: limiterMode set to 0 (none) for bypassAll mode.
+   (Application.cpp lines 598, 600, 2251) — Confirmed NOT the cause of gain loss.
+
+4. Writer thread packet.erase() instead of packet.clear() — prevents desync.
+
+5. Gain float drift fix: outGainVal hardcoded to 1.0f in passthrough.
+
+================================================================================
+SECTION 6: WHAT WAS TRIED AND DID NOT WORK
+================================================================================
+
+- Disabling limiter (v5→v6): No measurable improvement. The limiter wasn't
+  triggering for any of the test signals (they're well below 0.80 threshold).
+  The gain loss is NOT from the limiter.
+
+================================================================================
+END OF BRIEFING
+================================================================================

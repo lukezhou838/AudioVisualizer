@@ -1,0 +1,114 @@
+AVA 10.3
+[Audio] Preferred input device:  CABLE Output (VB-Audio Virtual Cable)
+Real-time Audio to Visual Converter with CUDA FFT
+
+[Passthrough] Auto-recording to: build\Release\test_output\Sine440Hz_output.wav
+
+=== AVA 10.3 ===
+[Audio] Preferred output device: Hi-Fi Cable Input (VB-Audio Hi-Fi Cable)
+FFT Size: 4096
+Hop Size: 1024
+Image Size: 512x512
+Frame Rate: 46.875 fps
+Bins Per Row: 8
+Phase Vocoder: ON
+Multi-Resolution FFT: ON
+Transport: Both
+
+GPU Memory: 1.1 GB / 7.1 GB
+System RAM: 24.0 GB / 31.4 GB
+Process RAM: 122 MB
+
+[Audio] Using preferred input device: CABLE Output (VB-Audio Virtual Cable)
+[Audio] Using preferred output device: Hi-Fi Cable Input (VB-Audio Hi-Fi Cable)
+[Audio] WASAPI input  device OPENED: CABLE Output (VB-Audio Virtual Cable)
+[Audio] WASAPI output device OPENED: Hi-Fi Cable Input (VB-Audio Hi-Fi Cable)
+[AudioFilePlayer] Loaded 'build\Release\test_output\Sine440Hz_original.wav' 48000 Hz, 2 ch, 2880000 frames
+[AudioFilePlayer] CLI file loaded: build\Release\test_output\Sine440Hz_original.wav | target SR=48000 | file SR=48000 | step=1.0 (no resampling)
+
+ΓòöΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòù
+Γòæ             PARAMETER ANALYSIS FOR LOSSLESS ENCODING         Γòæ
+ΓòáΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòú
+Γòæ FFT Size:        4096 ΓåÆ  2049 frequency bins                 Γòæ
+Γòæ Hop Size:        1024 ΓåÆ  46.9 fps visual frame rate          Γòæ
+Γòæ Sample Rate:    48000 Hz                                     Γòæ
+Γòæ Bins/Row:           8 ΓåÆ requires  257 rows                     Γòæ
+Γòæ Image Size:     512x 512 (section width:  64 px)            Γòæ
+Γòæ Freq Res:       11.72 Hz/bin                                 Γòæ
+Γòæ Time Res:       21.33 ms/frame                               Γòæ
+ΓòáΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòú
+Γòæ STATUS: Γ£ô VALID - Parameters are compatible                  Γòæ
+ΓòÜΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓò¥
+
+SpectralProcessor initialized: FFT=4096 Hop=1024 SR=48000 FPS=46.88
+Phase vocoder initialized (ACTIVE)
+PhaseVocoder: GPU mode active (2049 bins, 88 KB device)
+PhaseVocoder: GPU mode active (2049 bins, 88 KB device)
+Phase vocoder: GPU mode ACTIVE (analysis parallel, synthesis on-device)
+  Band 0: 0.00-500.00 Hz, FFT=8192, Hop=2048, Bins=86
+  Band 1: 500.00-2000.00 Hz, FFT=4096, Hop=1024, Bins=128
+  Band 2: 2000.00-8000.00 Hz, FFT=2048, Hop=512, Bins=256
+  Band 3: 8000.00-20000.00 Hz, FFT=1024, Hop=256, Bins=256
+MultiResolutionFFT initialized:
+  Total bins: 726
+  Effective frame rate: 23.44 Hz
+  Master band: 0
+Multi-resolution FFT initialized with 4 bands, 726 total bins (ACTIVE)
+SharedMemory sender created: AVA 10.3.shmem (512x512)
+Spout sender initialized: AVA 10.3 (512x512, RGBA32F)
+Spout sender active: AVA 10.3
+Spout receiver configured to listen for: AVA 10.3_Return
+Spout receiver listening for: AVA 10.3_Return
+WavWriter: Recording to build\Release\test_output\Sine440Hz_output.wav (48000 Hz, 2 channels, 32-bit float)
+
+=== Startup Initialization ===
+Pre-filling output buffer with 4096 samples of silence (direct passthrough mode)...
+Output ring buffer level: 8192 samples
+Output ring buffer after processing startup: 8192 samples
+Audio engine started. Startup grace period: active until first TD frame (min 500ms)
+================================
+
+Running... Press Ctrl+C to stop
+
+[Audio] First WASAPI output with signal: peak=0.80 frames=480 ch=2
+
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+Frames: 0/0 | Peak: 0.000 | FFT: 0.00ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   [Passthrough-Direct] File playback complete, stopping...
+WavWriter: Closed file - 5760928 samples written (60.0 seconds)
+
+Stopped.
+
+Stopped.

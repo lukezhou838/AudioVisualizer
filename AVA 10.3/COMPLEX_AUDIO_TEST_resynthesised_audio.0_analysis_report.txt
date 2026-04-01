@@ -1,0 +1,149 @@
+================================================================================
+                      AUDIO ANALYSIS REPORT
+================================================================================
+
+Generated: 2026-03-26 21:19:12
+Analyzer Version: 1.0.0
+
+--------------------------------------------------------------------------------
+FILE INFORMATION
+--------------------------------------------------------------------------------
+Filename:        C:\Users\HAL\Documents\Projects\- tools\- audio analyser\AVA 10.3\COMPLEX_AUDIO_TEST_resynthesised_audio.0.wav
+Sample Rate:     44100 Hz
+Bit Depth:       32 bits
+Channels:        2
+Duration:        18.833 seconds
+Total Samples:   830550
+
+--------------------------------------------------------------------------------
+AMPLITUDE ANALYSIS
+--------------------------------------------------------------------------------
+Global RMS:           0.198143 (-14.06 dBFS)
+Global Peak:          0.985061 (-0.13 dBFS)
+Crest Factor:         4.97 (13.93 dB)
+Dynamic Range:        13.93 dB
+Headroom:             0.13 dB
+Integrated Loudness:  -37.86 LUFS (approx)
+Clip Count:           0
+
+Per-Channel Analysis:
+  Channel 1:
+    RMS:       0.199325
+    Peak:      0.985107
+    DC Offset: -0.00040283
+  Channel 2:
+    RMS:       0.198950
+    Peak:      0.985076
+    DC Offset: -0.00050684
+
+--------------------------------------------------------------------------------
+PHASE ANALYSIS
+--------------------------------------------------------------------------------
+Stereo Phase Correlation:
+  Average:    0.6704
+  Minimum:    -0.0234
+  Maximum:    0.9998
+  Std Dev:    0.4451
+
+Phase Anomalies Detected: 250
+  (Times with correlation < 0.5):
+    Time: 0.000s, Correlation: -0.0011
+    Time: 0.023s, Correlation: 0.0096
+    Time: 0.046s, Correlation: 0.0160
+    Time: 0.070s, Correlation: -0.0011
+    Time: 0.093s, Correlation: -0.0011
+    Time: 0.116s, Correlation: 0.0032
+    Time: 0.139s, Correlation: 0.0000
+    Time: 0.163s, Correlation: 0.0149
+    Time: 0.186s, Correlation: 0.0213
+    Time: 0.209s, Correlation: 0.0053
+    Time: 0.232s, Correlation: 0.0053
+    Time: 0.255s, Correlation: 0.0064
+    Time: 0.279s, Correlation: 0.0096
+    Time: 0.302s, Correlation: 0.0308
+    Time: 0.325s, Correlation: 0.0319
+    Time: 0.348s, Correlation: 0.0170
+    Time: 0.372s, Correlation: 0.0085
+    Time: 0.395s, Correlation: 0.0043
+    Time: 0.418s, Correlation: 0.0011
+    Time: 0.441s, Correlation: 0.0224
+    ... and 230 more
+
+--------------------------------------------------------------------------------
+NOISE ANALYSIS
+--------------------------------------------------------------------------------
+Estimated Noise Floor:  -159.44 dBFS
+Signal-to-Noise Ratio:  94.52 dB
+
+Noise Level by Frequency Band:
+  100-500Hz           : -148.66 dBFS
+  20-100Hz            : -151.26 dBFS
+  2000-8000Hz         : -150.74 dBFS
+  500-2000Hz          : -147.94 dBFS
+  8000-20000Hz        : -164.16 dBFS
+
+--------------------------------------------------------------------------------
+SPECTRAL LEAKAGE ANALYSIS
+--------------------------------------------------------------------------------
+Average Leakage Ratio:  2.239
+  (1.0 = ideal, higher values indicate more leakage)
+
+Average Main Lobe Width: 4.477 bins
+Average Side Lobe Level: -21.049 dB below main
+
+--------------------------------------------------------------------------------
+QUANTIZATION ANALYSIS
+--------------------------------------------------------------------------------
+Declared Bit Depth:    32 bits
+Effective Bit Depth:   17.0 bits
+Quantization Noise:    -104.10 dBFS (theoretical)
+LSB Variance:          0.00000000
+Dither Detected:       No
+Dither Type:           None detected
+
+--------------------------------------------------------------------------------
+INTERFERENCE ANALYSIS
+--------------------------------------------------------------------------------
+No significant hum detected.
+
+Click/Pop Count: 5
+  First few click times: 4.780s 5.766s 8.690s 10.640s 12.590s 
+
+Dropout Count: 21
+  Dropout times (start, duration):
+    0.000s, 4390.136ms
+    5.264s, 10.884ms
+    5.319s, 10.884ms
+    5.982s, 10.884ms
+    7.430s, 10.884ms
+    8.007s, 10.884ms
+    8.475s, 10.884ms
+    10.467s, 10.884ms
+    10.543s, 10.884ms
+    11.294s, 10.884ms
+
+
+--------------------------------------------------------------------------------
+FREQUENCY BAND ENERGY
+--------------------------------------------------------------------------------
+bass_60_250Hz            : -77.57 dBFS
+brilliance_6000_20000Hz  : -112.03 dBFS
+low_mid_250_500Hz        : -83.26 dBFS
+mid_500_2000Hz           : -87.59 dBFS
+presence_4000_6000Hz     : -99.12 dBFS
+sub_bass_20_60Hz         : -71.34 dBFS
+upper_mid_2000_4000Hz    : -95.20 dBFS
+
+--------------------------------------------------------------------------------
+SPECTRAL FRAME STATISTICS (averaged over 808 frames)
+--------------------------------------------------------------------------------
+Average Spectral Centroid:  4600.61 Hz
+Average Spectral Spread:    4004.82 Hz
+Average Spectral Flatness:  0.3596
+Average Spectral Rolloff:   6030.76 Hz
+Average Zero Crossing Rate: 0.1115
+Average Spectral Flux:      85.740846
+
+================================================================================
+                         END OF REPORT
+================================================================================

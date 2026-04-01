@@ -1,0 +1,232 @@
+"The second VB-Cable in your Device Manager (with the yellow warning, Code 10 "Device Busy") is not a second cable — it's the same driver conflicting with itself": should i remove it? is it causing problems?
+
+I can't locate 'ASIOVADPRO'.
+
+On AVA: 
+
+Here is the combined list of input devices listed when selecting 'Wasapi' or 'ASIO' audio backend (the list doesn't change whether I choose 'wasapi' or 'Asio'):
+
+    Default
+
+    CABLE Output (VB-Audio Virtual Cable)
+
+    Microphone Array (Senary Audio)
+
+    Mix 11 (ASIOVADPRO Driver)
+
+    Mix 07 (ASIOVADPRO Driver)
+
+    Mix 03 (ASIOVADPRO Driver)
+
+    Webcam 3 (NDI Webcam Audio)
+
+    Mix 13 (ASIOVADPRO Driver)
+
+    Mix 15 (ASIOVADPRO Driver)
+
+    Webcam 1 (NDI Webcam Audio)
+
+    Mix 12 (ASIOVADPRO Driver)
+
+    Mix 14 (ASIOVADPRO Driver)
+
+    Mix 02 (ASIOVADPRO Driver)
+
+    Mix 05 (ASIOVADPRO Driver)
+
+    Webcam 2 (NDI Webcam Audio)
+
+    Mix 08 (ASIOVADPRO Driver)
+
+    Mix 01 (ASIOVADPRO Driver)
+
+    Webcam 4 (NDI Webcam Audio)
+
+    Mix 06 (ASIOVADPRO Driver)
+
+    Mix 09 (ASIOVADPRO Driver)
+
+    Mix 10 (ASIOVADPRO Driver)
+
+    Mix 16 (ASIOVADPRO Driver)
+
+    Mix 04 (ASIOVADPRO Driver)
+
+
+
+Here is the combined list of output devices available to select on AVA when 'Wasapi' or 'ASIO' audio backend (the list doesn't change whether I choose 'wasapi' or 'Asio'):
+
+
+Speakers 15 (ASIOVADPRO Driver)
+
+Speakers 14 (ASIOVADPRO Driver)
+
+Speakers 08 (ASIOVADPRO Driver)
+
+Speakers 10 (ASIOVADPRO Driver)
+
+Speakers 04 (ASIOVADPRO Driver)
+
+Speakers 11 (ASIOVADPRO Driver)
+
+Speakers 16 (ASIOVADPRO Driver)
+
+CABLE Input (VB-Audio Virtual Cable)
+
+Speakers 07 (ASIOVADPRO Driver)
+
+Speakers 05 (ASIOVADPRO Driver)
+
+Speakers 09 (ASIOVADPRO Driver)
+
+Speakers 12 (ASIOVADPRO Driver)
+
+Speakers 06 (ASIOVADPRO Driver)
+
+CABLE In 16ch (VB-Audio Virtual Cable)
+
+Speakers 02 (ASIOVADPRO Driver)
+
+Speakers 13 (ASIOVADPRO Driver)
+
+Speakers 03 (ASIOVADPRO Driver)
+
+Speakers (Senary Audio)
+
+Speakers 01 (ASIOVADPRO Driver)
+
+On Touchdesigner:
+
+For the 'audiodeviceinCHOP' here is the combined list of input devices listed when selecting 'default (DirectSound/CoreAudio) driver:
+
+default
+
+Mix 16 (ASIOVADPRO Driver)
+
+CABLE Output (VB-Audio Virtual Cable)
+
+Microphone Array (Senary Audio)
+
+Mix 11 (ASIOVADPRO Driver)
+
+Mix 07 (ASIOVADPRO Driver)
+
+Mix 03 (ASIOVADPRO Driver)
+
+Webcam 3 (NDI Webcam Audio)
+
+Mix 13 (ASIOVADPRO Driver)
+
+Mix 15 (ASIOVADPRO Driver)
+
+Webcam 1 (NDI Webcam Audio)
+
+Mix 12 (ASIOVADPRO Driver)
+
+Mix 14 (ASIOVADPRO Driver)
+
+Mix 02 (ASIOVADPRO Driver)
+
+Mix 05 (ASIOVADPRO Driver)
+
+Webcam 2 (NDI Webcam Audio)
+
+Mix 08 (ASIOVADPRO Driver)
+
+Mix 01 (ASIOVADPRO Driver)
+
+Webcam 4 (NDI Webcam Audio)
+
+Mix 06 (ASIOVADPRO Driver)
+
+Microphone (Senary Audio)
+
+Mix 09 (ASIOVADPRO Driver)
+
+Mix 10 (ASIOVADPRO Driver)
+
+Mix 04 (ASIOVADPRO Driver)
+
+
+
+For the 'audiodeviceinCHOP' here is the combined list of input devices listed when selecting 'ASIO' driver:
+
+default
+
+Ableton Move
+
+Ableton Push
+
+ASIO Link Pro
+
+ASIO4ALL v2
+
+FlexASIO
+
+Steinberg built-in ASIO Driver
+
+
+
+For the 'audiodeviceoutCHOP' here is the combined list of input devices listed when selecting 'default (DirectSound/CoreAudio) driver:
+
+default
+
+Headphones (Senary Audio)
+
+Speakers 15 (ASIOVADPRO Driver)
+
+Speakers 14 (ASIOVADPRO Driver)
+
+Speakers 08 (ASIOVADPRO Driver)
+
+Speakers 10 (ASIOVADPRO Driver)
+
+Speakers 04 (ASIOVADPRO Driver)
+
+Speakers 11 (ASIOVADPRO Driver)
+
+Speakers 16 (ASIOVADPRO Driver)
+
+CABLE Input (VB-Audio Virtual Cable)
+
+Speakers 07 (ASIOVADPRO Driver)
+
+Speakers 05 (ASIOVADPRO Driver)
+
+Speakers 09 (ASIOVADPRO Driver)
+
+Speakers 12 (ASIOVADPRO Driver)
+
+Speakers 06 (ASIOVADPRO Driver)
+
+CABLE In 16ch (VB-Audio Virtual Cable)
+
+Speakers 02 (ASIOVADPRO Driver)
+
+Speakers 13 (ASIOVADPRO Driver)
+
+Speakers 03 (ASIOVADPRO Driver)
+
+Speakers (Senary Audio)
+
+Speakers 01 (ASIOVADPRO Driver)
+
+
+For the 'audiodeviceoutCHOP' here is the combined list of input devices listed when selecting 'ASIO' driver:
+
+default
+
+Ableton Move
+
+Ableton Push
+
+ASIO Link Pro
+
+ASIO4ALL v2
+
+FlexASIO
+
+Steinberg built-in ASIO Driver
+
+
+

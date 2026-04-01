@@ -1,0 +1,562 @@
+AVA 10.3
+Real-time Audio to Visual Converter with CUDA FFT
+
+
+=== AVA 10.3 ===
+FFT Size: 4096
+Hop Size: 1024
+Image Size: 512x512
+Frame Rate: 46.875 fps
+Bins Per Row: 8
+Phase Vocoder: ON
+Multi-Resolution FFT: ON
+Transport: Both
+
+GPU Memory: 1.1 GB / 7.1 GB
+System RAM: 17.0 GB / 31.4 GB
+Process RAM: 119 MB
+
+[Audio] Using preferred input device: CABLE Output (VB-Audio Virtual Cable)
+[Audio] Using preferred output device: Headphones (Senary Audio)
+
+╔══════════════════════════════════════════════════════════════╗
+║             PARAMETER ANALYSIS FOR LOSSLESS ENCODING         ║
+╠══════════════════════════════════════════════════════════════╣
+║ FFT Size:        4096 →  2049 frequency bins                 ║
+║ Hop Size:        1024 →  46.9 fps visual frame rate          ║
+║ Sample Rate:    48000 Hz                                     ║
+║ Bins/Row:           8 → requires  257 rows                     ║
+║ Image Size:     512x 512 (section width:  64 px)            ║
+║ Freq Res:       11.72 Hz/bin                                 ║
+║ Time Res:       21.33 ms/frame                               ║
+╠══════════════════════════════════════════════════════════════╣
+║ STATUS: ✓ VALID - Parameters are compatible                  ║
+╚══════════════════════════════════════════════════════════════╝
+
+SpectralProcessor initialized: FFT=4096 Hop=1024 SR=48000 FPS=46.88
+Phase vocoder initialized (ACTIVE)
+PhaseVocoder: GPU mode active (2049 bins, 88 KB device)
+PhaseVocoder: GPU mode active (2049 bins, 88 KB device)
+Phase vocoder: GPU mode ACTIVE (analysis parallel, synthesis on-device)
+  Band 0: 0.00-500.00 Hz, FFT=8192, Hop=2048, Bins=86
+  Band 1: 500.00-2000.00 Hz, FFT=4096, Hop=1024, Bins=128
+  Band 2: 2000.00-8000.00 Hz, FFT=2048, Hop=512, Bins=256
+  Band 3: 8000.00-20000.00 Hz, FFT=1024, Hop=256, Bins=256
+MultiResolutionFFT initialized:
+  Total bins: 726
+  Effective frame rate: 23.44 Hz
+  Master band: 0
+Multi-resolution FFT initialized with 4 bands, 726 total bins (ACTIVE)
+SharedMemory sender created: AVA 10.3.shmem (512x512)
+Spout sender initialized: AVA 10.3 (512x512, RGBA32F)
+Spout sender active: AVA 10.3
+Spout receiver configured to listen for: AVA 10.3_Return
+Spout receiver listening for: AVA 10.3_Return
+OpenGL 3.3 loaded
+Fonts rebuilt at scale: 2.00 (font size: 32.00px)
+Display initialized: 1260x740 (DPI Scale: 2.00)
+
+=== Startup Initialization ===
+Pre-filling output buffer with 4096 samples of silence...
+Output ring buffer level: 8192 samples
+[SpoutTransport] Received texture format from sender: R32G32B32A32_FLOAT (32-bit) (DXGI_FORMAT=2)
+Output ring buffer after processing startup: 8192 samples
+Audio engine started. Startup grace period: active until first TD frame (min 500ms)
+================================
+
+Running... Press Ctrl+C to stop
+
+Available Input Devices:
+  [0] CABLE Output (VB-Audio Virtual Cable)
+      ^ Auto-selected as default input
+  [1] Microphone Array (Senary Audio)
+  [2] Mix 11 (ASIOVADPRO Driver)
+  [3] Hi-Fi Cable Output (VB-Audio Hi-Fi Cable)
+  [4] Mix 07 (ASIOVADPRO Driver)
+  [5] Mix 03 (ASIOVADPRO Driver)
+  [6] Webcam 3 (NDI Webcam Audio)
+  [7] Mix 13 (ASIOVADPRO Driver)
+  [8] Mix 15 (ASIOVADPRO Driver)
+  [9] Webcam 1 (NDI Webcam Audio)
+  [10] Mix 12 (ASIOVADPRO Driver)
+  [11] Mix 14 (ASIOVADPRO Driver)
+  [12] Mix 02 (ASIOVADPRO Driver)
+  [13] Mix 05 (ASIOVADPRO Driver)
+  [14] Webcam 2 (NDI Webcam Audio)
+  [15] Mix 08 (ASIOVADPRO Driver)
+  [16] Mix 01 (ASIOVADPRO Driver)
+  [17] Webcam 4 (NDI Webcam Audio)
+  [18] Mix 06 (ASIOVADPRO Driver)
+  [19] Microphone (Senary Audio)
+  [20] Mix 09 (ASIOVADPRO Driver)
+  [21] Mix 10 (ASIOVADPRO Driver)
+  [22] Mix 16 (ASIOVADPRO Driver)
+  [23] Mix 04 (ASIOVADPRO Driver)
+Available Output Devices:
+  [0] Speakers 15 (ASIOVADPRO Driver)
+  [1] Speakers 14 (ASIOVADPRO Driver)
+  [2] Speakers 08 (ASIOVADPRO Driver)
+  [3] Speakers 10 (ASIOVADPRO Driver)
+  [4] Speakers 04 (ASIOVADPRO Driver)
+  [5] Speakers 11 (ASIOVADPRO Driver)
+  [6] Speakers 16 (ASIOVADPRO Driver)
+  [7] CABLE Input (VB-Audio Virtual Cable)
+  [8] Speakers 07 (ASIOVADPRO Driver)
+  [9] Speakers 05 (ASIOVADPRO Driver)
+  [10] Speakers 09 (ASIOVADPRO Driver)
+  [11] Speakers 12 (ASIOVADPRO Driver)
+  [12] Speakers 06 (ASIOVADPRO Driver)
+  [13] CABLE In 16ch (VB-Audio Virtual Cable)
+  [14] Speakers 02 (ASIOVADPRO Driver)
+  [15] Hi-Fi Cable Input (VB-Audio Hi-Fi Cable)
+      ^ Auto-selected as default output
+  [16] Speakers 13 (ASIOVADPRO Driver)
+  [17] Speakers 03 (ASIOVADPRO Driver)
+  [18] Speakers (Senary Audio)
+  [19] Speakers 01 (ASIOVADPRO Driver)
+  [20] Headphones (Senary Audio)
+
+
+=== Changing Audio Devices ===
+Input: CABLE Output (VB-Audio Virtual Cable)
+Output: Hi-Fi Cable Input (VB-Audio Hi-Fi Cable)
+Audio engine restarted successfully
+Diagnostic logging started: diagnostic_log_20260328_004633.csv
+MultiResFFT: 726 bins, 4 bands, 23.44 fps, 0.09ms
+PhaseVocoder: 0 active bins, maxInstFreq=0.00Hz, avgInstFreq=0.00Hz
+
+Spectral Debug: 2049 bins, 0 non-zero, maxMag=0.00
+Visual Debug: 512x512, 0 non-zero pixels, maxVal=0.00
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=4224, min=0, max=8192 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 3 (+3 since last), rate=1.48%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 203
+Last underrun: 1763ms since start
+Status: ⚠ MODERATE DROPOUTS - consider increasing buffer
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 108/108 | Peak: 0.000 | FFT: 0.24ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   Frames: 215/214 | Peak: 0.000 | FFT: 0.15ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3072, min=1600, max=4544 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 3 (+0 since last), rate=0.59%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 505
+Last underrun: 1763ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 324/324 | Peak: 0.000 | FFT: 0.12ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=1856, min=1600, max=4544 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 3 (+0 since last), rate=0.38%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 790
+Last underrun: 1763ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 435/435 | Peak: 0.000 | FFT: 0.12ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=4160, min=1600, max=4544 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 3 (+0 since last), rate=0.29%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 1050
+Last underrun: 1763ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+PhaseVocoder: 0 active bins, maxInstFreq=0.000Hz, avgInstFreq=0.000Hz
+
+Spectral Debug: 2049 bins, 0 non-zero, maxMag=0.000
+Visual Debug: 512x512, 0 non-zero pixels, maxVal=0.000
+Frames: 537/537 | Peak: 0.000 | FFT: 0.14ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=2624, min=1600, max=4544 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 3 (+0 since last), rate=0.24%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 1250
+Last underrun: 1763ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 640/640 | Peak: 0.000 | FFT: 1.14ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=2560, min=1408, max=4480 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 3 (+0 since last), rate=0.20%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 1521
+Last underrun: 1763ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 747/747 | Peak: 0.000 | FFT: 1.58ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   Frames: 859/859 | Peak: 0.000 | FFT: 0.11ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3648, min=640, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+1 since last), rate=0.22%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 1853
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 968/967 | Peak: 0.000 | FFT: 0.13ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   MultiResFFT: 726 bins, 4 bands, 23.4 fps, 0.1ms
+PhaseVocoder: 0 active bins, maxInstFreq=0.0Hz, avgInstFreq=0.0Hz
+
+Spectral Debug: 2049 bins, 0 non-zero, maxMag=0.0
+Visual Debug: 512x512, 0 non-zero pixels, maxVal=0.0
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3520, min=1920, max=4736 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.18%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 2171
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 1076/1076 | Peak: 0.000 | FFT: 0.13ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=2432, min=1920, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.16%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 2426
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 1184/1184 | Peak: 0.000 | FFT: 0.12ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3136, min=1920, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.15%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 2709
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 1294/1294 | Peak: 0.000 | FFT: 0.12ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=2880, min=1920, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.13%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 2993
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 1403/1403 | Peak: 0.000 | FFT: 0.17ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   PhaseVocoder: 0 active bins, maxInstFreq=0.0Hz, avgInstFreq=0.0Hz
+
+Spectral Debug: 2049 bins, 0 non-zero, maxMag=0.0
+Visual Debug: 512x512, 0 non-zero pixels, maxVal=0.0
+Frames: 1510/1510 | Peak: 0.000 | FFT: 0.20ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3584, min=1920, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.12%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 3276
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 1614/1614 | Peak: 0.000 | FFT: 0.39ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3520, min=1920, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.11%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 3515
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 1722/1722 | Peak: 0.000 | FFT: 0.12ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3904, min=1344, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.11%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 3809
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 1826/1826 | Peak: 0.000 | FFT: 2.14ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=2944, min=1344, max=4800 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.10%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 4098
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 1930/1930 | Peak: 0.000 | FFT: 1.37ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   MultiResFFT: 726 bins, 4 bands, 23.4 fps, 0.1ms
+PhaseVocoder: 0 active bins, maxInstFreq=0.0Hz, avgInstFreq=0.0Hz
+
+Spectral Debug: 2049 bins, 0 non-zero, maxMag=0.0
+Visual Debug: 512x512, 0 non-zero pixels, maxVal=0.0
+Frames: 2031/2031 | Peak: 0.000 | FFT: 0.22ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=2240, min=960, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.09%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 4359
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 2134/2134 | Peak: 0.000 | FFT: 1.08ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3328, min=1344, max=4800 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.09%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 4648
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 2237/2237 | Peak: 0.000 | FFT: 0.49ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3008, min=960, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.08%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 4915
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 2340/2340 | Peak: 0.000 | FFT: 0.87ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3712, min=1024, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.08%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 5166
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 2444/2444 | Peak: 0.000 | FFT: 0.12ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   PhaseVocoder: 0 active bins, maxInstFreq=0.0Hz, avgInstFreq=0.0Hz
+
+Spectral Debug: 2049 bins, 0 non-zero, maxMag=0.0
+Visual Debug: 512x512, 0 non-zero pixels, maxVal=0.0
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=2880, min=1920, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.07%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 5393
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 2548/2548 | Peak: 0.000 | FFT: 0.20ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3904, min=1152, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.07%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 5665
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 2652/2652 | Peak: 0.000 | FFT: 0.16ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   Frames: 2758/2758 | Peak: 0.000 | FFT: 0.31ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3392, min=1536, max=4672 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.07%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 5945
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 2865/2865 | Peak: 0.000 | FFT: 0.13ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3456, min=1152, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.06%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 6186
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 2970/2970 | Peak: 0.000 | FFT: 0.59ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   MultiResFFT: 726 bins, 4 bands, 23.4 fps, 0.1ms
+PhaseVocoder: 0 active bins, maxInstFreq=0.0Hz, avgInstFreq=0.0Hz
+
+Spectral Debug: 2049 bins, 0 non-zero, maxMag=0.0
+Visual Debug: 512x512, 0 non-zero pixels, maxVal=0.0
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3456, min=1920, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.06%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 6410
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 3074/3074 | Peak: 0.000 | FFT: 0.18ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3328, min=1920, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.06%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 6632
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 3178/3178 | Peak: 0.000 | FFT: 0.13ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=2496, min=1088, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.06%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 6923
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 3288/3288 | Peak: 0.000 | FFT: 0.24ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3840, min=1920, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.06%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 7152
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 3390/3390 | Peak: 0.000 | FFT: 0.11ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=4224, min=1920, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.05%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 7350
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 3492/3492 | Peak: 0.000 | FFT: 0.31ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   PhaseVocoder: 0 active bins, maxInstFreq=0.0Hz, avgInstFreq=0.0Hz
+
+Spectral Debug: 2049 bins, 0 non-zero, maxMag=0.0
+Visual Debug: 512x512, 0 non-zero pixels, maxVal=0.0
+
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3776, min=1920, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.05%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 7551
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 3596/3595 | Peak: 0.000 | FFT: 0.16ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3520, min=1920, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.05%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 7771
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 3703/3703 | Peak: 0.000 | FFT: 0.16ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3072, min=960, max=4736 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.05%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 8100
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 3813/3812 | Peak: 0.000 | FFT: 0.28ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   Frames: 3921/3921 | Peak: 0.000 | FFT: 0.24ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=3520, min=1152, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.05%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 8379
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+MultiResFFT: 726 bins, 4 bands, 23.438 fps, 0.085ms
+PhaseVocoder: 0 active bins, maxInstFreq=0.000Hz, avgInstFreq=0.000Hz
+
+Spectral Debug: 2049 bins, 0 non-zero, maxMag=0.000
+Visual Debug: 512x512, 0 non-zero pixels, maxVal=0.000
+Frames: 4029/4029 | Peak: 0.000 | FFT: 0.17ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
+=== AUDIO DIAGNOSTICS ===
+Ring Buffer: current=2944, min=1152, max=4864 samples
+Startup underruns: 9 (expected before TD connects, min 500ms grace)
+Operational underruns: 4 (+0 since last), rate=0.05%
+Overruns (input): 0 (+0 since last)
+Total callbacks: 8674
+Last underrun: 15625ms since start
+Status: ⚠ MINOR DROPOUTS
+Warble: AM=0.000 FM=0.000 (MagVar=0.000)
+========================
+
+Frames: 4135/4135 | Peak: 0.000 | FFT: 0.29ms | SNR: 0.0dB | Corr: 0.000 | Lat: 0.0ms   
